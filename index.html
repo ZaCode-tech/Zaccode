@@ -3,875 +3,609 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portfólio de Isac Gonçalves da Silva (ZaCode tech) — Desenvolvedor Full-Stack & Mobile, Suporte Técnico e Infraestrutura CPD." />
-  <title>Isac Gonçalves | ZaCode tech — Desenvolvimento & Infraestrutura TI</title>
+  <title>Isac Gonçalves | Suporte Técnico, Infraestrutura (CPD) & Automação</title>
+  <meta name="description" content="Portfólio profissional de Isac Gonçalves da Silva — Suporte Técnico, Infraestrutura (CPD), Automação em Python/Excel e Desenvolvimento de Sistemas em Nova Iguaçu - RJ." />
+  <meta name="author" content="Isac Gonçalves da Silva (ZaCode-tech)" />
 
-  <!-- Tipografia Editorial & Técnica -->
+  <!-- Tipografia de alta legibilidade -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="src/style.css" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- 1. PRELOADER MINIMALISTA -->
-  <div id="preloader" class="preloader" aria-hidden="true">
+
+  <!-- 1. PRELOADER -->
+  <div id="preloader" aria-hidden="true">
     <div class="preloader-inner">
-      <div class="preloader-brand">
-        <span class="mono-tag">ZACODE.TECH // SYS_BOOT</span>
-        <span id="preloader-percent" class="preloader-counter">000%</span>
+      <div class="preloader-tag">ZACODE // OPERAÇÃO & TI</div>
+      <div class="preloader-counter" id="preloader-counter">0%</div>
+      <div class="preloader-bar">
+        <div class="preloader-bar-fill" id="preloader-bar-fill"></div>
       </div>
-      <div class="preloader-bar-track">
-        <div id="preloader-bar" class="preloader-bar-fill"></div>
-      </div>
+      <p class="preloader-caption">Carregando histórico técnico, métricas e sistemas...</p>
     </div>
   </div>
 
   <!-- 2. BARRA DE PROGRESSO DE LEITURA -->
-  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <div id="reading-progress" aria-hidden="true"></div>
 
-  <!-- 3. GRADIENTE AURORA ATMOSFÉRICO -->
+  <!-- 3. GRADIENTE AURORA / MESH DE FUNDO -->
   <div class="aurora-bg" aria-hidden="true">
-    <div class="aurora-orb aurora-orb-1"></div>
-    <div class="aurora-orb aurora-orb-2"></div>
-    <div class="aurora-grid"></div>
+    <div class="aurora-blob blob-1"></div>
+    <div class="aurora-blob blob-2"></div>
+    <div class="aurora-blob blob-3"></div>
   </div>
 
-  <!-- NAVEGAÇÃO FIXA -->
+  <!-- NAVEGAÇÃO PRINCIPAL -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a href="#inicio" class="brand-logo" aria-label="Início ZaCode tech">
+      <a href="#inicio" class="brand" aria-label="Início - Isac Gonçalves">
         <span class="brand-dot"></span>
-        <span class="brand-name">ISAC<span class="accent-text">.DEV</span></span>
+        <span>ISAC<strong>.TI</strong></span>
       </a>
 
-      <nav class="main-nav" aria-label="Navegação principal">
-        <a href="#projetos-vendidos" class="nav-link animated-underline">Sites Vendidos</a>
-        <a href="#sistemas-apps" class="nav-link animated-underline">Apps & Sistemas</a>
-        <a href="#experiencia-rh" class="nav-link animated-underline">Trajetória & CPD</a>
-        <a href="#infraestrutura" class="nav-link animated-underline">Hardware & Redes</a>
-        <a href="#faq-rh" class="nav-link animated-underline">Visão RH</a>
+      <nav class="main-nav" id="main-nav" aria-label="Navegação principal">
+        <a href="#impacto" class="nav-link animated-underline">Por que contratar</a>
+        <a href="#experiencia" class="nav-link animated-underline">Experiência</a>
+        <a href="#projetos" class="nav-link animated-underline">Sistemas Criados</a>
+        <a href="#competencias" class="nav-link animated-underline">Stack & Cursos</a>
+        <a href="#faq" class="nav-link animated-underline">Para o RH</a>
       </nav>
 
       <div class="header-actions">
-        <a href="https://wa.me/5521982814880?text=Ol%C3%A1%20Isac%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer" class="btn btn-primary magnetic-btn ripple-btn">
-          <span>Contato Direto</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M7 17L17 7M17 7H7M17 7V17" />
-          </svg>
+        <a href="https://wa.me/5521982814880?text=Ol%C3%A1%20Isac%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar%20sobre%20uma%20oportunidade%20em%20TI." target="_blank" rel="noopener" class="btn btn-accent btn-sm magnetic-btn ripple-btn">
+          <span>Entrevistar agora</span>
         </a>
-        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Abrir menu" aria-expanded="false">
+        <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
           <span></span>
           <span></span>
         </button>
       </div>
     </div>
-
-    <!-- Menu Mobile -->
-    <div class="mobile-drawer" id="mobile-drawer">
-      <a href="#projetos-vendidos" class="mobile-nav-link">Sites Vendidos</a>
-      <a href="#sistemas-apps" class="mobile-nav-link">Apps & Sistemas</a>
-      <a href="#experiencia-rh" class="mobile-nav-link">Trajetória & CPD</a>
-      <a href="#infraestrutura" class="mobile-nav-link">Hardware & Redes</a>
-      <a href="#faq-rh" class="mobile-nav-link">Visão RH</a>
-    </div>
   </header>
 
   <main>
-    <!-- HERO SECTION + CENA 3D WEBGL INTERATIVA -->
-    <section id="inicio" class="hero-section">
-      <!-- 4. PARTÍCULAS & OBJETO 3D INTERATIVO (THREE.JS) -->
-      <canvas id="webgl-hero-canvas" class="webgl-canvas" aria-hidden="true"></canvas>
+    <!-- HERO SECTION -->
+    <section id="inicio" class="hero section">
+      <!-- 4. PARTÍCULAS (CANVAS INTERATIVO) -->
+      <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+      <!-- 21. PARALLAX DECORATIVO -->
+      <div class="parallax-watermark" data-parallax="0.18" aria-hidden="true">CPD // SUPORTE // DEV</div>
 
       <div class="container hero-grid">
         <div class="hero-content">
-          <div class="status-pill fade-in">
+          <div class="status-pill reveal-fade">
             <span class="pulse-dot"></span>
-            <span>Nova Iguaçu, RJ • Disponível para TI & Projetos</span>
+            <span>Disponível em Nova Iguaçu & Rio de Janeiro • </span>
+            <!-- 8. TYPEWRITER -->
+            <span class="typewriter-wrapper">
+              <strong id="typewriter-text">Suporte Técnico & CPD</strong><span class="cursor">|</span>
+            </span>
           </div>
 
-          <!-- 6. STAGGERED TEXT -->
-          <h1 class="hero-title staggered-text" id="hero-title">
-            Engenharia de Software, Automação e Infraestrutura de TI.
+          <!-- 6. TEXT MASK / REVEAL -->
+          <h1 class="hero-title">
+            <span class="text-mask"><span class="text-mask-inner">Quando o sistema trava</span></span>
+            <span class="text-mask"><span class="text-mask-inner">no pico da operação,</span></span>
+            <span class="text-mask"><span class="text-mask-inner accent-text">eu sou quem resolve.</span></span>
           </h1>
 
-          <!-- 7. TYPEWRITER -->
-          <div class="typewriter-line fade-in">
-            <span class="mono-prefix">&gt;_</span>
-            <span id="typewriter-text" class="typewriter-output">Desenvolvedor Full-Stack & Mobile</span>
-            <span class="typewriter-cursor">|</span>
-          </div>
-
-          <p class="hero-summary fade-in">
-            Sou <strong>Isac Gonçalves da Silva</strong>, estudante de Análise e Desenvolvimento de Sistemas (UVA) e fundador da <strong>ZaCode tech</strong>. Uno experiência prática em <strong>CPD, redes locais e diagnóstico de hardware</strong> ao desenvolvimento de <strong>sites comerciais de alta conversão, aplicativos Android com visão computacional e sistemas de automação corporativa</strong>.
+          <!-- 7. STAGGERED TEXT -->
+          <p class="hero-lead stagger-text" id="hero-lead">
+            Sou Isac Gonçalves, 23 anos, estudante de Análise e Desenvolvimento de Sistemas (UVA) com vivência real de chão de loja, frente de caixa e CPD. Uno diagnóstico rápido de hardware e redes com automação em Python, Excel avançado e criação de software para cortar retrabalho da equipe.
           </p>
 
-          <!-- 9. MAGNETIC BUTTON & 10. FILL BUTTON -->
-          <div class="hero-cta-group fade-in">
-            <a href="#projetos-vendidos" class="btn btn-primary btn-lg magnetic-btn ripple-btn">
-              <span>Explorar Projetos Reais</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
+          <div class="hero-cta-group reveal-slide-up">
+            <!-- 9. MAGNETIC BUTTON + 10. RIPPLE -->
+            <a href="https://wa.me/5521982814880?text=Ol%C3%A1%20Isac%2C%20analisei%20seu%20portf%C3%B3lio%20e%20quero%20agendar%20uma%20conversa." target="_blank" rel="noopener" class="btn btn-accent magnetic-btn ripple-btn">
+              <span>Chamar no WhatsApp (21) 98281-4880</span>
             </a>
-            <a href="#experiencia-rh" class="btn btn-fill btn-lg ripple-btn">
-              <span>Resumo para Recrutadores</span>
+
+            <!-- 11. FILL / PREENCHIMENTO + 10. RIPPLE -->
+            <a href="#projetos" class="btn btn-outline fill-btn ripple-btn">
+              <span>Ver sistemas que eu construí</span>
             </a>
           </div>
 
-          <!-- KPIs Objetivos (Sem redundância) -->
-          <div class="hero-metrics fade-in">
-            <div class="metric-item">
-              <span class="metric-value">05+</span>
-              <span class="metric-label">Sites Comerciais Vendidos no Ar</span>
+          <!-- MÉTRICAS DE IMPACTO (20. ZOOM-IN / SCALE) -->
+          <div class="hero-metrics">
+            <div class="metric-box reveal-zoom">
+              <strong>+4 Anos</strong>
+              <span>Entre CPD, rotinas fiscais (DANFe), estoque e suporte técnico</span>
             </div>
-            <div class="metric-divider"></div>
-            <div class="metric-item">
-              <span class="metric-value">+4 Anos</span>
-              <span class="metric-label">Vivência em CPD, Estoque & Suporte</span>
+            <div class="metric-box reveal-zoom">
+              <strong>8+ Apps</strong>
+              <span>Softwares reais publicados para ponto, inventário e visão computacional</span>
             </div>
-            <div class="metric-divider"></div>
-            <div class="metric-item">
-              <span class="metric-value">Full-Stack</span>
-              <span class="metric-label">Web 3D, Kotlin, Python & Automação</span>
+            <div class="metric-box reveal-zoom">
+              <strong>Zero Enrolação</strong>
+              <span>Do cabo de rede e manutenção de PC ao script Python que fecha o relatório</span>
             </div>
           </div>
         </div>
 
-        <!-- CARD DO AVATAR REAL (ÚNICA FOTO DO SITE) + PARALLAX + MORPHING -->
-        <div class="hero-visual parallax-layer" data-speed="0.06">
-          <div class="avatar-stage tilt-card" data-tilt>
-            <!-- 5. MORPHING / BLOB AURA -->
-            <div class="morph-aura" aria-hidden="true"></div>
+        <!-- CARD DE PERFIL COM 5. MORPHING / BLOBS + 18. TILT 3D -->
+        <aside class="hero-visual reveal-slide-right">
+          <div class="profile-card tilt-card">
+            <div class="tilt-glare"></div>
+            <div class="morph-stage">
+              <div class="morph-blob-back"></div>
+              <div class="morph-avatar-frame">
+                <div class="monogram-badge">
+                  <span class="mono-code">&lt;ISAC /&gt;</span>
+                  <span class="mono-role">TI • CPD • DEV</span>
+                </div>
+              </div>
+            </div>
 
-            <div class="avatar-frame">
-              <img
-                src="assets/img/isac-perfil.png"
-                alt="Isac Gonçalves da Silva — Desenvolvedor e Especialista em Suporte de TI"
-                class="avatar-photo"
-              />
-              <div class="avatar-overlay-bar">
+            <div class="profile-card-body">
+              <div class="profile-header-row">
                 <div>
-                  <strong class="avatar-name">Isac Gonçalves</strong>
-                  <span class="avatar-role">ZaCode tech • ADS (UVA)</span>
+                  <h2>Isac Gonçalves da Silva</h2>
+                  <p>Nova Iguaçu, RJ • 23 anos</p>
                 </div>
-                <span class="badge-verified">23 Anos • RJ</span>
+                <span class="badge-accent">ADS • UVA</span>
+              </div>
+
+              <ul class="profile-checklist">
+                <li>Suporte a computadores, redes locais e ERPs</li>
+                <li>Emissão e conferência fiscal (DANFe / XML)</li>
+                <li>Auditoria de estoque e relatórios gerenciais</li>
+                <li>Automação com Python, Excel e Apps Android/Web</li>
+              </ul>
+
+              <div class="profile-footer-links">
+                <a href="https://github.com/ZaCode-tech" target="_blank" rel="noopener" class="animated-underline">github.com/ZaCode-tech ↗</a>
+                <button type="button" class="copy-email-btn animated-underline" data-email="isacgoncalves2022@gmail.com">
+                  Copiar e-mail
+                </button>
               </div>
             </div>
-
-            <!-- Cartões Flutuantes de Contexto Técnico -->
-            <div class="floating-chip chip-top parallax-layer" data-speed="-0.08">
-              <span class="chip-dot cyan"></span>
-              <span>Three.js • GSAP • Kotlin</span>
-            </div>
-            <div class="floating-chip chip-bottom parallax-layer" data-speed="0.09">
-              <span class="chip-dot emerald"></span>
-              <span>Suporte CPD • Redes • Python</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="scroll-hint">
-        <span class="mono-tag">ROLE PARA INTERAGIR COM A ARQUITETURA</span>
-        <div class="scroll-line"></div>
-      </div>
-    </section>
-
-    <!-- 21. MARQUEE DUPLO CINÉTICO -->
-    <section class="marquee-section" aria-label="Tecnologias e competências">
-      <div class="marquee-track">
-        <div class="marquee-content">
-          <span>DESENVOLVIMENTO WEB 3D</span>
-          <span class="sep">•</span>
-          <span>SUPORTE TÉCNICO & CPD</span>
-          <span class="sep">•</span>
-          <span>KOTLIN & ANDROID STUDIO</span>
-          <span class="sep">•</span>
-          <span>AUTOMAÇÃO EM PYTHON</span>
-          <span class="sep">•</span>
-          <span>THREE.JS & GSAP SCROLLTRIGGER</span>
-          <span class="sep">•</span>
-          <span>DIAGNÓSTICO DE HARDWARE & REDES</span>
-          <span class="sep">•</span>
-          <span>VISÃO COMPUTACIONAL (ML KIT)</span>
-          <span class="sep">•</span>
-        </div>
-        <div class="marquee-content" aria-hidden="true">
-          <span>DESENVOLVIMENTO WEB 3D</span>
-          <span class="sep">•</span>
-          <span>SUPORTE TÉCNICO & CPD</span>
-          <span class="sep">•</span>
-          <span>KOTLIN & ANDROID STUDIO</span>
-          <span class="sep">•</span>
-          <span>AUTOMAÇÃO EM PYTHON</span>
-          <span class="sep">•</span>
-          <span>THREE.JS & GSAP SCROLLTRIGGER</span>
-          <span class="sep">•</span>
-          <span>DIAGNÓSTICO DE HARDWARE & REDES</span>
-          <span class="sep">•</span>
-          <span>VISÃO COMPUTACIONAL (ML KIT)</span>
-          <span class="sep">•</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 17. SCROLL HORIZONTAL — SITES COMERCIAIS VENDIDOS E PUBLICADOS -->
-    <section id="projetos-vendidos" class="section-block">
-      <div class="container">
-        <div class="section-header-row">
-          <div>
-            <span class="section-eyebrow">01 // PROJETOS COMERCIAIS ENTREGUES</span>
-            <!-- 8. TEXT MASK / REVEAL -->
-            <div class="text-mask">
-              <h2 class="section-title reveal-text">Sites Vendidos & Em Produção</h2>
-            </div>
-            <p class="section-subtitle">
-              Projetos desenvolvidos sob encomenda para clientes reais — da concepção da interface e animações interativas até a publicação e conversão comercial.
-            </p>
-          </div>
-
-          <div class="horizontal-controls">
-            <button type="button" class="icon-circle-btn ripple-btn" id="scroll-left-btn" aria-label="Rolar para esquerda">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M19 12H5M12 19l-7-7 7-7" />
-              </svg>
-            </button>
-            <button type="button" class="icon-circle-btn ripple-btn" id="scroll-right-btn" aria-label="Rolar para direita">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Trilho Horizontal Interativo -->
-      <div class="horizontal-wrapper" id="horizontal-track">
-        <!-- CASE 1: ROGÉRIO MÓVEIS PLANEJADOS -->
-        <article class="case-card tilt-card lift-card" data-tilt data-project="rogerio">
-          <div class="case-ui-preview preview-wood">
-            <div class="browser-bar">
-              <span class="b-dots"><i></i><i></i><i></i></span>
-              <span class="b-url">zacode-tech.github.io/RogerioMoveis</span>
-              <span class="b-badge">WebGL 3D</span>
-            </div>
-            <div class="ui-schematic">
-              <div class="wireframe-box">
-                <div class="wf-cube"></div>
-                <div class="wf-lines">
-                  <span></span><span></span><span></span>
-                </div>
-              </div>
-              <div class="ui-tags-row">
-                <code>Three.js</code>
-                <code>GSAP ScrollTrigger</code>
-                <code>Configurador 3D</code>
-              </div>
-            </div>
-          </div>
-
-          <div class="case-body">
-            <div class="case-meta">
-              <span class="case-category">Marcenaria & Arquitetura 3D</span>
-              <span class="case-status">Entregue • Comercial</span>
-            </div>
-            <h3 class="case-title">Rogério Móveis Planejados</h3>
-            <p class="case-desc">
-              Plataforma comercial com <strong>configurador 3D interativo em Three.js/WebGL</strong> e narrativa guiada por scroll (GSAP), apresentando todo o processo da marcenaria sob medida até a instalação na residência do cliente.
-            </p>
-            <div class="case-actions">
-              <button type="button" class="btn btn-sm btn-fill ripple-btn inspect-btn" data-project="rogerio">
-                Arquitetura Técnica
-              </button>
-              <a href="https://zacode-tech.github.io/RogerioMoveis/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary ripple-btn">
-                Visitar Site ↗
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- CASE 2: DOCE ELENA CONFEITARIA -->
-        <article class="case-card tilt-card lift-card" data-tilt data-project="doceelena">
-          <div class="case-ui-preview preview-amber">
-            <div class="browser-bar">
-              <span class="b-dots"><i></i><i></i><i></i></span>
-              <span class="b-url">zacode-tech.github.io/DoceElena</span>
-              <span class="b-badge">E-Commerce & Motion</span>
-            </div>
-            <div class="ui-schematic">
-              <div class="flavor-pills-demo">
-                <span class="fp active">Vovó Lenita</span>
-                <span class="fp">Elena Velvet</span>
-                <span class="fp">Chocolatudo</span>
-              </div>
-              <div class="checkout-bar-demo">
-                <span>Box Personalizada</span>
-                <strong>Checkout Pix Integrado</strong>
-              </div>
-            </div>
-          </div>
-
-          <div class="case-body">
-            <div class="case-meta">
-              <span class="case-category">Confeitaria Artesanal & Vendas</span>
-              <span class="case-status">Entregue • Comercial</span>
-            </div>
-            <h3 class="case-title">Doce Elena Confeitaria</h3>
-            <p class="case-desc">
-              Experiência interativa orientada a scroll com transições dinâmicas de sabores, montador de caixas personalizadas e fluxo completo de pedido com validação de endereço e geração de pagamento via <strong>Pix</strong>.
-            </p>
-            <div class="case-actions">
-              <button type="button" class="btn btn-sm btn-fill ripple-btn inspect-btn" data-project="doceelena">
-                Arquitetura Técnica
-              </button>
-              <a href="https://zacode-tech.github.io/DoceElena/#sabores" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary ripple-btn">
-                Visitar Site ↗
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- CASE 3: TEAM LOBO -->
-        <article class="case-card tilt-card lift-card" data-tilt data-project="teamlobo">
-          <div class="case-ui-preview preview-crimson">
-            <div class="browser-bar">
-              <span class="b-dots"><i></i><i></i><i></i></span>
-              <span class="b-url">zacode-tech.github.io/Team.Lobo</span>
-              <span class="b-badge">Performance UI</span>
-            </div>
-            <div class="ui-schematic">
-              <div class="theme-switch-demo">
-                <span>Dark / Light Engine</span>
-                <span class="pill-cta">WhatsApp Scroll Trigger</span>
-              </div>
-              <div class="ui-tags-row">
-                <code>Hero Video</code>
-                <code>Vitrine Contínua</code>
-                <code>Responsivo</code>
-              </div>
-            </div>
-          </div>
-
-          <div class="case-body">
-            <div class="case-meta">
-              <span class="case-category">Consultoria Esportiva</span>
-              <span class="case-status">Entregue • Comercial</span>
-            </div>
-            <h3 class="case-title">Team Lobo — Sid Lobo</h3>
-            <p class="case-desc">
-              Site de alta conversão para consultoria esportiva e preparação física, estruturado com alternância de tema claro/escuro, vídeo hero otimizado, vitrine contínua de evolução de alunos e CTA flutuante inteligente no scroll.
-            </p>
-            <div class="case-actions">
-              <button type="button" class="btn btn-sm btn-fill ripple-btn inspect-btn" data-project="teamlobo">
-                Arquitetura Técnica
-              </button>
-              <a href="https://zacode-tech.github.io/Team.Lobo/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary ripple-btn">
-                Visitar Site ↗
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- CASE 4: THAYNA PECK COBO -->
-        <article class="case-card tilt-card lift-card" data-tilt data-project="thayna">
-          <div class="case-ui-preview preview-cyan">
-            <div class="browser-bar">
-              <span class="b-dots"><i></i><i></i><i></i></span>
-              <span class="b-url">zacode-tech.github.io/Thaynapeckcobo</span>
-              <span class="b-badge">Branding & Conversão</span>
-            </div>
-            <div class="ui-schematic">
-              <div class="editorial-lines">
-                <div class="ed-head"></div>
-                <div class="ed-grid">
-                  <span></span><span></span>
-                </div>
-              </div>
-              <div class="ui-tags-row">
-                <code>UX Editorial</code>
-                <code>Mobile-First</code>
-                <code>SEO Local</code>
-              </div>
-            </div>
-          </div>
-
-          <div class="case-body">
-            <div class="case-meta">
-              <span class="case-category">Posicionamento Profissional</span>
-              <span class="case-status">Entregue • Comercial</span>
-            </div>
-            <h3 class="case-title">Thayna Peck Cobo</h3>
-            <p class="case-desc">
-              Landing page institucional sob medida com arquitetura limpa, hierarquia tipográfica voltada à autoridade profissional, carregamento instantâneo e canais diretos de agendamento para atendimento ao público.
-            </p>
-            <div class="case-actions">
-              <button type="button" class="btn btn-sm btn-fill ripple-btn inspect-btn" data-project="thayna">
-                Arquitetura Técnica
-              </button>
-              <a href="https://zacode-tech.github.io/Thaynapeckcobo/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary ripple-btn">
-                Visitar Site ↗
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- CASE 5: ZACBARBER -->
-        <article class="case-card tilt-card lift-card" data-tilt data-project="zacbarber">
-          <div class="case-ui-preview preview-emerald">
-            <div class="browser-bar">
-              <span class="b-dots"><i></i><i></i><i></i></span>
-              <span class="b-url">zacode-tech.github.io/ZacBarber</span>
-              <span class="b-badge">Agendamento Web</span>
-            </div>
-            <div class="ui-schematic">
-              <div class="slot-grid-demo">
-                <span>09:00</span>
-                <span class="active">10:30</span>
-                <span>14:00</span>
-                <span>16:30</span>
-              </div>
-              <div class="ui-tags-row">
-                <code>Catálogo Digital</code>
-                <code>Reserva Rápida</code>
-                <code>UI Moderna</code>
-              </div>
-            </div>
-          </div>
-
-          <div class="case-body">
-            <div class="case-meta">
-              <span class="case-category">Serviços & Agendamento</span>
-              <span class="case-status">Entregue • Comercial</span>
-            </div>
-            <h3 class="case-title">ZacBarber</h3>
-            <p class="case-desc">
-              Aplicação web responsiva para barbearia com apresentação de serviços, tabela interativa de cortes/combos e fluxo de agendamento rápido otimizado para dispositivos móveis.
-            </p>
-            <div class="case-actions">
-              <button type="button" class="btn btn-sm btn-fill ripple-btn inspect-btn" data-project="zacbarber">
-                Arquitetura Técnica
-              </button>
-              <a href="https://zacode-tech.github.io/ZacBarber/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary ripple-btn">
-                Visitar Site ↗
-              </a>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- APLICATIVOS & SISTEMAS PROPRIETÁRIOS (BENTO GRID + SKELETON FILTER) -->
-    <section id="sistemas-apps" class="section-block">
-      <div class="container">
-        <div class="section-header-row">
-          <div>
-            <span class="section-eyebrow">02 // ENGENHARIA DE SOFTWARE & MOBILE</span>
-            <div class="text-mask">
-              <h2 class="section-title reveal-text">Aplicativos & Sistemas Próprios</h2>
-            </div>
-            <p class="section-subtitle">
-              Soluções desenvolvidas para resolver problemas reais de gestão de RH, visão computacional em treinos, varejo e automação administrativa.
-            </p>
-          </div>
-
-          <!-- Filtros com Skeleton Screen -->
-          <div class="filter-bar" role="tablist" aria-label="Filtrar sistemas">
-            <button type="button" class="filter-chip active ripple-btn" data-filter="all">Todos</button>
-            <button type="button" class="filter-chip ripple-btn" data-filter="corporativo">Gestão & RH</button>
-            <button type="button" class="filter-chip ripple-btn" data-filter="visao">Visão Computacional</button>
-            <button type="button" class="filter-chip ripple-btn" data-filter="mobile">Apps Publicados</button>
-          </div>
-        </div>
-
-        <!-- 22. SKELETON SCREEN CONTAINER -->
-        <div id="apps-skeleton" class="bento-grid skeleton-grid hidden" aria-hidden="true">
-          <div class="skeleton-card"></div>
-          <div class="skeleton-card"></div>
-          <div class="skeleton-card"></div>
-          <div class="skeleton-card"></div>
-        </div>
-
-        <!-- BENTO GRID REAL -->
-        <div id="apps-bento-grid" class="bento-grid">
-          <!-- ZACPOINT & ZACPOINT COLABORADOR -->
-          <article class="bento-card bento-wide tilt-card lift-card slide-up" data-tilt data-category="corporativo">
-            <div class="bento-top">
-              <span class="tag-pill cyan">Ecossistema RH & Folha</span>
-              <span class="mono-id">SYS_01 // ZACPOINT</span>
-            </div>
-            <h3 class="bento-title">ZacPoint & ZacPoint Colaborador</h3>
-            <p class="bento-text">
-              Sistema completo de controle de ponto eletrônico e rotina trabalhista desenvolvido para eliminar planilhas manuais. Registra marcações de entrada/saída, calcula automaticamente banco de horas, horas extras e adicionais, e gera <strong>contracheques/holerites completos em PDF</strong> prontos para conferência e auditoria.
-            </p>
-            <div class="arch-highlights">
-              <div class="arch-point">
-                <strong>Cálculo Trabalhista Automatizado</strong>
-                <span>Motor de regras para jornadas, atrasos, banco de horas e fechamento mensal sem erro humano.</span>
-              </div>
-              <div class="arch-point">
-                <strong>Geração de PDF & Portal do Colaborador</strong>
-                <span>Emissão instantânea de espelho de ponto e holerite individual para cada funcionário.</span>
-              </div>
-            </div>
-            <div class="bento-footer">
-              <div class="stack-list">
-                <span>Automação RH</span>
-                <span>Cálculo de Folha</span>
-                <span>Exportação PDF</span>
-                <span>Arquitetura Dual-App</span>
-              </div>
-              <button type="button" class="link-arrow animated-underline inspect-btn" data-project="zacpoint">
-                Detalhes da Arquitetura →
-              </button>
-            </div>
-          </article>
-
-          <!-- ZACGYM -->
-          <article class="bento-card bento-wide tilt-card lift-card slide-up" data-tilt data-category="visao mobile">
-            <div class="bento-top">
-              <span class="tag-pill emerald">Android • Computer Vision</span>
-              <span class="mono-id">SYS_02 // ZACGYM</span>
-            </div>
-            <h3 class="bento-title">ZacGym — Análise Biomecânica via Câmera</h3>
-            <p class="bento-text">
-              Aplicativo Android nativo construído em <strong>Kotlin</strong> com <strong>CameraX</strong> e <strong>Google ML Kit Pose Detection</strong>. Mapeia em tempo real os pontos articulares do corpo calibrados às proporções biométricas do praticante para validar amplitude de execução, contar repetições automaticamente e prevenir erros posturais.
-            </p>
-            <div class="arch-highlights">
-              <div class="arch-point">
-                <strong>Calibração Biométrica Inteligente</strong>
-                <span>Ajuste dinâmico de ângulos articulares conforme altura e envergadura de cada usuário.</span>
-              </div>
-              <div class="arch-point">
-                <strong>Processamento On-Device (Baixa Latência)</strong>
-                <span>Inferência de visão computacional rodando localmente no smartphone sem depender de servidor externo.</span>
-              </div>
-            </div>
-            <div class="bento-footer">
-              <div class="stack-list">
-                <span>Kotlin</span>
-                <span>CameraX</span>
-                <span>ML Kit Pose</span>
-                <span>Android Nativo</span>
-              </div>
-              <button type="button" class="link-arrow animated-underline inspect-btn" data-project="zacgym">
-                Detalhes da Arquitetura →
-              </button>
-            </div>
-          </article>
-
-          <!-- ZACLENS -->
-          <article class="bento-card tilt-card lift-card zoom-in" data-tilt data-category="visao corporativo">
-            <div class="bento-top">
-              <span class="tag-pill cyan">Varejo & Estoque</span>
-              <span class="mono-id">SYS_03 // ZACLENS</span>
-            </div>
-            <h3 class="bento-title">ZacLens — Scanner Visual de Produtos</h3>
-            <p class="bento-text">
-              Aplicativo mobile desenvolvido para agilizar o balcão e o estoque no varejo: identifica mercadorias sem código de barras por meio da câmera do smartphone, reduzindo filas e erros de digitação.
-            </p>
-            <div class="bento-footer">
-              <div class="stack-list">
-                <span>Visão Computacional</span>
-                <span>Automação Varejo</span>
-              </div>
-              <button type="button" class="link-arrow animated-underline inspect-btn" data-project="zaclens">
-                Ver Fluxo →
-              </button>
-            </div>
-          </article>
-
-          <!-- ZACVÔLEI -->
-          <article class="bento-card tilt-card lift-card zoom-in" data-tilt data-category="mobile">
-            <div class="bento-top">
-              <span class="tag-pill emerald">Google Play • ZacCode tech</span>
-              <span class="mono-id">SYS_04 // ZACVÔLEI</span>
-            </div>
-            <h3 class="bento-title">ZacVôlei — Placar & Gestão de Quadra</h3>
-            <p class="bento-text">
-              Aplicativo publicado na Google Play desenvolvido em <strong>Flutter / Dart</strong> com placar oficial, sorteio equilibrado de equipes e controle automático de rodízio em quadra.
-            </p>
-            <div class="bento-footer">
-              <div class="stack-list">
-                <span>Flutter</span>
-                <span>Dart</span>
-                <span>Google Play</span>
-              </div>
-              <button type="button" class="link-arrow animated-underline inspect-btn" data-project="zacvolei">
-                Ver Fluxo →
-              </button>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 18. STICKY REVEAL — EXPERIÊNCIA PROFISSIONAL & FORMAÇÃO (VISÃO RH) -->
-    <section id="experiencia-rh" class="section-block">
-      <div class="container sticky-layout">
-        <!-- Coluna Esquerda Fixa -->
-        <aside class="sticky-sidebar">
-          <span class="section-eyebrow">03 // HISTÓRICO PROFISSIONAL</span>
-          <div class="text-mask">
-            <h2 class="section-title reveal-text">Trajetória & Aderência Técnica</h2>
-          </div>
-          <p class="section-subtitle">
-            Histórico consolidado entre operação de <strong>CPD, suporte técnico corporativo, auditoria de sistemas</strong> e desenvolvimento próprio de software.
-          </p>
-
-          <div class="hr-fit-box">
-            <span class="mono-tag">ALVO PROFISSIONAL</span>
-            <ul class="fit-list">
-              <li>Desenvolvimento Web, Mobile & Automação</li>
-              <li>Suporte Técnico N1/N2 & Infraestrutura (CPD)</li>
-              <li>Análise de Dados, ERPs, DANFe & Processos</li>
-            </ul>
-          </div>
-
-          <div class="education-compact">
-            <span class="mono-tag">FORMAÇÃO ACADÊMICA</span>
-            <h4>Análise e Desenvolvimento de Sistemas</h4>
-            <p>Universidade Veiga de Almeida (UVA) — Cursando</p>
-            <span class="edu-sub">Ensino Médio Completo — CIEP Salgado Filho (2020)</span>
           </div>
         </aside>
+      </div>
+    </section>
 
-        <!-- Coluna Direita com Cards em Scroll -->
-        <div class="timeline-stream">
-          <!-- EXPERIÊNCIA 1 -->
-          <div class="timeline-card tilt-card slide-up" data-tilt>
-            <div class="tl-header">
-              <div>
-                <span class="tl-period">03/2025 – 05/2026</span>
-                <h3 class="tl-role">Auxiliar de Escritório / Suporte de TI</h3>
-                <span class="tl-company">Tids Papelaria</span>
-              </div>
-              <span class="tl-badge">TI & Automação</span>
-            </div>
-            <ul class="tl-bullets">
-              <li>Suporte técnico contínuo para estações de trabalho, redes locais e sistemas corporativos do escritório.</li>
-              <li>Criação de <strong>scripts e planilhas avançadas</strong> para automatizar rotinas administrativas e reduzir retrabalho operacional no CPD.</li>
-              <li>Emissão e lançamento de notas fiscais (DANFe), organização documental e controle de integridade do estoque no sistema.</li>
-            </ul>
-          </div>
+    <!-- 13. MARQUEE INFINITO -->
+    <div class="marquee-section" aria-label="Competências principais">
+      <div class="marquee-track">
+        <div class="marquee-content">
+          <span>INFRAESTRUTURA & CPD</span>
+          <span class="sep">✦</span>
+          <span>SUPORTE TÉCNICO N1/N2</span>
+          <span class="sep">✦</span>
+          <span>DIAGNÓSTICO DE HARDWARE & REDES</span>
+          <span class="sep">✦</span>
+          <span>AUTOMAÇÃO EM PYTHON</span>
+          <span class="sep">✦</span>
+          <span>EXCEL AVANÇADO & RELATÓRIOS</span>
+          <span class="sep">✦</span>
+          <span>DANFE & ROTINAS FISCAIS</span>
+          <span class="sep">✦</span>
+          <span>CIBERSEGURANÇA</span>
+          <span class="sep">✦</span>
+          <span>KOTLIN • FLUTTER • JAVASCRIPT</span>
+          <span class="sep">✦</span>
+        </div>
+        <div class="marquee-content" aria-hidden="true">
+          <span>INFRAESTRUTURA & CPD</span>
+          <span class="sep">✦</span>
+          <span>SUPORTE TÉCNICO N1/N2</span>
+          <span class="sep">✦</span>
+          <span>DIAGNÓSTICO DE HARDWARE & REDES</span>
+          <span class="sep">✦</span>
+          <span>AUTOMAÇÃO EM PYTHON</span>
+          <span class="sep">✦</span>
+          <span>EXCEL AVANÇADO & RELATÓRIOS</span>
+          <span class="sep">✦</span>
+          <span>DANFE & ROTINAS FISCAIS</span>
+          <span class="sep">✦</span>
+          <span>CIBERSEGURANÇA</span>
+          <span class="sep">✦</span>
+          <span>KOTLIN • FLUTTER • JAVASCRIPT</span>
+          <span class="sep">✦</span>
+        </div>
+      </div>
+    </div>
 
-          <!-- EXPERIÊNCIA 2 -->
-          <div class="timeline-card tilt-card slide-up" data-tilt>
-            <div class="tl-header">
-              <div>
-                <span class="tl-period">Atual • Projetos & Consultoria</span>
-                <h3 class="tl-role">Fundador & Desenvolvedor Full-Stack / Mobile</h3>
-                <span class="tl-company">ZaCode tech (Google Play: ZacCode tech)</span>
-              </div>
-              <span class="tl-badge">Desenvolvimento</span>
-            </div>
-            <ul class="tl-bullets">
-              <li>Desenvolvimento, venda e implantação de 5 sites comerciais sob medida com animações modernas, WebGL 3D e integração de checkout.</li>
-              <li>Arquitetura e publicação de aplicativos Android (Kotlin e Flutter) focados em visão computacional, ponto eletrônico e produtividade.</li>
-            </ul>
+    <!-- 16. STICKY REVEAL: POR QUE CONTRATAR -->
+    <section id="impacto" class="section dark-band">
+      <div class="parallax-watermark dark-watermark" data-parallax="-0.14" aria-hidden="true">RESULTADO</div>
+      <div class="container sticky-layout">
+        <div class="sticky-sidebar">
+          <span class="eyebrow">LEITURA RÁPIDA PARA O RH</span>
+          <h2 class="section-title light-title">O que muda na sua equipe já na primeira semana</h2>
+          <p class="sticky-desc">
+            A maioria dos candidatos júnior conhece apenas teoria de sala de aula ou só sabe formatar máquina. Eu trago o equilíbrio que evita gargalos no dia a dia: postura de operação comercial somada à capacidade de programar ferramentas próprias.
+          </p>
+          <div class="sticky-highlight-box">
+            <strong>Resumo em 1 frase:</strong>
+            <p>Mantenho a infraestrutura funcionando hoje e automatizo o processo manual que atrasa a equipe amanhã.</p>
           </div>
+        </div>
 
-          <!-- EXPERIÊNCIA 3 -->
-          <div class="timeline-card tilt-card slide-up" data-tilt>
-            <div class="tl-header">
-              <div>
-                <span class="tl-period">12/2021 – 06/2024</span>
-                <h3 class="tl-role">Operador de Loja / Apoio ao CPD e Frente de Loja</h3>
-                <span class="tl-company">Vianense Supermercado</span>
-              </div>
-              <span class="tl-badge">CPD & Operação</span>
-            </div>
-            <ul class="tl-bullets">
-              <li>Apoio operacional direto ao <strong>Centro de Processamento de Dados (CPD)</strong> na geração de relatórios diários de vendas, quebras e inventários rotativos.</li>
-              <li>Auditoria de estoque, fiscalização de rotinas sistêmicas e emissão de notas fiscais e de devolução.</li>
-              <li>Supervisão de frente de caixa, gestão de escalas, suporte em cancelamentos/estornos e atendimento ao cliente sob alta demanda.</li>
-            </ul>
-          </div>
+        <div class="sticky-cards">
+          <!-- 19. LIFT / ELEVAÇÃO + 15. SLIDE-UP -->
+          <article class="impact-card lift-card reveal-slide-up">
+            <span class="card-num">01</span>
+            <h3>Não paro na triagem — eu resolvo na raiz</h3>
+            <p>
+              Experiência prática mantendo estações de trabalho, redes locais, impressoras térmicas/fiscais e sistemas internos operando sem interromper vendas ou faturamento. Quando ocorre falha, diagnostico hardware, rede e software com método.
+            </p>
+          </article>
 
-          <!-- CERTIFICAÇÕES RELEVANTES -->
-          <div class="timeline-card slide-up">
-            <div class="tl-header">
-              <div>
-                <span class="tl-period">Capacitação Contínua</span>
-                <h3 class="tl-role">Cursos de Aperfeiçoamento Técnico</h3>
-                <span class="tl-company">Certificações Concluídas</span>
-              </div>
-            </div>
-            <div class="certs-grid">
-              <div class="cert-pill"><strong>Programação em Python Avançado</strong><span>Udemy</span></div>
-              <div class="cert-pill"><strong>Cibersegurança</strong><span>Santander</span></div>
-              <div class="cert-pill"><strong>JavaScript</strong><span>Udemy</span></div>
-              <div class="cert-pill"><strong>Excel & Pacote Office Avançado</strong><span>Udemy</span></div>
-            </div>
-          </div>
+          <article class="impact-card lift-card reveal-slide-up">
+            <span class="card-num">02</span>
+            <h3>Falo a língua do administrativo e do código</h3>
+            <p>
+              Quem já lançou notas fiscais, emitiu DANFe, auditou quebra de estoque e fechou frente de caixa sabe exatamente onde o processo sangra tempo. Uso Python e Excel Avançado para transformar tarefas repetitivas de horas em segundos.
+            </p>
+          </article>
+
+          <article class="impact-card lift-card reveal-slide-up">
+            <span class="card-num">03</span>
+            <h3>Visão de dono sobre dados, estoque e segurança</h3>
+            <p>
+              Acostumado a responder por inventários rotativos, conferência documental e relatórios diários para gerência. Aplico organização rigorosa de ativos e boas práticas de Cibersegurança (formação Santander) no controle de acessos e backups.
+            </p>
+          </article>
+
+          <article class="impact-card lift-card reveal-slide-up">
+            <span class="card-num">04</span>
+            <h3>Curva de aprendizado comprovada fora do papel</h3>
+            <p>
+              Além da graduação em Análise e Desenvolvimento de Sistemas (UVA), desenvolvo e publico aplicativos completos sob a marca <strong>ZaCode tech</strong> — provando autonomia técnica para aprender qualquer ERP ou stack interna da empresa.
+            </p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- LABORATÓRIO INTERATIVO DE INFRAESTRUTURA, HARDWARE & REDES -->
-    <section id="infraestrutura" class="section-block">
+    <!-- EXPERIÊNCIA PROFISSIONAL (15. SLIDE-IN + 19. LIFT) -->
+    <section id="experiencia" class="section">
       <div class="container">
-        <div class="section-header-row">
+        <div class="section-header reveal-fade">
+          <span class="eyebrow">TRAJETÓRIA COMPROVADA</span>
+          <h2 class="section-title">Onde já coloquei a mão na massa</h2>
+          <p class="section-subtitle">
+            Histórico real em ambientes de alta demanda operacional, suporte técnico, controle de estoque e Centro de Processamento de Dados (CPD).
+          </p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item reveal-slide-left">
+            <div class="timeline-marker">
+              <span class="timeline-date">03/2025 — 05/2026</span>
+            </div>
+            <div class="timeline-card lift-card">
+              <div class="timeline-top">
+                <div>
+                  <h3>Auxiliar de Escritório / Suporte de TI</h3>
+                  <p class="company-name">Tids Papelaria</p>
+                </div>
+                <span class="role-tag">TI & Escritório</span>
+              </div>
+              <ul class="experience-list">
+                <li><strong>Suporte Técnico Contínuo:</strong> Manutenção preventiva e corretiva em computadores, configuração de redes locais e suporte direto aos usuários nos sistemas corporativos.</li>
+                <li><strong>Automação de Rotinas (CPD & Escritório):</strong> Criação de planilhas estruturadas e scripts para eliminar digitação manual, acelerar conferências e dar confiabilidade aos dados internos.</li>
+                <li><strong>Operação Fiscal & Documental:</strong> Geração de DANFe de vendas, lançamento de notas fiscais, organização de arquivos fiscais e controle rigoroso de entrada e saída de estoque.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal-slide-right">
+            <div class="timeline-marker">
+              <span class="timeline-date">12/2021 — 08/2024</span>
+            </div>
+            <div class="timeline-card lift-card">
+              <div class="timeline-top">
+                <div>
+                  <h3>Operador de Loja / Apoio ao CPD e Frente de Loja</h3>
+                  <p class="company-name">Vianense Supermercado</p>
+                </div>
+                <span class="role-tag">CPD & Operações</span>
+              </div>
+              <ul class="experience-list">
+                <li><strong>Apoio direto ao CPD:</strong> Extração e geração de relatórios diários de vendas, análise de quebras de estoque e consolidação de inventários rotativos para tomada de decisão da gerência.</li>
+                <li><strong>Auditoria & Fiscalização:</strong> Controle físico e sistêmico de mercadorias, garantindo integridade entre o saldo do sistema e o estoque real.</li>
+                <li><strong>Liderança Operacional de Frente de Caixa:</strong> Supervisão de equipe de operadores, gestão de escalas, autorizações de cancelamentos, estornos, devoluções e emissão fiscal sob pressão de atendimento.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 17. SCROLL HORIZONTAL: PROJETOS E SISTEMAS CRIADOS -->
+    <section id="projetos" class="horizontal-scroll-section">
+      <div class="horizontal-sticky-viewport">
+        <div class="container horizontal-header">
           <div>
-            <span class="section-eyebrow">04 // SUPORTE TÉCNICO & INFRAESTRUTURA</span>
-            <div class="text-mask">
-              <h2 class="section-title reveal-text">Domínio Prático em Hardware, Redes & CPD</h2>
+            <span class="eyebrow">PROVA TÉCNICA (ZACODE TECH)</span>
+            <h2 class="section-title">Sistemas reais que eu projetei e codei</h2>
+          </div>
+          <p class="horizontal-hint">Role a página para navegar pelos projetos →</p>
+        </div>
+
+        <div class="horizontal-track" id="horizontal-track">
+          <!-- Projeto 1 -->
+          <article class="project-card tilt-card">
+            <div class="tilt-glare"></div>
+            <div class="project-top project-visual-zoom">
+              <span class="project-badge">Visão Computacional • Android</span>
+              <span class="project-year">2026</span>
             </div>
-            <p class="section-subtitle">
-              Além do código, atuo com autonomia na montagem completa de computadores, diagnóstico de falhas e estabilidade de ambientes corporativos.
+            <h3>ZacLens — Scanner Inteligente de Estoque</h3>
+            <p>
+              Aplicativo criado para resolver um problema clássico do varejo e CPD: identificar mercadorias sem código de barras ou etiqueta danificada usando a câmera do celular e reconhecimento visual.
             </p>
-          </div>
-        </div>
-
-        <div class="infra-panel">
-          <div class="infra-tabs" role="tablist">
-            <button type="button" class="infra-tab active ripple-btn" data-tab="hardware">
-              01. Montagem & Diagnóstico de Hardware
-            </button>
-            <button type="button" class="infra-tab ripple-btn" data-tab="redes">
-              02. Redes Locais & Rotina de CPD
-            </button>
-            <button type="button" class="infra-tab ripple-btn" data-tab="automacao">
-              03. Automação & Estabilidade de Sistemas
-            </button>
-          </div>
-
-          <div class="infra-content-box">
-            <div class="infra-pane active" id="pane-hardware">
-              <div class="infra-grid">
-                <div>
-                  <h3>Montagem Sob Medida & Manutenção Corretiva</h3>
-                  <p>
-                    Experiência prática na montagem completa de estações de trabalho e desktops de alto desempenho a partir do zero, incluindo dimensionamento térmico, organização interna de cabos, atualização de BIOS, diagnóstico de falhas de inicialização e substituição de componentes.
-                  </p>
-                </div>
-                <ul class="check-list">
-                  <li>Diagnóstico preciso de placa-mãe, armazenamento, fontes e gargalos térmicos</li>
-                  <li>Instalação limpa, particionamento e otimização de Windows e ambientes Linux</li>
-                  <li>Manutenção preventiva para máxima vida útil e estabilidade operacional</li>
-                </ul>
-              </div>
+            <div class="project-stack">
+              <span>Kotlin</span>
+              <span>CameraX</span>
+              <span>ML Kit</span>
+              <span>Varejo & Estoque</span>
             </div>
+          </article>
 
-            <div class="infra-pane" id="pane-redes">
-              <div class="infra-grid">
-                <div>
-                  <h3>Conectividade Corporativa & Operação de CPD</h3>
-                  <p>
-                    Vivência real no suporte ao Centro de Processamento de Dados e frentes de caixa, garantindo comunicação contínua entre terminais, servidores locais, impressoras fiscais e sistemas de gestão.
-                  </p>
-                </div>
-                <ul class="check-list">
-                  <li>Configuração de redes locais (LAN/Wi-Fi), endereçamento IP e compartilhamento</li>
-                  <li>Suporte ágil a terminais PDV, emissão de DANFe e contingência fiscal</li>
-                  <li>Boas práticas de segurança da informação e controle de acesso (Santander Cyber)</li>
-                </ul>
-              </div>
+          <!-- Projeto 2 -->
+          <article class="project-card tilt-card">
+            <div class="tilt-glare"></div>
+            <div class="project-top project-visual-zoom">
+              <span class="project-badge">RH & Automação • Mobile/PDF</span>
+              <span class="project-year">2026</span>
             </div>
-
-            <div class="infra-pane" id="pane-automacao">
-              <div class="infra-grid">
-                <div>
-                  <h3>Eficiência Operacional com Python & Scripts</h3>
-                  <p>
-                    Capacidade de identificar tarefas manuais repetitivas no escritório ou estoque e transformá-las em fluxos automatizados com Python, planilhas estruturadas e ferramentas web internas.
-                  </p>
-                </div>
-                <ul class="check-list">
-                  <li>Scripts em Python para tratamento de dados, relatórios e conferência de estoque</li>
-                  <li>Planilhas inteligentes em Excel Avançado para indicadores gerenciais</li>
-                  <li>Documentação clara e treinamento rápido para usuários finais</li>
-                </ul>
-              </div>
+            <h3>ZacPoint & ZacPoint Colaborador</h3>
+            <p>
+              Ecossistema completo de registro de ponto eletrônico com cálculo automatizado de horas, jornada, folha de pagamento e geração instantânea de holerites em PDF prontos para auditoria.
+            </p>
+            <div class="project-stack">
+              <span>Android</span>
+              <span>Firebase</span>
+              <span>Geração de PDF</span>
+              <span>Cálculo de Folha</span>
             </div>
-          </div>
-        </div>
-      </div>
-    </section>
+          </article>
 
-    <!-- 23. ACCORDION SUAVE — PERGUNTAS FREQUENTES (VISÃO RH & CLIENTES) -->
-    <section id="faq-rh" class="section-block">
-      <div class="container faq-container">
-        <div class="section-header-center">
-          <span class="section-eyebrow">05 // SÍNTESE EXECUTIVA</span>
-          <div class="text-mask">
-            <h2 class="section-title reveal-text">Perguntas Rápidas de Recrutadores & Clientes</h2>
-          </div>
-        </div>
-
-        <div class="accordion-list">
-          <div class="accordion-item">
-            <button type="button" class="accordion-trigger" aria-expanded="true">
-              <span>Qual o principal diferencial técnico do seu perfil para uma vaga de TI?</span>
-              <span class="acc-icon">+</span>
-            </button>
-            <div class="accordion-panel open">
-              <div class="accordion-panel-inner">
-                <p>
-                  Reúno os dois lados da operação de TI: entendo a rotina física de <strong>suporte técnico, hardware, redes locais, CPD e sistemas fiscais/ERP</strong> (com mais de 4 anos de vivência prática em empresas) e, ao mesmo tempo, <strong>desenvolvo software real</strong> (sites comerciais vendidos, apps Android nativos e scripts de automação em Python) para resolver gargalos de negócio.
-                </p>
-              </div>
+          <!-- Projeto 3 -->
+          <article class="project-card tilt-card">
+            <div class="tilt-glare"></div>
+            <div class="project-top project-visual-zoom">
+              <span class="project-badge">Python & Coleta de Dados</span>
+              <span class="project-year">2026</span>
             </div>
-          </div>
-
-          <div class="accordion-item">
-            <button type="button" class="accordion-trigger" aria-expanded="false">
-              <span>Quais tecnologias você domina hoje para desenvolvimento Web e Mobile?</span>
-              <span class="acc-icon">+</span>
-            </button>
-            <div class="accordion-panel">
-              <div class="accordion-panel-inner">
-                <p>
-                  No ambiente Web: <strong>HTML5, CSS3, JavaScript moderno, Three.js (WebGL 3D), GSAP ScrollTrigger</strong> e integrações com APIs/backend. No desenvolvimento Mobile e Automação: <strong>Kotlin (Android Studio, CameraX, ML Kit), Flutter/Dart, Python, SQL e PHP</strong>.
-                </p>
-              </div>
+            <h3>ZacCode & Automação Gestão Flash</h3>
+            <p>
+              Coletor mobile de inventário por código de barras integrado a scripts em Python e Selenium para mineração, tratamento e cruzamento automático de dados operacionais sem erro humano.
+            </p>
+            <div class="project-stack">
+              <span>Python</span>
+              <span>Selenium</span>
+              <span>Inventário</span>
+              <span>Automação Web</span>
             </div>
-          </div>
+          </article>
 
-          <div class="accordion-item">
-            <button type="button" class="accordion-trigger" aria-expanded="false">
-              <span>Você está disponível para contratação CLT/Estágio e também para projetos freelance?</span>
-              <span class="acc-icon">+</span>
-            </button>
-            <div class="accordion-panel">
-              <div class="accordion-panel-inner">
-                <p>
-                  Sim. Resido em <strong>Nova Iguaçu (RJ)</strong>, curso <strong>Análise e Desenvolvimento de Sistemas na Universidade Veiga de Almeida (UVA)</strong> e estou disponível para oportunidades presenciais, híbridas ou remotas nas áreas de Desenvolvimento, Suporte Técnico e Infraestrutura/CPD, além de projetos sob encomenda pela <strong>ZaCode tech</strong>.
-                </p>
-              </div>
+          <!-- Projeto 4 -->
+          <article class="project-card tilt-card">
+            <div class="tilt-glare"></div>
+            <div class="project-top project-visual-zoom">
+              <span class="project-badge">Logística & Algoritmos</span>
+              <span class="project-year">2026</span>
             </div>
-          </div>
+            <h3>NilMapa — Mapeamento de Depósito e Loja</h3>
+            <p>
+              Editor visual interativo de plantas de lojas e almoxarifados com cálculo de rotas inteligentes (pathfinding) para localizar produtos e otimizar reposição de estoque.
+            </p>
+            <div class="project-stack">
+              <span>JavaScript</span>
+              <span>HTML5 Canvas</span>
+              <span>Pathfinding</span>
+              <span>Logística</span>
+            </div>
+          </article>
+
+          <!-- Projeto 5 -->
+          <article class="project-card tilt-card">
+            <div class="tilt-glare"></div>
+            <div class="project-top project-visual-zoom">
+              <span class="project-badge">Google Play • Publicado</span>
+              <span class="project-year">2026</span>
+            </div>
+            <h3>ZacVôlei & ZacGym (ML Pose Detection)</h3>
+            <p>
+              Aplicativos publicados sob a conta de desenvolvedor <strong>ZacCode tech</strong>: placar tático com controle de rotação e app de treino com visão computacional para análise de postura corporal em tempo real.
+            </p>
+            <div class="project-stack">
+              <span>Dart / Flutter</span>
+              <span>Kotlin</span>
+              <span>Google Play</span>
+              <span>Pose Detection</span>
+            </div>
+          </article>
+
+          <!-- Projeto 6 -->
+          <article class="project-card tilt-card">
+            <div class="tilt-glare"></div>
+            <div class="project-top project-visual-zoom">
+              <span class="project-badge">Web 3D & E-commerce Pix</span>
+              <span class="project-year">2026</span>
+            </div>
+            <h3>Plataformas Web Interativas & Configurador 3D</h3>
+            <p>
+              Desenvolvimento de interfaces comerciais responsivas com visualização 3D (Three.js), animações orientadas a scroll (GSAP), checkout Pix e integração automatizada com planilhas via Apps Script.
+            </p>
+            <div class="project-stack">
+              <span>HTML5 / CSS3</span>
+              <span>JavaScript ES6+</span>
+              <span>Three.js</span>
+              <span>Apps Script</span>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- CONTATO DIRETO -->
-    <section id="contato" class="section-block contact-section">
+    <!-- 22. SKELETON SCREEN + FILTRO DE COMPETÊNCIAS & FORMAÇÃO -->
+    <section id="competencias" class="section">
       <div class="container">
-        <div class="contact-card tilt-card" data-tilt>
-          <div class="contact-copy">
-            <span class="section-eyebrow">06 // PRÓXIMO PASSO</span>
-            <h2 class="contact-title">Vamos conversar sobre sua equipe ou seu próximo projeto?</h2>
-            <p class="contact-desc">
-              Atendimento direto pelo WhatsApp ou e-mail para entrevistas técnicas, oportunidades em TI/CPD ou orçamento de sistemas e sites sob medida.
-            </p>
-            <div class="contact-info-pills">
-              <span>📍 Nova Iguaçu — Rio de Janeiro</span>
-              <span>📞 (21) 98281-4880</span>
-              <span>✉️ isacgoncalves2022@gmail.com</span>
+        <div class="section-header reveal-fade">
+          <span class="eyebrow">ARSENAL TÉCNICO & FORMAÇÃO</span>
+          <h2 class="section-title">Ferramentas que domino na prática</h2>
+          <p class="section-subtitle">
+            Filtre por área de atuação da sua vaga para visualizar certificações, linguagens e rotinas operacionais.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal-slide-up">
+          <div class="filter-tabs" role="tablist" aria-label="Filtrar competências">
+            <button type="button" class="filter-btn active fill-btn ripple-btn" data-filter="all">
+              <span>Visão Completa</span>
+            </button>
+            <button type="button" class="filter-btn fill-btn ripple-btn" data-filter="infra">
+              <span>Suporte, Hardware & CPD</span>
+            </button>
+            <button type="button" class="filter-btn fill-btn ripple-btn" data-filter="dados">
+              <span>Automação, Excel & Fiscal</span>
+            </button>
+            <button type="button" class="filter-btn fill-btn ripple-btn" data-filter="dev">
+              <span>Desenvolvimento & Web</span>
+            </button>
+          </div>
+
+          <button type="button" id="trigger-skeleton-btn" class="skeleton-demo-btn animated-underline" title="Testar animação Skeleton Screen">
+            ↻ Simular carregamento (Skeleton)
+          </button>
+        </div>
+
+        <!-- Grid dinâmico com suporte a Skeleton Screen -->
+        <div class="skills-grid" id="skills-grid" aria-live="polite"></div>
+
+        <!-- Formação Acadêmica -->
+        <div class="education-banner reveal-zoom">
+          <div class="edu-item">
+            <span class="edu-badge">GRADUAÇÃO EM ANDAMENTO</span>
+            <h3>Análise e Desenvolvimento de Sistemas</h3>
+            <p>Universidade Veiga de Almeida (UVA) • Foco em Engenharia de Software, Banco de Dados e Arquitetura de Sistemas</p>
+          </div>
+          <div class="edu-divider"></div>
+          <div class="edu-item">
+            <span class="edu-badge">FORMAÇÃO BASE</span>
+            <h3>Ensino Médio Completo</h3>
+            <p>CIEP Salgado Filho • Concluído em 2020</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 23. ACCORDION SUAVE: PERGUNTAS DO RECRUTADOR -->
+    <section id="faq" class="section">
+      <div class="container faq-container">
+        <div class="section-header reveal-fade">
+          <span class="eyebrow">TRANSPARÊNCIA PARA O PROCESSO SELETIVO</span>
+          <h2 class="section-title">Respostas diretas antes mesmo da entrevista</h2>
+        </div>
+
+        <div class="accordion-list" id="accordion-list">
+          <div class="accordion-item open">
+            <button type="button" class="accordion-header" aria-expanded="true">
+              <span>Para quais vagas meu perfil gera retorno imediato?</span>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-body-inner">
+                <p>
+                  <strong>Suporte Técnico (N1/N2), Auxiliar/Assistente de CPD, Infraestrutura de TI, Assistente de TI Administrativo e Desenvolvedor Júnior / Estágio em TI.</strong> Em qualquer uma dessas cadeiras, entrego atendimento ágil ao usuário, manutenção de máquinas/redes e automação de planilhas e processos internos.
+                </p>
+              </div>
             </div>
           </div>
 
-          <div class="contact-actions">
-            <a href="https://wa.me/5521982814880?text=Ol%C3%A1%20Isac%2C%20analisei%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg magnetic-btn ripple-btn">
-              <span>Chamar no WhatsApp</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M7 17L17 7M17 7H7M17 7V17" />
-              </svg>
-            </a>
-            <a href="mailto:isacgoncalves2022@gmail.com" class="btn btn-fill btn-lg ripple-btn">
-              <span>Enviar E-mail</span>
-            </a>
+          <div class="accordion-item">
+            <button type="button" class="accordion-header" aria-expanded="false">
+              <span>Qual minha disponibilidade de horário e deslocamento?</span>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-body-inner">
+                <p>
+                  Resido em <strong>Nova Iguaçu (RJ)</strong> com fácil mobilidade para Baixada Fluminense, Centro e Zona Norte/Sul do Rio de Janeiro. Tenho disponibilidade imediata para atuação presencial, híbrida ou remota, conciliando perfeitamente com a faculdade de Análise e Desenvolvimento de Sistemas (UVA).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-header" aria-expanded="false">
+              <span>Tenho vivência real com montagem de hardware e redes?</span>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-body-inner">
+                <p>
+                  Sim. Além do suporte diário prestado na Tids Papelaria e no apoio ao CPD do Vianense Supermercado, realizo diagnóstico de placas, fontes, memórias, montagem completa de desktops, configuração de roteadores, redes locais (LAN), compartilhamento de impressoras e recuperação de sistemas operacionais.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <button type="button" class="accordion-header" aria-expanded="false">
+              <span>Onde posso verificar o código-fonte e projetos funcionando?</span>
+              <span class="accordion-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="accordion-body">
+              <div class="accordion-body-inner">
+                <p>
+                  Meus repositórios públicos estão disponíveis em <strong>github.com/ZaCode-tech</strong> e meus aplicativos Android publicados podem ser consultados na Google Play sob o nome de desenvolvedor <strong>ZacCode tech</strong>. Posso apresentar demonstrações ao vivo durante a entrevista técnica.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FECHAMENTO / CTA FINAL PARA O RECRUTADOR -->
+    <section id="contato" class="section">
+      <div class="container">
+        <div class="cta-final-box reveal-zoom">
+          <div class="cta-final-content">
+            <span class="eyebrow light-eyebrow">VOCÊ CHEGOU ATÉ O FINAL — VAMOS CONVERSAR</span>
+            <h2>Se a sua operação precisa de alguém que resolve problemas sem precisar ser microgerenciado, meu contato está a um clique.</h2>
+            <p>
+              Respondo rápido no WhatsApp e por e-mail. Estou pronto para alinhar como posso contribuir com a infraestrutura, o CPD ou o time de desenvolvimento da sua empresa.
+            </p>
+
+            <div class="cta-buttons-row">
+              <a href="https://wa.me/5521982814880?text=Ol%C3%A1%20Isac%2C%20li%20seu%20portf%C3%B3lio%20completo%20e%20gostaria%20de%20marcar%20uma%20entrevista." target="_blank" rel="noopener" class="btn btn-accent magnetic-btn ripple-btn">
+                <span>WhatsApp: (21) 98281-4880</span>
+              </a>
+              <button type="button" class="btn btn-light-solid fill-btn ripple-btn copy-email-btn" data-email="isacgoncalves2022@gmail.com">
+                <span>isacgoncalves2022@gmail.com</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="cta-meta-panel">
+            <div class="meta-row">
+              <span>Candidato</span>
+              <strong>Isac Gonçalves da Silva</strong>
+            </div>
+            <div class="meta-row">
+              <span>Base</span>
+              <strong>Nova Iguaçu • Rio de Janeiro</strong>
+            </div>
+            <div class="meta-row">
+              <span>GitHub</span>
+              <a href="https://github.com/ZaCode-tech" target="_blank" rel="noopener" class="animated-underline">github.com/ZaCode-tech</a>
+            </div>
+            <div class="meta-row">
+              <span>Status</span>
+              <strong class="status-open">● Pronto para início imediato</strong>
+            </div>
           </div>
         </div>
       </div>
@@ -880,57 +614,14 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>
-        <strong>Isac Gonçalves da Silva</strong> • <span class="accent-text">ZaCode tech</span>
-      </div>
-      <div class="footer-links">
-        <a href="https://zacode-tech.github.io/RogerioMoveis/" target="_blank" rel="noopener noreferrer" class="animated-underline">Rogério Móveis</a>
-        <a href="https://zacode-tech.github.io/DoceElena/#sabores" target="_blank" rel="noopener noreferrer" class="animated-underline">Doce Elena</a>
-        <a href="https://zacode-tech.github.io/Team.Lobo/" target="_blank" rel="noopener noreferrer" class="animated-underline">Team Lobo</a>
-        <a href="https://zacode-tech.github.io/Thaynapeckcobo/" target="_blank" rel="noopener noreferrer" class="animated-underline">Thayna Cobo</a>
-        <a href="https://zacode-tech.github.io/ZacBarber/" target="_blank" rel="noopener noreferrer" class="animated-underline">ZacBarber</a>
-      </div>
-      <span class="mono-tag">© 2026 ZaCode tech</span>
+      <p>© 2026 Isac Gonçalves da Silva (ZaCode-tech). Desenvolvido com HTML, CSS e JavaScript puro.</p>
+      <a href="#inicio" class="animated-underline">Voltar ao topo ↑</a>
     </div>
   </footer>
 
-  <!-- DRAWER / MODAL DE INSPEÇÃO DE ARQUITETURA TÉCNICA -->
-  <div id="project-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
-    <div class="modal-panel">
-      <div class="modal-header">
-        <div>
-          <span id="modal-tag" class="mono-tag">ARQUITETURA DO PROJETO</span>
-          <h3 id="modal-title" class="modal-title">Título do Projeto</h3>
-        </div>
-        <button type="button" id="modal-close" class="icon-circle-btn ripple-btn" aria-label="Fechar janela">✕</button>
-      </div>
-      <div class="modal-body">
-        <div class="modal-block">
-          <h4>Objetivo & Contexto</h4>
-          <p id="modal-problem"></p>
-        </div>
-        <div class="modal-block">
-          <h4>Estrutura & Decisões de Engenharia</h4>
-          <ul id="modal-architecture" class="check-list"></ul>
-        </div>
-        <div class="modal-block">
-          <h4>Stack & Tecnologias Aplicadas</h4>
-          <div id="modal-stack" class="stack-list"></div>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <a id="modal-live-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary ripple-btn">
-          Abrir Projeto Online ↗
-        </a>
-        <button type="button" id="modal-close-secondary" class="btn btn-fill ripple-btn">Fechar</button>
-      </div>
-    </div>
-  </div>
+  <!-- Toast de confirmação ao copiar e-mail -->
+  <div id="toast" class="toast" role="status" aria-live="polite">E-mail copiado para a área de transferência!</div>
 
-  <!-- Bibliotecas de Animação & 3D WebGL (com fallback nativo seguro) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="src/main.js" defer></script>
+  <script src="script.js"></script>
 </body>
 </html>
