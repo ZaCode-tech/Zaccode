@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let progress = 0;
   const loaderInterval = setInterval(() => {
-    progress += Math.floor(Math.random() * 18) + 12;
+    progress += Math.floor(Math.random() * 18) + 14;
     if (progress >= 100) {
       progress = 100;
       clearInterval(loaderInterval);
@@ -27,12 +27,12 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => {
         preloader.classList.add('loaded');
         document.body.classList.add('hero-ready');
-      }, 220);
+      }, 200);
     } else {
       preloaderCounter.textContent = `${progress}%`;
       preloaderBarFill.style.width = `${progress}%`;
     }
-  }, 55);
+  }, 50);
 
   /* ========================================================================
      2. BARRA DE PROGRESSO DE LEITURA + HEADER STICKY + 21. PARALLAX
@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (siteHeader) {
-      siteHeader.classList.toggle('scrolled', scrollTop > 30);
+      siteHeader.classList.toggle('scrolled', scrollTop > 28);
     }
 
     // Parallax
@@ -67,13 +67,44 @@ document.addEventListener('DOMContentLoaded', () => {
   handleScrollEffects();
 
   /* ========================================================================
-     4. PARTÍCULAS INTERATIVAS NO HERO (CANVAS)
+     INTERAÇÃO DA VITRINE SPARK (CARDS EXPANSÍVEIS NUMERADOS 01 A 06)
+     ======================================================================== */
+  const sparkPanels = document.querySelectorAll('.spark-panel');
+  sparkPanels.forEach((panel) => {
+    const activatePanel = () => {
+      sparkPanels.forEach((p) => p.classList.remove('active'));
+      panel.classList.add('active');
+    };
+
+    panel.addEventListener('click', activatePanel);
+    panel.addEventListener('mouseenter', () => {
+      if (window.innerWidth > 768) {
+        activatePanel();
+      }
+    });
+  });
+
+  /* ========================================================================
+     SPOTLIGHT BORDER INTERATIVO (LUZ SEGUINDO O MOUSE NOS CARDS)
+     ======================================================================== */
+  document.addEventListener('mousemove', (e) => {
+    document.querySelectorAll('.spotlight-card').forEach((card) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      card.style.setProperty('--mouse-x', `${x}px`);
+      card.style.setProperty('--mouse-y', `${y}px`);
+    });
+  });
+
+  /* ========================================================================
+     4. PARTÍCULAS INTERATIVAS NO HERO (CANVAS AZUL & AMARELO)
      ======================================================================== */
   const canvas = document.getElementById('particles-canvas');
   if (canvas) {
     const ctx = canvas.getContext('2d');
     let particles = [];
-    const mouse = { x: null, y: null, radius: 110 };
+    const mouse = { x: null, y: null, radius: 120 };
 
     function resizeCanvas() {
       canvas.width = canvas.offsetWidth;
@@ -93,10 +124,10 @@ document.addEventListener('DOMContentLoaded', () => {
       constructor() {
         this.x = Math.random() * canvas.width;
         this.y = Math.random() * canvas.height;
-        this.size = Math.random() * 2.4 + 1;
-        this.vx = (Math.random() - 0.5) * 0.55;
-        this.vy = (Math.random() - 0.5) * 0.55;
-        this.isAccent = Math.random() > 0.78;
+        this.size = Math.random() * 2.2 + 1;
+        this.vx = (Math.random() - 0.5) * 0.5;
+        this.vy = (Math.random() - 0.5) * 0.5;
+        this.isYellow = Math.random() > 0.78;
       }
 
       update() {
@@ -112,8 +143,8 @@ document.addEventListener('DOMContentLoaded', () => {
           const dist = Math.hypot(dx, dy);
           if (dist < mouse.radius && dist > 0) {
             const force = (mouse.radius - dist) / mouse.radius;
-            this.x += (dx / dist) * force * 2.2;
-            this.y += (dy / dist) * force * 2.2;
+            this.x += (dx / dist) * force * 2.4;
+            this.y += (dy / dist) * force * 2.4;
           }
         }
       }
@@ -121,14 +152,14 @@ document.addEventListener('DOMContentLoaded', () => {
       draw() {
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = this.isAccent
-          ? 'rgba(191, 48, 44, 0.55)'
-          : 'rgba(70, 35, 38, 0.28)';
+        ctx.fillStyle = this.isYellow
+          ? 'rgba(255, 217, 0, 0.72)'
+          : 'rgba(19, 82, 255, 0.75)';
         ctx.fill();
       }
     }
 
-    const count = Math.min(48, Math.floor((canvas.width * canvas.height) / 18000));
+    const count = Math.min(54, Math.floor((canvas.width * canvas.height) / 16000));
     particles = Array.from({ length: count }, () => new Particle());
 
     function animateParticles() {
@@ -143,9 +174,9 @@ document.addEventListener('DOMContentLoaded', () => {
             particles[i].x - particles[j].x,
             particles[i].y - particles[j].y
           );
-          if (dist < 115) {
+          if (dist < 120) {
             ctx.beginPath();
-            ctx.strokeStyle = `rgba(70, 35, 38, ${0.11 * (1 - dist / 115)})`;
+            ctx.strokeStyle = `rgba(19, 82, 255, ${0.22 * (1 - dist / 120)})`;
             ctx.lineWidth = 1;
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
@@ -160,15 +191,15 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ========================================================================
-     8. TYPEWRITER (CARGOS-ALVO DO RECRUTADOR)
+     8. TYPEWRITER
      ======================================================================== */
   const typewriterEl = document.getElementById('typewriter-text');
   if (typewriterEl) {
     const roles = [
-      'Suporte Técnico & CPD',
-      'Infraestrutura & Redes Locais',
-      'Automação em Python & Excel',
-      'Desenvolvedor Web & Mobile'
+      'SUPORTE TÉCNICO & CPD',
+      'INFRAESTRUTURA & REDES LAN',
+      'AUTOMAÇÃO PYTHON & EXCEL',
+      'DESENVOLVEDOR WEB & MOBILE'
     ];
     let roleIdx = 0;
     let charIdx = roles[0].length;
@@ -184,7 +215,7 @@ document.addEventListener('DOMContentLoaded', () => {
         typewriterEl.textContent = current.substring(0, charIdx);
       }
 
-      let delay = isDeleting ? 38 : 68;
+      let delay = isDeleting ? 35 : 65;
 
       if (!isDeleting && charIdx === current.length) {
         delay = 1800;
@@ -192,7 +223,7 @@ document.addEventListener('DOMContentLoaded', () => {
       } else if (isDeleting && charIdx === 0) {
         isDeleting = false;
         roleIdx = (roleIdx + 1) % roles.length;
-        delay = 320;
+        delay = 300;
       }
 
       setTimeout(typeLoop, delay);
@@ -261,7 +292,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function updateHorizontalScroll() {
     if (!horizontalSection || !horizontalTrack) return;
-    if (window.innerWidth <= 980) {
+    if (window.innerWidth <= 1024) {
       horizontalTrack.style.transform = 'none';
       return;
     }
@@ -283,7 +314,7 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', updateHorizontalScroll);
 
   /* ========================================================================
-     18. TILT 3D NOS CARDS DE PERFIL E PROJETOS
+     18. TILT 3D NOS CARDS DE FOTO E PROJETOS
      ======================================================================== */
   document.querySelectorAll('.tilt-card').forEach((card) => {
     const glare = card.querySelector('.tilt-glare');
@@ -301,7 +332,7 @@ document.addEventListener('DOMContentLoaded', () => {
       card.style.transform = `perspective(900px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
 
       if (glare) {
-        glare.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(255, 192, 123, 0.22), transparent 65%)`;
+        glare.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(255, 217, 0, 0.16), rgba(19, 82, 255, 0.12) 45%, transparent 70%)`;
       }
     });
 
@@ -311,7 +342,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ========================================================================
-     22. SKELETON SCREEN + FILTRO DE COMPETÊNCIAS E CURSOS
+     22. SKELETON SCREEN + FILTRO DE COMPETÊNCIAS
      ======================================================================== */
   const skillsData = [
     {
@@ -411,7 +442,7 @@ document.addEventListener('DOMContentLoaded', () => {
       skillsGrid.innerHTML = filtered
         .map(
           (item) => `
-          <article class="skill-card lift-card">
+          <article class="skill-card lift-card spotlight-card">
             <div class="skill-card-head">
               <span class="skill-cat">${item.tag}</span>
               <span class="skill-origin">${item.origin}</span>
