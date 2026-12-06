@@ -1,5 +1,7 @@
 /* ==========================================================================
-   ZACODE TECH // ISAC SILVA PORTFOLIO — INTERACTIVE MOTION & ENGINE (23 EFFECTS)
+   ZACODE TECH // ISAC SILVA — INTERACTIVE MOTION & 3D ENGINE
+   Implements: 23 UI/Scroll Animations + 3D Polyhedral Core + Procedural Blueprint +
+   Mathematical Telemetry Canvas + Beat-Reactive Launch Reel + Tweakpane HUD
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -12,15 +14,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const preloaderLog = document.getElementById('preloader-log');
 
   const bootSteps = [
-    '[BIOS] Verificando CPU AMD Ryzen & Memória DDR4...',
-    '[KERNEL] Carregando motores Kotlin, Python, Dart, C++, PHP & SQL...',
-    '[WEBGL] Inicializando Aurora Mesh, Partículas & Tilt 3D...',
-    '[ZACODE] Portfólio de Isac Silva pronto.'
+    '[BIOS] Verificando CPU AMD Ryzen & Memória DDR4 Dual-Channel...',
+    '[CODE] Compilando módulos Kotlin, Python, Dart, C++, PHP & SQL...',
+    '[3D/FX] Inicializando Shaders WebGL, Partículas & Física Spring...',
+    '[ZACODE] Portfólio de Isac Gonçalves da Silva pronto.'
   ];
 
   let progress = 0;
   const bootInterval = setInterval(() => {
-    progress += Math.floor(Math.random() * 18) + 12;
+    progress += Math.floor(Math.random() * 18) + 14;
     if (progress > 100) progress = 100;
     if (preloaderBar) preloaderBar.style.width = `${progress}%`;
     if (preloaderPct) preloaderPct.textContent = `${progress}%`;
@@ -33,12 +35,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (preloader) preloader.classList.add('hidden');
         document.body.classList.remove('loading');
         triggerHeroAnimations();
-      }, 320);
+      }, 300);
     }
-  }, 110);
+  }, 105);
 
   /* ------------------------------------------------------------------------
-     2. READING PROGRESS BAR (BARRA DE PROGRESSO DE LEITURA) & 16. PARALLAX
+     2. BARRA DE PROGRESSO DE LEITURA & 4. PARALLAX
      ------------------------------------------------------------------------ */
   const readingBar = document.getElementById('reading-progress');
   const parallaxItems = document.querySelectorAll('[data-parallax]');
@@ -47,12 +49,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const scrollTop = window.scrollY;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
     const ratio = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
-    if (readingBar) {
-      readingBar.style.transform = `scaleX(${ratio})`;
-    }
+    if (readingBar) readingBar.style.transform = `scaleX(${ratio})`;
 
     parallaxItems.forEach((el) => {
-      const speed = parseFloat(el.getAttribute('data-parallax')) || 0.12;
+      const speed = parseFloat(el.getAttribute('data-parallax')) || 0.1;
       const rect = el.getBoundingClientRect();
       const offset = (rect.top - window.innerHeight * 0.5) * speed;
       el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
@@ -60,13 +60,13 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { passive: true });
 
   /* ------------------------------------------------------------------------
-     4. INTERACTIVE PARTICLE CONSTELLATION CANVAS
+     18. PARTÍCULAS (2D CONSTELLATION) + HERO 3D WIREFRAME & SPARKS
      ------------------------------------------------------------------------ */
   const canvas = document.getElementById('particle-canvas');
   const ctx = canvas ? canvas.getContext('2d') : null;
   let particles = [];
   let particleSpeedMult = 1;
-  const mouse = { x: -9999, y: -9999, radius: 140 };
+  const mouse = { x: -9999, y: -9999, nx: 0, ny: 0, radius: 145 };
 
   function resizeCanvas() {
     if (!canvas) return;
@@ -79,13 +79,12 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('mousemove', (e) => {
     mouse.x = e.clientX;
     mouse.y = e.clientY;
+    mouse.nx = (e.clientX / window.innerWidth) * 2 - 1;
+    mouse.ny = (e.clientY / window.innerHeight) * 2 - 1;
   }, { passive: true });
 
   class Particle {
     constructor() {
-      this.reset();
-    }
-    reset() {
       this.x = Math.random() * (canvas ? canvas.width : window.innerWidth);
       this.y = Math.random() * (canvas ? canvas.height : window.innerHeight);
       this.vx = (Math.random() - 0.5) * 0.65;
@@ -96,7 +95,6 @@ document.addEventListener('DOMContentLoaded', () => {
     update() {
       this.x += this.vx * particleSpeedMult;
       this.y += this.vy * particleSpeedMult;
-
       if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
       if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
 
@@ -117,29 +115,26 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function initParticles(count = 64) {
-    if (!canvas) return;
-    particles = Array.from({ length: count }, () => new Particle());
-  }
-  initParticles(window.innerWidth < 768 ? 34 : 68);
+  particles = Array.from({ length: window.innerWidth < 768 ? 34 : 66 }, () => new Particle());
 
   function animateParticles() {
-    if (!ctx || !canvas) return;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    for (let i = 0; i < particles.length; i++) {
-      const p1 = particles[i];
-      p1.update();
-      p1.draw();
-      for (let j = i + 1; j < particles.length; j++) {
-        const p2 = particles[j];
-        const dist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
-        if (dist < 125) {
-          ctx.beginPath();
-          ctx.strokeStyle = `rgba(0, 240, 255, ${(1 - dist / 125) * 0.16})`;
-          ctx.lineWidth = 0.8;
-          ctx.moveTo(p1.x, p1.y);
-          ctx.lineTo(p2.x, p2.y);
-          ctx.stroke();
+    if (ctx && canvas) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < particles.length; i++) {
+        const p1 = particles[i];
+        p1.update();
+        p1.draw();
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dist = Math.hypot(p1.x - p2.x, p1.y - p2.y);
+          if (dist < 125) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(0, 240, 255, ${(1 - dist / 125) * 0.16})`;
+            ctx.lineWidth = 0.8;
+            ctx.moveTo(p1.x, p1.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.stroke();
+          }
         }
       }
     }
@@ -147,8 +142,163 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   animateParticles();
 
+  /* 3D Polyhedral Core & 3D Spark Emitter */
+  const hero3d = document.getElementById('hero-webgl-canvas');
+  if (hero3d) {
+    const hctx = hero3d.getContext('2d');
+    const resize3D = () => {
+      hero3d.width = hero3d.offsetWidth;
+      hero3d.height = hero3d.offsetHeight;
+    };
+    resize3D();
+    window.addEventListener('resize', resize3D);
+
+    const phi = (1 + Math.sqrt(5)) / 2;
+    const verts = [
+      [-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0],
+      [0, -1, phi], [0, 1, phi], [0, -1, -phi], [0, 1, -phi],
+      [phi, 0, -1], [phi, 0, 1], [-phi, 0, -1], [-phi, 0, 1]
+    ];
+    const edges = [
+      [0,1],[0,5],[0,7],[0,10],[0,11],[1,5],[1,7],[1,8],[1,9],
+      [2,3],[2,4],[2,6],[2,10],[2,11],[3,4],[3,6],[3,8],[3,9],
+      [4,5],[4,9],[4,11],[5,9],[5,11],[6,7],[6,8],[6,10],[7,8],[7,10],[8,9],[10,11]
+    ];
+    const sparks3D = Array.from({ length: 85 }, () => ({
+      theta: Math.random() * Math.PI * 2,
+      phi: Math.acos(2 * Math.random() - 1),
+      r: 1.7 + Math.random() * 1.4,
+      speed: 0.004 + Math.random() * 0.01
+    }));
+
+    let angle = 0;
+    function render3DStage() {
+      const w = hero3d.width;
+      const h = hero3d.height;
+      hctx.clearRect(0, 0, w, h);
+      angle += 0.007 * particleSpeedMult;
+      const ax = angle * 0.7 + mouse.ny * 0.35;
+      const ay = angle + mouse.nx * 0.45;
+
+      const project = ([x, y, z]) => {
+        const y1 = y * Math.cos(ax) - z * Math.sin(ax);
+        const z1 = y * Math.sin(ax) + z * Math.cos(ax);
+        const x2 = x * Math.cos(ay) + z1 * Math.sin(ay);
+        const z2 = -x * Math.sin(ay) + z1 * Math.cos(ay);
+        const fov = 420 / (z2 + 4.8);
+        return [w * 0.62 + x2 * fov, h * 0.48 + y1 * fov, z2];
+      };
+
+      const projVerts = verts.map(project);
+      hctx.save();
+      hctx.shadowBlur = 16;
+      hctx.shadowColor = '#00f0ff';
+      hctx.strokeStyle = 'rgba(0, 240, 255, 0.24)';
+      hctx.lineWidth = 1.2;
+      edges.forEach(([i, j]) => {
+        hctx.beginPath();
+        hctx.moveTo(projVerts[i][0], projVerts[i][1]);
+        hctx.lineTo(projVerts[j][0], projVerts[j][1]);
+        hctx.stroke();
+      });
+
+      sparks3D.forEach((s) => {
+        s.theta += s.speed * particleSpeedMult;
+        const sx = s.r * Math.sin(s.phi) * Math.cos(s.theta);
+        const sy = s.r * Math.sin(s.phi) * Math.sin(s.theta);
+        const sz = s.r * Math.cos(s.phi);
+        const [px, py, pz] = project([sx, sy, sz]);
+        const alpha = Math.max(0.15, Math.min(0.85, (2.5 - pz) / 4));
+        hctx.fillStyle = pz > 0 ? `rgba(124, 58, 237, ${alpha})` : `rgba(16, 185, 129, ${alpha})`;
+        hctx.beginPath();
+        hctx.arc(px, py, pz < 0 ? 2.4 : 1.4, 0, Math.PI * 2);
+        hctx.fill();
+      });
+      hctx.restore();
+      requestAnimationFrame(render3DStage);
+    }
+    render3DStage();
+  }
+
+  /* Procedural Architectural Blueprint Traces around Avatar */
+  const bpCanvas = document.getElementById('blueprint-art-canvas');
+  if (bpCanvas) {
+    const bctx = bpCanvas.getContext('2d');
+    let bpT = 0;
+    function drawBlueprint() {
+      const w = (bpCanvas.width = bpCanvas.offsetWidth);
+      const h = (bpCanvas.height = bpCanvas.offsetHeight);
+      bctx.clearRect(0, 0, w, h);
+      bpT += 0.015;
+      bctx.strokeStyle = 'rgba(0, 240, 255, 0.28)';
+      bctx.lineWidth = 1.2;
+      bctx.setLineDash([8, 6]);
+      bctx.lineDashOffset = -bpT * 18;
+      bctx.strokeRect(14, 14, w - 28, h - 28);
+      bctx.setLineDash([]);
+
+      const len = 24;
+      bctx.strokeStyle = '#10b981';
+      bctx.lineWidth = 2.2;
+      [[10,10,1,1],[w-10,10,-1,1],[10,h-10,1,-1],[w-10,h-10,-1,-1]].forEach(([x,y,dx,dy]) => {
+        bctx.beginPath();
+        bctx.moveTo(x + dx * len, y);
+        bctx.lineTo(x, y);
+        bctx.lineTo(x, y + dy * len);
+        bctx.stroke();
+      });
+      requestAnimationFrame(drawBlueprint);
+    }
+    drawBlueprint();
+  }
+
+  /* Mathematical & Hardware Telemetry Waveform Canvas */
+  const manimCanvas = document.getElementById('manim-telemetry-canvas');
+  if (manimCanvas) {
+    const mctx = manimCanvas.getContext('2d');
+    let phase = 0;
+    function drawTelemetry() {
+      const w = (manimCanvas.width = manimCanvas.offsetWidth);
+      const h = (manimCanvas.height = manimCanvas.offsetHeight);
+      mctx.clearRect(0, 0, w, h);
+
+      mctx.strokeStyle = 'rgba(148, 163, 184, 0.1)';
+      mctx.lineWidth = 1;
+      for (let gx = 0; gx < w; gx += 32) {
+        mctx.beginPath(); mctx.moveTo(gx, 0); mctx.lineTo(gx, h); mctx.stroke();
+      }
+      for (let gy = 0; gy < h; gy += 26) {
+        mctx.beginPath(); mctx.moveTo(0, gy); mctx.lineTo(w, gy); mctx.stroke();
+      }
+
+      phase += 0.045;
+      mctx.beginPath();
+      mctx.strokeStyle = '#00f0ff';
+      mctx.lineWidth = 2.2;
+      for (let x = 0; x <= w; x += 3) {
+        const t = (x / w) * Math.PI * 4 + phase;
+        const y = h * 0.5 + Math.sin(t) * 24 + Math.sin(t * 2.5) * 10 + Math.cos(t * 0.5) * 8;
+        if (x === 0) mctx.moveTo(x, y); else mctx.lineTo(x, y);
+      }
+      mctx.stroke();
+
+      mctx.beginPath();
+      mctx.strokeStyle = '#10b981';
+      mctx.lineWidth = 1.6;
+      for (let x = 0; x <= w; x += 4) {
+        const t = (x / w) * Math.PI * 3 - phase * 0.7;
+        const y = h * 0.55 + Math.cos(t) * 18;
+        if (x === 0) mctx.moveTo(x, y); else mctx.lineTo(x, y);
+      }
+      mctx.stroke();
+
+      requestAnimationFrame(drawTelemetry);
+    }
+    drawTelemetry();
+  }
+
   /* ------------------------------------------------------------------------
-     6. STAGGERED TEXT SPLITTER
+     13. STAGGERED TEXT SPLITTER
      ------------------------------------------------------------------------ */
   document.querySelectorAll('.stagger-text').forEach((el) => {
     const rawText = el.textContent.trim();
@@ -161,7 +311,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const charSpan = document.createElement('span');
         charSpan.className = 'stagger-char';
         charSpan.textContent = ch;
-        charSpan.style.transitionDelay = `${charIndex * 24}ms`;
+        charSpan.style.transitionDelay = `${charIndex * 22}ms`;
         charIndex++;
         wordSpan.appendChild(charSpan);
       });
@@ -176,49 +326,44 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ------------------------------------------------------------------------
-     7. TYPEWRITER LOOP
+     14. TYPEWRITER
      ------------------------------------------------------------------------ */
   const typewriterEl = document.getElementById('typewriter-text');
   const phrases = [
-    'Desenvolvedor Full-Stack, Mobile & Jogos',
-    'Técnico de Hardware & Montagem PC Custom',
-    'Fundador & Lead Dev da ZaCode tech',
-    'Especialista em Kotlin, Python, Dart, C++, PHP & WebGL'
+    'Desenvolvedor Full-Stack, Mobile & WebGL 3D',
+    'Técnico de Hardware & Manutenção de Computadores',
+    'Fundador & Lead Developer da ZaCode tech',
+    'Kotlin • Python • Dart • C++ • PHP • SQL • GDScript'
   ];
-  let phraseIdx = 0;
-  let letterIdx = 0;
-  let isDeleting = false;
+  let phraseIdx = 0, letterIdx = 0, isDeleting = false;
 
   function runTypewriter() {
     if (!typewriterEl) return;
     const current = phrases[phraseIdx];
     typewriterEl.textContent = current.substring(0, letterIdx);
-
     if (!isDeleting && letterIdx < current.length) {
       letterIdx++;
-      setTimeout(runTypewriter, 48);
+      setTimeout(runTypewriter, 45);
     } else if (!isDeleting && letterIdx === current.length) {
       isDeleting = true;
       setTimeout(runTypewriter, 1850);
     } else if (isDeleting && letterIdx > 0) {
       letterIdx--;
-      setTimeout(runTypewriter, 26);
+      setTimeout(runTypewriter, 25);
     } else {
       isDeleting = false;
       phraseIdx = (phraseIdx + 1) % phrases.length;
-      setTimeout(runTypewriter, 320);
+      setTimeout(runTypewriter, 300);
     }
   }
   runTypewriter();
 
   /* ------------------------------------------------------------------------
-     8, 13, 14, 15. INTERSECTION OBSERVER (MASK, FADE, SLIDE, ZOOM, STAGGER)
+     1, 2, 3, 16. SCROLL REVEAL OBSERVER
      ------------------------------------------------------------------------ */
   const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-      }
+      if (entry.isIntersecting) entry.target.classList.add('is-visible');
     });
   }, { threshold: 0.14 });
 
@@ -227,7 +372,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ------------------------------------------------------------------------
-     9. MAGNETIC BUTTON PHYSICS
+     8. MAGNETIC BUTTON PHYSICS
      ------------------------------------------------------------------------ */
   document.querySelectorAll('.magnetic-btn').forEach((btn) => {
     btn.addEventListener('mousemove', (e) => {
@@ -260,7 +405,7 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ------------------------------------------------------------------------
-     19. TILT 3D WITH DYNAMIC SPECULAR GLARE
+     11. TILT 3D WITH DYNAMIC SPECULAR GLARE
      ------------------------------------------------------------------------ */
   function bindTilt3D(root = document) {
     root.querySelectorAll('.tilt-3d').forEach((card) => {
@@ -293,7 +438,7 @@ document.addEventListener('DOMContentLoaded', () => {
   bindTilt3D();
 
   /* ------------------------------------------------------------------------
-     17. HORIZONTAL SCROLL GALLERY (BUTTONS + DRAG + WHEEL ASSIST)
+     5. SCROLL HORIZONTAL + 20. SKELETON SCREEN (PROJECTS)
      ------------------------------------------------------------------------ */
   const hTrack = document.getElementById('projects-track');
   const hPrev = document.getElementById('h-prev');
@@ -303,10 +448,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (hPrev) hPrev.addEventListener('click', () => hTrack.scrollBy({ left: -390, behavior: 'smooth' }));
     if (hNext) hNext.addEventListener('click', () => hTrack.scrollBy({ left: 390, behavior: 'smooth' }));
 
-    let isDown = false;
-    let startX = 0;
-    let scrollLeft = 0;
-
+    let isDown = false, startX = 0, scrollLeft = 0;
     hTrack.addEventListener('mousedown', (e) => {
       isDown = true;
       startX = e.pageX - hTrack.offsetLeft;
@@ -317,14 +459,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!isDown) return;
       e.preventDefault();
       const x = e.pageX - hTrack.offsetLeft;
-      const walk = (x - startX) * 1.4;
-      hTrack.scrollLeft = scrollLeft - walk;
+      hTrack.scrollLeft = scrollLeft - (x - startX) * 1.4;
     });
   }
 
-  /* ------------------------------------------------------------------------
-     22. SKELETON SCREEN SHIMMER FILTERING (PROJECTS & AI MOTION SKILLS)
-     ------------------------------------------------------------------------ */
   const projectsData = [
     {
       cat: 'mobile',
@@ -387,7 +525,7 @@ document.addEventListener('DOMContentLoaded', () => {
       catLabel: 'AUTOMAÇÃO, DADOS & E-COMMERCE',
       title: 'ZacCode, NilMapa & Lojas 3D',
       img: 'assets/img/proj-zacfurniture.png',
-      desc: 'Coletor de inventário, scraper Python/Selenium (Gestão Flash), editor de estoque NilMapa e e-commerces com Pix (Team Lobo, Mood Carioca, Doce Elena).',
+      desc: 'Coletor de inventário, scraper Python/Selenium (Gestão Flash), editor visual de layout NilMapa e e-commerces com Pix (Team Lobo, Mood Carioca, Doce Elena).',
       tags: ['Python', 'Selenium', 'HTML5/CSS3/JS', 'Firebase']
     }
   ];
@@ -419,9 +557,8 @@ document.addEventListener('DOMContentLoaded', () => {
         </article>
       `).join('');
       bindTilt3D(hTrack);
-    }, 420);
+    }, 380);
   }
-
   renderProjectsWithSkeleton('all');
 
   document.querySelectorAll('[data-proj-filter]').forEach((btn) => {
@@ -433,68 +570,173 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ------------------------------------------------------------------------
-     18 AI MOTION & CREATIVE ENGINEERING SKILLS CATALOG
+     INTERACTIVE BEAT-REACTIVE LAUNCH REEL (WITH WORD-SYNCED CAPTIONS)
      ------------------------------------------------------------------------ */
-  const aiSkillsData = [
-    { cat: 'agents', catLabel: '1. Agentes IA & Motion', name: 'Leonxlnx/cinetic', desc: 'Direção cinematográfica automatizada para launch films, teasers e motion design rítmico via código.', url: 'https://github.com/Leonxlnx/cinetic' },
-    { cat: 'agents', catLabel: '1. Agentes IA & Motion', name: 'remotion-dev/skills', desc: 'Boas práticas oficiais da Remotion para vídeos programáticos em React, legendas e mapas animados.', url: 'https://github.com/remotion-dev/skills' },
-    { cat: 'agents', catLabel: '1. Agentes IA & Motion', name: 'LottieFiles/motion-design-skill', desc: 'Princípios universais de motion design (timing, easing, coreografia e física de UI) para agentes de IA.', url: 'https://github.com/LottieFiles' },
-    { cat: 'agents', catLabel: '1. Agentes IA & Motion', name: 'Tejashmakwana/motionmaxxing', desc: 'Refinamento visual "anti-slop" para elevar vídeos gerados por IA ao padrão de estúdio profissional.', url: 'https://github.com/Tejashmakwana' },
-    { cat: 'agents', catLabel: '1. Agentes IA & Motion', name: 'NiazMorshed2007/reanimate', desc: 'Engenharia reversa frame a frame de qualquer animação com validação matemática de movimento.', url: 'https://github.com/NiazMorshed2007' },
-    { cat: 'agents', catLabel: '1. Agentes IA & Motion', name: 'Vincentwei1021/mg-styles-15', desc: 'Coleção de 15 estilos completos de motion graphics acompanhados de código-fonte pronto.', url: 'https://github.com/Vincentwei1021' },
-    { cat: 'agents', catLabel: '1. Agentes IA & Motion', name: 'alchaincyf/huashu-art-motion', desc: '35 estilos visuais e 9 estruturas narrativas que transformam código em pinturas animadas.', url: 'https://github.com/alchaincyf' },
-    { cat: 'agents', catLabel: '1. Agentes IA & Motion', name: 'alexgreensh/anidoodle', desc: 'Motor determinístico para ilustrar e animar em 32 estilos artísticos (giz, aquarela, colagem).', url: 'https://github.com/alexgreensh/anidoodle' },
-    { cat: 'agents', catLabel: '1. Agentes IA & Motion', name: 'EL4CTEO/blender-skills', desc: '28 workflows automatizados no Blender 5.3 via Python (modelagem, rigging, PBR e render).', url: 'https://github.com/EL4CTEO/blender-skills' },
-    { cat: 'engines', catLabel: '2. Motores Vídeo & Math', name: 'storytold/effectcraft', desc: 'Editor de motion graphics e VFX open-source escrito em Rust para desktop e navegador.', url: 'https://github.com/storytold/effectcraft' },
-    { cat: 'engines', catLabel: '2. Motores Vídeo & Math', name: 'ManimCommunity/manim', desc: 'Framework Python de animações matemáticas e explicativas de alta precisão (estilo 3Blue1Brown).', url: 'https://github.com/ManimCommunity/manim' },
-    { cat: 'engines', catLabel: '2. Motores Vídeo & Math', name: 'FFmpeg/FFmpeg', desc: 'Pipeline essencial de linha de comando para codificação, corte, filtros e conversão audiovisual.', url: 'https://github.com/FFmpeg/FFmpeg' },
-    { cat: 'audio', catLabel: '3. Áudio & Mídia Aberta', name: 'm-bain/whisperX', desc: 'Transcrição e alinhamento preciso no nível da palavra para sincronizar legendas e cortes.', url: 'https://github.com/m-bain/whisperX' },
-    { cat: 'audio', catLabel: '3. Áudio & Mídia Aberta', name: 'librosa/librosa', desc: 'Análise espectral de áudio em Python para detectar beats e picos que guiam animações no ritmo.', url: 'https://github.com/librosa/librosa' },
-    { cat: 'audio', catLabel: '3. Áudio & Mídia Aberta', name: 'api.openverse.org/v1/', desc: 'API aberta para indexar imagens e áudios Creative Commons e domínio público.', url: 'https://api.openverse.org/v1/' },
-    { cat: 'web3d', catLabel: '4. Web 3D & UI Controls', name: 'pmndrs/react-postprocessing', desc: 'Shaders de pós-processamento (bloom, depth-of-field, grain) para cenas 3D em React Three Fiber.', url: 'https://github.com/pmndrs/react-postprocessing' },
-    { cat: 'web3d', catLabel: '4. Web 3D & UI Controls', name: 'Alchemist0823/three.quarks', desc: 'Sistema de partículas de alta performance para fogo, fumaça e explosões em Three.js.', url: 'https://github.com/Alchemist0823/three.quarks' },
-    { cat: 'web3d', catLabel: '4. Web 3D & UI Controls', name: 'cocopon/tweakpane', desc: 'Painel minimalista de parâmetros em tempo real para calibrar shaders, curvas e animações.', url: 'https://github.com/cocopon/tweakpane' }
+  const reelModal = document.getElementById('reel-modal');
+  const reelCanvas = document.getElementById('reel-canvas');
+  const reelCaptions = document.getElementById('reel-captions');
+  let reelAnimId = null;
+  let audioCtx = null;
+  let beatTimer = null;
+
+  const reelScenes = [
+    {
+      title: 'ISAC GONÇALVES DA SILVA',
+      sub: 'FUNDADOR & LEAD DEV // ZACODE TECH',
+      caption: 'Engenharia de software e arquitetura de hardware unidas em cada projeto.'
+    },
+    {
+      title: 'MOBILE & VISÃO COMPUTACIONAL',
+      sub: 'KOTLIN • FLUTTER • DART • ML KIT',
+      caption: 'Aplicativos publicados na Google Play como ZacLens, ZacVôlei e ZacGym.'
+    },
+    {
+      title: 'WEB 3D, PYTHON & AUTOMAÇÃO',
+      sub: 'THREE.JS • GSAP • FASTAPI • SQL • PHP • C++',
+      caption: 'Configuradores 3D interativos, sistemas corporativos e automação inteligente.'
+    },
+    {
+      title: 'HARDWARE & MANUTENÇÃO PC',
+      sub: 'AMD RYZEN • RADEON • DDR4 • DIAGNÓSTICO BIOS',
+      caption: 'Montagem customizada, engenharia térmica e suporte técnico de alta precisão.'
+    }
   ];
 
-  const aiGrid = document.getElementById('ai-skills-grid');
-  function renderAiSkills(cat = 'all') {
-    if (!aiGrid) return;
-    aiGrid.innerHTML = Array.from({ length: 6 }).map(() => `
-      <div class="ai-skill-card">
-        <div class="skeleton-box sk-line short"></div>
-        <div class="skeleton-box sk-title"></div>
-        <div class="skeleton-box sk-line"></div>
-      </div>
-    `).join('');
-
-    setTimeout(() => {
-      const list = cat === 'all' ? aiSkillsData : aiSkillsData.filter(s => s.cat === cat);
-      aiGrid.innerHTML = list.map((s) => `
-        <div class="ai-skill-card tilt-3d lift-card">
-          <div>
-            <span class="ai-skill-cat">${s.catLabel}</span>
-            <h4 class="ai-skill-name">${s.name}</h4>
-            <p class="ai-skill-desc">${s.desc}</p>
-          </div>
-          <a class="ai-skill-link animated-underline" href="${s.url}" target="_blank" rel="noopener">Explorar Repositório →</a>
-        </div>
-      `).join('');
-      bindTilt3D(aiGrid);
-    }, 300);
+  function startAmbientBeat() {
+    try {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      let step = 0;
+      const notes = [110, 130.81, 146.83, 164.81];
+      beatTimer = setInterval(() => {
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = step % 4 === 0 ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(notes[step % notes.length], audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 0.32);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.34);
+        step++;
+      }, 420);
+    } catch (_) {}
   }
-  renderAiSkills('all');
 
-  document.querySelectorAll('[data-skill-filter]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('[data-skill-filter]').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderAiSkills(btn.getAttribute('data-skill-filter'));
+  function stopAmbientBeat() {
+    if (beatTimer) clearInterval(beatTimer);
+    beatTimer = null;
+    if (audioCtx) {
+      audioCtx.close().catch(() => {});
+      audioCtx = null;
+    }
+  }
+
+  function playLaunchReel() {
+    if (!reelModal || !reelCanvas) return;
+    reelModal.classList.add('active');
+    startAmbientBeat();
+    const rctx = reelCanvas.getContext('2d');
+    const startTime = performance.now();
+    const sceneDuration = 3400;
+
+    function frame(now) {
+      const w = (reelCanvas.width = reelCanvas.offsetWidth);
+      const h = (reelCanvas.height = reelCanvas.offsetHeight);
+      const elapsed = now - startTime;
+      const totalCycle = sceneDuration * reelScenes.length;
+      const loopTime = elapsed % totalCycle;
+      const sceneIdx = Math.floor(loopTime / sceneDuration);
+      const sceneProgress = (loopTime % sceneDuration) / sceneDuration;
+      const scene = reelScenes[sceneIdx];
+
+      const beatPulse = Math.pow(1 - ((elapsed % 420) / 420), 2);
+
+      rctx.fillStyle = '#040711';
+      rctx.fillRect(0, 0, w, h);
+
+      const barCount = 32;
+      const barW = w / barCount;
+      for (let i = 0; i < barCount; i++) {
+        const wave = Math.abs(Math.sin(i * 0.35 + elapsed * 0.006));
+        const bh = (22 + wave * 65) * (0.55 + beatPulse * 0.65);
+        rctx.fillStyle = i % 2 === 0 ? 'rgba(0, 240, 255, 0.22)' : 'rgba(124, 58, 237, 0.22)';
+        rctx.fillRect(i * barW + 2, h - bh, barW - 4, bh);
+      }
+
+      rctx.beginPath();
+      rctx.arc(w / 2, h / 2, 70 + beatPulse * 28, 0, Math.PI * 2);
+      rctx.strokeStyle = 'rgba(0, 240, 255, 0.35)';
+      rctx.lineWidth = 2;
+      rctx.stroke();
+
+      rctx.textAlign = 'center';
+      rctx.fillStyle = '#00f0ff';
+      rctx.font = '700 14px "JetBrains Mono", monospace';
+      rctx.fillText(scene.sub, w / 2, h / 2 - 26);
+
+      rctx.fillStyle = '#f8fafc';
+      rctx.font = '800 30px "Space Grotesk", sans-serif';
+      rctx.fillText(scene.title, w / 2, h / 2 + 16);
+
+      if (reelCaptions) {
+        const words = scene.caption.split(' ');
+        const activeWordIdx = Math.floor(sceneProgress * words.length);
+        reelCaptions.innerHTML = words.map((wd, idx) =>
+          `<span class="cap-word ${idx <= activeWordIdx ? 'active' : ''}">${wd}</span>`
+        ).join('');
+      }
+
+      reelAnimId = requestAnimationFrame(frame);
+    }
+    reelAnimId = requestAnimationFrame(frame);
+  }
+
+  function closeLaunchReel() {
+    if (reelModal) reelModal.classList.remove('active');
+    if (reelAnimId) cancelAnimationFrame(reelAnimId);
+    stopAmbientBeat();
+  }
+
+  document.querySelectorAll('[data-open-reel]').forEach(b => b.addEventListener('click', playLaunchReel));
+  document.querySelectorAll('[data-close-reel]').forEach(b => b.addEventListener('click', closeLaunchReel));
+
+  /* ------------------------------------------------------------------------
+     22. ACCORDION SUAVE
+     ------------------------------------------------------------------------ */
+  document.querySelectorAll('.accordion-trigger').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const item = trigger.closest('.accordion-item');
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
     });
   });
 
   /* ------------------------------------------------------------------------
-     TWEAKPANE-INSPIRED LIVE MOTION INSPECTOR
+     CV MODAL, CLIPBOARD TOAST & COLLAPSIBLE FX HUD
      ------------------------------------------------------------------------ */
+  const cvModal = document.getElementById('cv-modal');
+  document.querySelectorAll('[data-open-cv]').forEach(btn => btn.addEventListener('click', () => cvModal && cvModal.classList.add('active')));
+  document.querySelectorAll('[data-close-cv]').forEach(btn => btn.addEventListener('click', () => cvModal && cvModal.classList.remove('active')));
+
+  const copyPhoneBtn = document.getElementById('copy-phone-btn');
+  const toast = document.getElementById('toast');
+  if (copyPhoneBtn && toast) {
+    copyPhoneBtn.addEventListener('click', () => {
+      navigator.clipboard?.writeText('(21) 98281-4880');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    });
+  }
+
+  const tpToggle = document.getElementById('tp-toggle');
+  const tpDrawer = document.getElementById('tp-drawer');
+  if (tpToggle && tpDrawer) {
+    tpToggle.addEventListener('click', () => tpDrawer.classList.toggle('open'));
+  }
+
   const ctrlParticles = document.getElementById('ctrl-particles');
   const ctrlAurora = document.getElementById('ctrl-aurora');
   const ctrlHue = document.getElementById('ctrl-hue');
@@ -525,39 +767,6 @@ document.addEventListener('DOMContentLoaded', () => {
       const mult = parseFloat(e.target.value);
       document.documentElement.style.setProperty('--tilt-multiplier', mult);
       document.getElementById('val-tilt').textContent = `${mult.toFixed(1)}x`;
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     23. ACCORDION SUAVE
-     ------------------------------------------------------------------------ */
-  document.querySelectorAll('.accordion-trigger').forEach((trigger) => {
-    trigger.addEventListener('click', () => {
-      const item = trigger.closest('.accordion-item');
-      const isOpen = item.classList.contains('open');
-      document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('open'));
-      if (!isOpen) item.classList.add('open');
-    });
-  });
-
-  /* ------------------------------------------------------------------------
-     CV / RESUME MODAL & CLIPBOARD TOAST
-     ------------------------------------------------------------------------ */
-  const cvModal = document.getElementById('cv-modal');
-  document.querySelectorAll('[data-open-cv]').forEach(btn => {
-    btn.addEventListener('click', () => cvModal && cvModal.classList.add('active'));
-  });
-  document.querySelectorAll('[data-close-cv]').forEach(btn => {
-    btn.addEventListener('click', () => cvModal && cvModal.classList.remove('active'));
-  });
-
-  const copyPhoneBtn = document.getElementById('copy-phone-btn');
-  const toast = document.getElementById('toast');
-  if (copyPhoneBtn && toast) {
-    copyPhoneBtn.addEventListener('click', () => {
-      navigator.clipboard?.writeText('(21) 98281-4880');
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2600);
     });
   }
 });
