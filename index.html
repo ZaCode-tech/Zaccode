@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Isac Silva (ZaCode tech) — Desenvolvedor Full-Stack, Mobile &amp; Técnico de Hardware</title>
-  <meta name="description" content="Portfólio técnico de Isac Gonçalves da Silva (ZaCode tech). Desenvolvimento Full-Stack, Android (Kotlin/Flutter), Python, C++, WebGL 3D, Manutenção de Computadores e Arquitetura de Hardware." />
+  <meta name="description" content="Portfólio profissional de Isac Gonçalves da Silva (ZaCode tech). Desenvolvimento Full-Stack, Android (Kotlin/Flutter), Python, C++, WebGL 3D e Manutenção de Computadores." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -12,11 +12,14 @@
 </head>
 <body class="loading">
 
+  <!-- Post-Processing Film Grain Overlay -->
+  <div class="postfx-grain" aria-hidden="true"></div>
+
   <!-- 1. PRELOADER -->
   <div id="preloader" aria-label="Carregando portfólio">
     <div class="preloader-box">
       <div class="preloader-header">
-        <span>ZACODE_BIOS // BOOT v2026</span>
+        <span>ZACODE_BIOS // SYSTEM BOOT</span>
         <span id="preloader-pct">0%</span>
       </div>
       <div class="preloader-log" id="preloader-log">[INIT] Iniciando ambiente de Isac Silva...</div>
@@ -36,7 +39,7 @@
     <div class="aurora-orb aurora-orb-3"></div>
   </div>
 
-  <!-- 4. PARTÍCULAS INTERATIVAS -->
+  <!-- 4. PARTÍCULAS -->
   <canvas id="particle-canvas" aria-hidden="true"></canvas>
 
   <!-- NAVBAR -->
@@ -51,8 +54,7 @@
           <li><a class="animated-underline" href="#linguagens">Linguagens &amp; Web</a></li>
           <li><a class="animated-underline" href="#hardware">Hardware &amp; PC</a></li>
           <li><a class="animated-underline" href="#projetos">Projetos</a></li>
-          <li><a class="animated-underline" href="#ai-motion">18 AI Motion Skills</a></li>
-          <li><a class="animated-underline" href="#faq">FAQ</a></li>
+          <li><a class="animated-underline" href="#faq">Diferenciais</a></li>
         </ul>
       </nav>
       <div class="nav-actions">
@@ -69,6 +71,7 @@
   <main id="topo">
     <!-- HERO SECTION -->
     <section class="hero">
+      <canvas id="hero-webgl-canvas" aria-hidden="true"></canvas>
       <div class="container hero-grid">
         <div>
           <div class="eyebrow-badge anim-fade-in">
@@ -80,22 +83,23 @@
             Isac Gonçalves da Silva — Código, 3D &amp; Engenharia de Hardware
           </h1>
 
-          <!-- 7. TYPEWRITER -->
+          <!-- 14. TYPEWRITER -->
           <div class="typewriter-line" aria-live="polite">
             <span>&gt;</span>
             <span id="typewriter-text"></span>
             <span class="typewriter-cursor"></span>
           </div>
 
+          <!-- 16. TEXT MASK / REVEAL -->
           <p class="hero-desc text-mask-reveal">
-            Fundador e Lead Developer da <strong>ZaCode tech</strong>, graduando em <strong>Análise e Desenvolvimento de Sistemas (Universidade Veiga de Almeida)</strong> e técnico especialista em montagem, diagnóstico e manutenção de computadores. Construo aplicativos Android publicados na Google Play, plataformas WebGL/3D, automações em Python e arquiteturas PC de alta performance.
+            Fundador e Lead Developer da <strong>ZaCode tech</strong>, graduando em <strong>Análise e Desenvolvimento de Sistemas (Universidade Veiga de Almeida)</strong> e técnico especialista em montagem, diagnóstico e manutenção de computadores. Desenvolvo aplicativos Android publicados na Google Play, plataformas WebGL/3D, automações em Python e estações PC de alta performance.
           </p>
 
           <div class="hero-cta-group anim-slide-up">
-            <a href="#projetos" class="btn btn-primary magnetic-btn ripple-trigger">
-              <span>Explorar Projetos</span>
-            </a>
-            <button class="btn btn-outline btn-fill magnetic-btn ripple-trigger" data-open-cv>
+            <button class="btn btn-primary magnetic-btn ripple-trigger" data-open-reel type="button">
+              <span>▶ Pitch Interativo (Áudio + 3D)</span>
+            </button>
+            <button class="btn btn-outline btn-fill magnetic-btn ripple-trigger" data-open-cv type="button">
               <span>Abrir Currículo Completo</span>
             </button>
             <button id="copy-phone-btn" class="btn btn-outline ripple-trigger" type="button">
@@ -106,7 +110,7 @@
           <div class="hero-metrics">
             <div class="metric-card anim-zoom-in lift-card">
               <div class="metric-value">14+</div>
-              <div class="metric-label">Sistemas, Apps &amp; Jogos Desenvolvidos</div>
+              <div class="metric-label">Sistemas, Apps &amp; Jogos Criados</div>
             </div>
             <div class="metric-card anim-zoom-in lift-card">
               <div class="metric-value">11+</div>
@@ -120,8 +124,9 @@
         </div>
 
         <div class="hero-visual anim-zoom-in" data-parallax="-0.08">
-          <!-- 5. MORPHING BLOB -->
+          <!-- 19. MORPHING / BLOBS -->
           <div class="morph-blob" aria-hidden="true"></div>
+          <canvas id="blueprint-art-canvas" aria-hidden="true"></canvas>
           <div class="avatar-card tilt-3d">
             <span class="floating-chip chip-top">Google Play: ZacCode tech</span>
             <img src="assets/img/avatar-isac.png" alt="Ilustração técnica de Isac Silva — ZaCode tech" />
@@ -131,7 +136,7 @@
       </div>
     </section>
 
-    <!-- 21. MARQUEE DUPLO -->
+    <!-- 15. MARQUEE DUPLO -->
     <div class="marquee-section" aria-label="Tecnologias e Competências">
       <div class="marquee-wrapper">
         <div class="marquee-track">
@@ -176,14 +181,14 @@
       </div>
     </div>
 
-    <!-- 18. STICKY REVEAL — TRAJETÓRIA PROFISSIONAL & FORMAÇÃO -->
+    <!-- 6. STICKY REVEAL — TRAJETÓRIA PROFISSIONAL & FORMAÇÃO -->
     <section id="trajetoria">
       <div class="container">
         <div class="section-header">
           <div class="section-kicker">// 01. DESEMPENHO PROFISSIONAL &amp; FORMAÇÃO</div>
           <h2 class="section-title text-mask-reveal">Experiência real unindo TI, Desenvolvimento e Operação</h2>
           <p class="section-subtitle anim-fade-in">
-            Uma trajetória construída com disciplina operacional, suporte técnico prático e engenharia de software orientada a resolver problemas reais de empresas e usuários.
+            Trajetória pautada por entrega técnica, resolução de problemas reais em hardware e software e evolução contínua na engenharia de sistemas.
           </p>
         </div>
 
@@ -213,7 +218,7 @@
               <h3>Fundador &amp; Desenvolvedor Full-Stack / Mobile</h3>
               <div class="timeline-org">ZaCode tech (Google Play: ZacCode tech)</div>
               <p style="color: var(--text-secondary); font-size: 0.94rem;">
-                Concepção, arquitetura e publicação de aplicativos Android nativos e multiplataforma (ZacLens, ZacVôlei, ZacGym, ZacPoint, ZacProtect, ZACurrículo), sistemas web com modelagem 3D/WebGL (ZacFurniture), e-commerces com integração Pix e bots/servidores em Python FastAPI.
+                Concepção, arquitetura e publicação de aplicativos Android nativos e multiplataforma (ZacLens, ZacVôlei, ZacGym, ZacPoint, ZacProtect, ZACurrículo), plataformas web com modelagem 3D/WebGL (ZacFurniture), e-commerces com integração Pix e servidores em Python FastAPI.
               </p>
             </article>
 
@@ -222,7 +227,7 @@
               <h3>Auxiliar de Escritório &amp; Suporte Técnico de TI</h3>
               <div class="timeline-org">Tids Papelaria</div>
               <p style="color: var(--text-secondary); font-size: 0.94rem;">
-                Responsável por suporte técnico em computadores, manutenção preventiva/corretiva de estações de trabalho, auditoria e controle de inventário de estoque, rotinas administrativas e automação de relatórios utilizando Excel Avançado e scripts próprios.
+                Responsável por suporte técnico em computadores, manutenção preventiva e corretiva de estações de trabalho, auditoria de inventário e estoque, rotinas administrativas e automação de planilhas com Excel Avançado e scripts próprios.
               </p>
             </article>
 
@@ -231,7 +236,7 @@
               <h3>Operador de Loja &amp; Logística</h3>
               <div class="timeline-org">Vianense Supermercado</div>
               <p style="color: var(--text-secondary); font-size: 0.94rem;">
-                Atuação consistente por quase 3 anos em operação de varejo de alto fluxo, controle rigoroso de mercadorias, organização logística e atendimento ao público — experiência que inspirou a criação de ferramentas como o scanner ZacLens e o coletor ZacCode.
+                Atuação sólida por quase 3 anos em operação comercial de alto fluxo, controle rigoroso de mercadorias e logística — vivência prática que originou ferramentas como o scanner visual ZacLens e o coletor de inventário ZacCode.
               </p>
             </article>
 
@@ -240,7 +245,7 @@
               <h3>Análise e Desenvolvimento de Sistemas (Graduação)</h3>
               <div class="timeline-org">Universidade Veiga de Almeida (UVA) • Ensino Médio: CIEP Salgado Filho (2020)</div>
               <p style="color: var(--text-secondary); font-size: 0.94rem;">
-                Qualificações complementares concluídas em 2026: <strong>Programação em Python Avançado</strong>, <strong>Excel Avançado</strong>, <strong>Gestão de Estoque</strong>, <strong>Pacote Office Avançado</strong>, <strong>Auxiliar Administrativo e Financeiro</strong>, <strong>Assistente de RH</strong> e <strong>Inteligência Emocional</strong>. Leitura técnica: <em>O Programador Pragmático</em>.
+                Qualificações concluídas em 2026: <strong>Programação em Python Avançado</strong>, <strong>Excel Avançado</strong>, <strong>Gestão de Estoque</strong>, <strong>Pacote Office Avançado</strong>, <strong>Auxiliar Administrativo e Financeiro</strong>, <strong>Assistente de RH</strong> e <strong>Inteligência Emocional</strong>. Leitura técnica: <em>O Programador Pragmático</em>.
               </p>
             </article>
           </div>
@@ -255,7 +260,7 @@
           <div class="section-kicker">// 02. STACK DE CÓDIGO &amp; DESENVOLVIMENTO WEB</div>
           <h2 class="section-title text-mask-reveal">Todas as Linguagens de Programação &amp; Web</h2>
           <p class="section-subtitle anim-fade-in">
-            Domínio multi-paradigma abrangendo aplicativos móveis nativos, backends escaláveis, bancos de dados relacionais/NoSQL, motores de jogos e interfaces web cinematográficas.
+            Domínio multi-paradigma abrangendo aplicativos móveis nativos, backends escaláveis, bancos de dados relacionais/NoSQL, motores de jogos e interfaces web interativas em 3D.
           </p>
         </div>
 
@@ -263,7 +268,7 @@
           <div class="lift-card tilt-3d anim-slide-up">
             <h3 class="skill-group-title">📱 Mobile, Desktop &amp; Games</h3>
             <p style="color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 1rem;">
-              Desenvolvimento nativo Android, apps híbridos fluidos e lógica de jogos 2D/3D com suporte a sensores e câmera.
+              Desenvolvimento nativo Android, apps híbridos de alta fluidez e jogos 2D/3D com suporte a sensores e visão computacional.
             </p>
             <div class="skill-pills">
               <span class="skill-pill">Kotlin</span>
@@ -279,7 +284,7 @@
           <div class="lift-card tilt-3d anim-slide-up">
             <h3 class="skill-group-title">🌐 Linguagens Web &amp; Motion 3D</h3>
             <p style="color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 1rem;">
-              Construção de sites responsivos, e-commerces, landing pages de alta conversão e configuradores 3D no navegador.
+              Criação de sites responsivos, e-commerces completos, landing pages de alta conversão e configuradores 3D no navegador.
             </p>
             <div class="skill-pills">
               <span class="skill-pill">HTML5 Semântico</span>
@@ -320,7 +325,7 @@
             <div class="section-kicker">// 03. TÉCNICO DE HARDWARE &amp; COMPUTADORES</div>
             <h2 class="section-title text-mask-reveal">Montagem, Diagnóstico e Manutenção de Computadores</h2>
             <p class="section-subtitle">
-              Além do código, atuo na camada física das máquinas: montagem completa de desktops customizados, diagnóstico avançado de placas-mãe, otimização térmica e recuperação de performance.
+              Domínio completo da camada física: montagem de desktops customizados, diagnóstico avançado de placas-mãe, engenharia térmica e otimização de sistemas operacionais.
             </p>
 
             <div class="hardware-list">
@@ -330,7 +335,7 @@
               </div>
               <div class="hw-item lift-card">
                 <strong>Engenharia Térmica &amp; Airflow</strong>
-                <span>Aplicação técnica de pasta térmica, instalação de dissipadores (Jonsbo) e fluxos de fans (Rise Mode).</span>
+                <span>Aplicação técnica de pasta térmica, instalação de dissipadores (Jonsbo) e fluxo de fans (Rise Mode).</span>
               </div>
               <div class="hw-item lift-card">
                 <strong>Diagnóstico de Placa-Mãe &amp; BIOS</strong>
@@ -338,26 +343,35 @@
               </div>
               <div class="hw-item lift-card">
                 <strong>Sistemas, Redes &amp; Periféricos</strong>
-                <span>Formatação limpa, particionamento, dual-boot, placas Wi-Fi/Bluetooth, otimização de Windows e ambientes Linux.</span>
+                <span>Formatação limpa, particionamento, dual-boot, placas Wi-Fi/Bluetooth, otimização Windows e ambientes Linux.</span>
               </div>
             </div>
           </div>
 
-          <div class="hardware-visual-wrap tilt-3d anim-zoom-in" data-parallax="0.06">
-            <img src="assets/img/hardware-rig.png" alt="Diagrama técnico de workstation customizada AMD Ryzen e Radeon montada por Isac Silva" />
+          <div class="hardware-visual-stack anim-zoom-in" data-parallax="0.06">
+            <div class="hardware-visual-wrap tilt-3d">
+              <img src="assets/img/hardware-rig.png" alt="Diagrama técnico de workstation customizada AMD Ryzen e Radeon montada por Isac Silva" />
+            </div>
+            <div class="telemetry-box">
+              <div class="telemetry-header">
+                <span>TELEMETRIA HARMÔNICA // CLOCK &amp; THERMAL CURVE</span>
+                <span>60 FPS LIVE</span>
+              </div>
+              <canvas id="manim-telemetry-canvas"></canvas>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 17. SCROLL HORIZONTAL + 22. SKELETON SCREEN — PROJETOS -->
+    <!-- 5. SCROLL HORIZONTAL + 20. SKELETON SCREEN — PROJETOS -->
     <section id="projetos">
       <div class="container">
         <div class="section-header">
-          <div class="section-kicker">// 04. PORTFÓLIO DE PROJETOS (SCROLL HORIZONTAL + SKELETON LOAD)</div>
+          <div class="section-kicker">// 04. PORTFÓLIO DE PROJETOS</div>
           <h2 class="section-title text-mask-reveal">Sistemas, Aplicativos &amp; Experiências 3D</h2>
           <p class="section-subtitle">
-            Filtre por categoria para visualizar o efeito <strong>Skeleton Screen</strong> em ação e arraste ou use os controles para navegar horizontalmente pelos projetos.
+            Filtre por especialidade e arraste horizontalmente ou utilize os botões para explorar os softwares, aplicativos e jogos desenvolvidos.
           </p>
         </div>
 
@@ -378,78 +392,24 @@
       </div>
     </section>
 
-    <!-- ECOSSISTEMA DE 18 SKILLS DE ANIMAÇÃO, IA, VÍDEO, ÁUDIO E 3D + TWEAKPANE LAB -->
-    <section id="ai-motion">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-kicker">// 05. AI MOTION DESIGN, VIDEO ENGINES &amp; 3D LAB</div>
-          <h2 class="section-title text-mask-reveal">Ecossistema Completo das 18 Skills &amp; Motores Criativos</h2>
-          <p class="section-subtitle">
-            Catálogo interativo reunindo skills de direção audiovisual para agentes de IA, motores matemáticos/VFX, análise de áudio e pós-processamento 3D Web — com painel de calibração em tempo real inspirado no <code>cocopon/tweakpane</code>.
-          </p>
-        </div>
-
-        <div class="filter-bar">
-          <div class="filter-tabs">
-            <button class="filter-btn active ripple-trigger" data-skill-filter="all">Todas as 18 Ferramentas</button>
-            <button class="filter-btn ripple-trigger" data-skill-filter="agents">1. Agentes IA &amp; Motion (9)</button>
-            <button class="filter-btn ripple-trigger" data-skill-filter="engines">2. Motores Vídeo &amp; Math (3)</button>
-            <button class="filter-btn ripple-trigger" data-skill-filter="audio">3. Áudio &amp; Mídia Aberta (3)</button>
-            <button class="filter-btn ripple-trigger" data-skill-filter="web3d">4. Web 3D &amp; UI Controls (3)</button>
-          </div>
-        </div>
-
-        <div id="ai-skills-grid" class="ai-skills-grid"></div>
-
-        <!-- LIVE TWEAKPANE-STYLE MOTION INSPECTOR -->
-        <div class="tweakpane-panel anim-slide-up">
-          <div class="tweakpane-header">
-            <div>
-              <span style="color: var(--accent-cyan); font-size: 0.78rem;">[TWEAKPANE LIVE INSPECTOR]</span>
-              <h3 style="font-family: var(--font-display); font-size: 1.15rem;">Calibrador de Shaders, Partículas &amp; Física 3D em Tempo Real</h3>
-            </div>
-            <span style="font-size: 0.78rem; color: var(--accent-emerald);">● ENGINE ATIVA</span>
-          </div>
-          <div class="tweakpane-controls">
-            <div class="tp-control">
-              <label for="ctrl-particles"><span>Velocidade das Partículas</span><span id="val-particles">1.0x</span></label>
-              <input id="ctrl-particles" type="range" min="0.2" max="3.5" step="0.1" value="1.0" />
-            </div>
-            <div class="tp-control">
-              <label for="ctrl-aurora"><span>Ciclo Aurora Mesh</span><span id="val-aurora">16s</span></label>
-              <input id="ctrl-aurora" type="range" min="4" max="30" step="1" value="16" />
-            </div>
-            <div class="tp-control">
-              <label for="ctrl-hue"><span>Matiz Cromática (Hue)</span><span id="val-hue">0°</span></label>
-              <input id="ctrl-hue" type="range" min="0" max="360" step="5" value="0" />
-            </div>
-            <div class="tp-control">
-              <label for="ctrl-tilt"><span>Intensidade Tilt 3D</span><span id="val-tilt">1.0x</span></label>
-              <input id="ctrl-tilt" type="range" min="0" max="2" step="0.1" value="1.0" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 23. ACCORDION SUAVE & MATRIZ DOS 23 EFEITOS -->
+    <!-- 22. ACCORDION SUAVE — DIFERENCIAIS -->
     <section id="faq">
       <div class="container">
         <div class="section-header">
-          <div class="section-kicker">// 06. PERGUNTAS TÉCNICAS &amp; CHECKLIST DE ANIMAÇÕES</div>
-          <h2 class="section-title text-mask-reveal">Diferenciais para Recrutadores &amp; Clientes</h2>
+          <div class="section-kicker">// 05. DIFERENCIAIS TÉCNICOS &amp; ATUAÇÃO</div>
+          <h2 class="section-title text-mask-reveal">Por que contratar Isac Silva / ZaCode tech</h2>
         </div>
 
-        <div class="accordion-list anim-slide-up" style="margin-bottom: 3.5rem;">
+        <div class="accordion-list anim-slide-up">
           <div class="accordion-item open">
             <button class="accordion-trigger ripple-trigger" type="button">
-              <span>Como a união entre Hardware e Programação diferencia o trabalho do Isac?</span>
+              <span>Como a união entre Hardware e Programação gera resultados superiores?</span>
               <span class="accordion-icon">+</span>
             </button>
             <div class="accordion-content">
               <div class="accordion-inner">
                 <p>
-                  Compreender desde a arquitetura física (CPU Ryzen, memória DDR4, GPU Radeon, gerenciamento térmico e rede) até o código de alto nível (Kotlin, Python, C++, JavaScript e WebGL) permite diagnosticar gargalos de desempenho na raiz, escrever aplicações otimizadas e oferecer suporte técnico completo de ponta a ponta.
+                  Dominar desde a arquitetura física (CPU Ryzen, memória DDR4, GPU Radeon, gerenciamento térmico e rede) até o desenvolvimento de software (Kotlin, Python, C++, JavaScript e WebGL) permite diagnosticar gargalos na raiz, criar aplicações leves e prestar suporte técnico completo de ponta a ponta.
                 </p>
               </div>
             </div>
@@ -457,13 +417,13 @@
 
           <div class="accordion-item">
             <button class="accordion-trigger ripple-trigger" type="button">
-              <span>Quais tipos de projetos a ZaCode tech desenvolve sob encomenda?</span>
+              <span>Quais soluções a ZaCode tech desenvolve para empresas e clientes?</span>
               <span class="accordion-icon">+</span>
             </button>
             <div class="accordion-content">
               <div class="accordion-inner">
                 <p>
-                  Aplicativos Android publicados na Google Play Store, sistemas de gestão e ponto eletrônico com geração de PDF, sites institucionais e e-commerces com integração Pix, configuradores interativos 3D em Three.js, automações em Python e manutenção/montagem especializada de computadores.
+                  Aplicativos Android publicados na Google Play Store, sistemas de gestão e ponto eletrônico com geração automática de contracheques em PDF, sites institucionais e e-commerces com checkout Pix, configuradores interativos 3D em Three.js, automações em Python e montagem/manutenção especializada de computadores.
                 </p>
               </div>
             </div>
@@ -471,46 +431,17 @@
 
           <div class="accordion-item">
             <button class="accordion-trigger ripple-trigger" type="button">
-              <span>Este portfólio está pronto para hospedagem imediata no GitHub Pages?</span>
+              <span>Qual é o foco atual de carreira para vagas de emprego?</span>
               <span class="accordion-icon">+</span>
             </button>
             <div class="accordion-content">
               <div class="accordion-inner">
                 <p>
-                  Sim! Toda a arquitetura foi estruturada em HTML5, CSS3 e JavaScript puro com caminhos relativos locais (<code>css/style.css</code>, <code>js/main.js</code>, <code>assets/img/</code>), exigindo zero build steps ou dependências externas para rodar em <code>zacode-tech.github.io</code>.
+                  Atuação dedicada à área de Tecnologia da Informação, em posições de Desenvolvedor de Software (Mobile, Web, Full-Stack ou Automação) e/ou Técnico de Suporte de TI, Manutenção de Computadores e Infraestrutura.
                 </p>
               </div>
             </div>
           </div>
-        </div>
-
-        <h3 style="font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 1rem;">
-          Matriz das 23 Animações &amp; Micro-interações Implementadas
-        </h3>
-        <div class="effects-grid anim-fade-in">
-          <div class="effect-badge"><i>✓</i> Fade-in</div>
-          <div class="effect-badge"><i>✓</i> Slide-up / Slide-in</div>
-          <div class="effect-badge"><i>✓</i> Zoom-in / Scale</div>
-          <div class="effect-badge"><i>✓</i> Parallax</div>
-          <div class="effect-badge"><i>✓</i> Scroll Horizontal</div>
-          <div class="effect-badge"><i>✓</i> Sticky Reveal</div>
-          <div class="effect-badge"><i>✓</i> Lift / Elevação</div>
-          <div class="effect-badge"><i>✓</i> Magnetic Button</div>
-          <div class="effect-badge"><i>✓</i> Fill / Preenchimento</div>
-          <div class="effect-badge"><i>✓</i> Underline animado</div>
-          <div class="effect-badge"><i>✓</i> Tilt 3D</div>
-          <div class="effect-badge"><i>✓</i> Ripple</div>
-          <div class="effect-badge"><i>✓</i> Staggered Text</div>
-          <div class="effect-badge"><i>✓</i> Typewriter</div>
-          <div class="effect-badge"><i>✓</i> Marquee</div>
-          <div class="effect-badge"><i>✓</i> Text Mask / Reveal</div>
-          <div class="effect-badge"><i>✓</i> Gradiente Aurora / Mesh</div>
-          <div class="effect-badge"><i>✓</i> Partículas</div>
-          <div class="effect-badge"><i>✓</i> Morphing / Blobs</div>
-          <div class="effect-badge"><i>✓</i> Skeleton Screen</div>
-          <div class="effect-badge"><i>✓</i> Barra de progresso</div>
-          <div class="effect-badge"><i>✓</i> Accordion suave</div>
-          <div class="effect-badge"><i>✓</i> Preloader</div>
         </div>
       </div>
     </section>
@@ -532,8 +463,20 @@
     </div>
   </footer>
 
+  <!-- INTERACTIVE LAUNCH REEL MODAL -->
+  <div id="reel-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Apresentação Cinematográfica">
+    <div class="reel-box">
+      <div class="reel-topbar">
+        <span style="color: var(--accent-cyan);">● ZACODE SHOWREEL // ÁUDIO BEAT + LEGENDAS SINCRONIZADAS</span>
+        <button class="btn btn-outline" style="padding: 0.4rem 0.85rem; font-size: 0.78rem;" data-close-reel>Fechar ✕</button>
+      </div>
+      <canvas id="reel-canvas"></canvas>
+      <div id="reel-captions" class="reel-captions"></div>
+    </div>
+  </div>
+
   <!-- RECRUITER CV / RESUME MODAL -->
-  <div id="cv-modal" class="cv-modal" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title">
+  <div id="cv-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title">
     <div class="cv-sheet">
       <div class="cv-top">
         <div>
@@ -582,6 +525,29 @@
       <div class="cv-section">
         <h4>Cursos &amp; Certificações (2026)</h4>
         <p>Programação em Python Avançado • Excel Avançado • Gestão de Estoque • Pacote Office Avançado • Auxiliar Administrativo e Financeiro • Assistente de Recursos Humanos • Inteligência Emocional.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- COLLAPSIBLE CORNER FX CALIBRATOR -->
+  <div class="tp-dock no-print">
+    <button id="tp-toggle" class="tp-toggle" type="button">⚙ FX Studio</button>
+    <div id="tp-drawer" class="tp-drawer">
+      <div class="tp-row">
+        <label for="ctrl-particles"><span>Partículas &amp; 3D</span><span id="val-particles">1.0x</span></label>
+        <input id="ctrl-particles" type="range" min="0.2" max="3.5" step="0.1" value="1.0" />
+      </div>
+      <div class="tp-row">
+        <label for="ctrl-aurora"><span>Ciclo Aurora</span><span id="val-aurora">16s</span></label>
+        <input id="ctrl-aurora" type="range" min="4" max="30" step="1" value="16" />
+      </div>
+      <div class="tp-row">
+        <label for="ctrl-hue"><span>Matiz Cromática</span><span id="val-hue">0°</span></label>
+        <input id="ctrl-hue" type="range" min="0" max="360" step="5" value="0" />
+      </div>
+      <div class="tp-row">
+        <label for="ctrl-tilt"><span>Intensidade Tilt 3D</span><span id="val-tilt">1.0x</span></label>
+        <input id="ctrl-tilt" type="range" min="0" max="2" step="0.1" value="1.0" />
       </div>
     </div>
   </div>
