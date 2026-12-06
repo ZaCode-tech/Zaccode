@@ -1,536 +1,593 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ZacCode - Reposição de Estoque</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Biblioteca de Leitura de Código de Barras / QR Code -->
-    <script src="https://unpkg.com/html5-qrcode"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #0F172A; }
-        
-        /* Ocultar barra de rolagem no app */
-        .scrollbar-hide::-webkit-scrollbar { display: none; }
-        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
-        
-        /* Tema App Android ZacCode */
-        .app-bg { background-color: #161E2C; }
-        .app-card { background-color: #252F40; }
-        .bg-card-hover { background-color: #252F40; }
-        
-        /* Animação Scanner */
-        @keyframes scanAnim {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(200px); }
-        }
-        .animate-scan { animation: scanAnim 2.5s ease-in-out infinite; }
-
-        /* Gradiente de texto */
-        .text-gradient {
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-image: linear-gradient(to right, #3B82F6, #06B6D4);
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Isac Silva (ZaCode tech) — Desenvolvedor Full-Stack, Mobile &amp; Técnico de Hardware</title>
+  <meta name="description" content="Portfólio técnico de Isac Gonçalves da Silva (ZaCode tech). Desenvolvimento Full-Stack, Android (Kotlin/Flutter), Python, C++, WebGL 3D, Manutenção de Computadores e Arquitetura de Hardware." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
-<body class="text-slate-200 antialiased overflow-x-hidden selection:bg-blue-500 selection:text-white">
+<body class="loading">
 
-    <!-- NAVBAR DA LANDING PAGE -->
-    <nav class="border-b border-slate-800 bg-slate-900/90 backdrop-blur-md fixed w-full z-40 top-0">
-        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-2 cursor-pointer">
-                <span class="text-white font-black text-xl tracking-tight">Zac<span class="text-blue-500">Code</span></span>
-                <span class="text-xs font-bold bg-blue-500/20 text-blue-400 px-2 py-1 rounded-md ml-2 hidden sm:block">Sistemas e Tecnologia</span>
-            </div>
-            <a href="#contato" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-full transition-all shadow-[0_0_15px_rgba(37,99,235,0.4)] text-sm">
-                Falar com Consultor
+  <!-- 1. PRELOADER -->
+  <div id="preloader" aria-label="Carregando portfólio">
+    <div class="preloader-box">
+      <div class="preloader-header">
+        <span>ZACODE_BIOS // BOOT v2026</span>
+        <span id="preloader-pct">0%</span>
+      </div>
+      <div class="preloader-log" id="preloader-log">[INIT] Iniciando ambiente de Isac Silva...</div>
+      <div class="preloader-bar-wrap">
+        <div class="preloader-bar" id="preloader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. BARRA DE PROGRESSO DE LEITURA -->
+  <div id="reading-progress" aria-hidden="true"></div>
+
+  <!-- 3. GRADIENTE AURORA / MESH -->
+  <div class="aurora-mesh" aria-hidden="true">
+    <div class="aurora-orb aurora-orb-1"></div>
+    <div class="aurora-orb aurora-orb-2"></div>
+    <div class="aurora-orb aurora-orb-3"></div>
+  </div>
+
+  <!-- 4. PARTÍCULAS INTERATIVAS -->
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#topo" class="nav-logo" aria-label="ZaCode tech Início">
+        <img src="assets/img/logo-zacode.svg" alt="ZaCode tech Logo" />
+      </a>
+      <nav aria-label="Navegação Principal">
+        <ul class="nav-links">
+          <li><a class="animated-underline" href="#trajetoria">Trajetória</a></li>
+          <li><a class="animated-underline" href="#linguagens">Linguagens &amp; Web</a></li>
+          <li><a class="animated-underline" href="#hardware">Hardware &amp; PC</a></li>
+          <li><a class="animated-underline" href="#projetos">Projetos</a></li>
+          <li><a class="animated-underline" href="#ai-motion">18 AI Motion Skills</a></li>
+          <li><a class="animated-underline" href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-outline btn-fill ripple-trigger" data-open-cv>
+          <span>Currículo ATS</span>
+        </button>
+        <a class="btn btn-primary magnetic-btn ripple-trigger" href="https://wa.me/5521982814880?text=Ol%C3%A1%20Isac!%20Vi%20seu%20portf%C3%B3lio%20ZaCode%20tech%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener">
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow-badge anim-fade-in">
+            <span class="pulse-dot"></span>
+            <span>DISPONÍVEL PARA TI, DEV &amp; SUPORTE TÉCNICO • NOVA IGUAÇU, RJ</span>
+          </div>
+
+          <h1 class="hero-title stagger-text">
+            Isac Gonçalves da Silva — Código, 3D &amp; Engenharia de Hardware
+          </h1>
+
+          <!-- 7. TYPEWRITER -->
+          <div class="typewriter-line" aria-live="polite">
+            <span>&gt;</span>
+            <span id="typewriter-text"></span>
+            <span class="typewriter-cursor"></span>
+          </div>
+
+          <p class="hero-desc text-mask-reveal">
+            Fundador e Lead Developer da <strong>ZaCode tech</strong>, graduando em <strong>Análise e Desenvolvimento de Sistemas (Universidade Veiga de Almeida)</strong> e técnico especialista em montagem, diagnóstico e manutenção de computadores. Construo aplicativos Android publicados na Google Play, plataformas WebGL/3D, automações em Python e arquiteturas PC de alta performance.
+          </p>
+
+          <div class="hero-cta-group anim-slide-up">
+            <a href="#projetos" class="btn btn-primary magnetic-btn ripple-trigger">
+              <span>Explorar Projetos</span>
             </a>
-        </div>
-    </nav>
+            <button class="btn btn-outline btn-fill magnetic-btn ripple-trigger" data-open-cv>
+              <span>Abrir Currículo Completo</span>
+            </button>
+            <button id="copy-phone-btn" class="btn btn-outline ripple-trigger" type="button">
+              <span>(21) 98281-4880</span>
+            </button>
+          </div>
 
-    <!-- HERO SECTION (APRESENTAÇÃO + APP FUNCIONAL) -->
-    <main class="pt-28 pb-16 px-6 max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center min-h-[90vh]">
-        
-        <!-- TEXTO DE APRESENTAÇÃO -->
-        <div class="space-y-8 z-10">
-            <div class="inline-block px-4 py-1.5 rounded-full border border-blue-500/30 bg-blue-500/10 text-blue-400 text-sm font-semibold tracking-wide">
-                🚀 Lançamento ZacCode
+          <div class="hero-metrics">
+            <div class="metric-card anim-zoom-in lift-card">
+              <div class="metric-value">14+</div>
+              <div class="metric-label">Sistemas, Apps &amp; Jogos Desenvolvidos</div>
             </div>
-            <h1 class="text-4xl lg:text-5xl font-black text-white leading-tight">
-                Zere a Ruptura de Estoque na <span class="text-gradient">Palma da Mão.</span>
-            </h1>
-            <p class="text-lg text-slate-400 leading-relaxed max-w-lg">
-                Transforme qualquer smartphone ou coletor em uma ferramenta de auditoria de alta velocidade. Identifique faltas, cruze dados em tempo real e gere pedidos automáticos para o CD.
-                <br><br>
-                <strong class="text-blue-400">👉 Teste o aplicativo funcional ao lado!</strong>
-            </p>
-            <div class="flex gap-4 pt-4">
-                <a href="#funcionalidades" class="bg-white text-slate-900 hover:bg-slate-200 font-bold py-3.5 px-8 rounded-xl transition-colors">
-                    Ver Funcionalidades
-                </a>
+            <div class="metric-card anim-zoom-in lift-card">
+              <div class="metric-value">11+</div>
+              <div class="metric-label">Linguagens de Programação &amp; Web</div>
             </div>
+            <div class="metric-card anim-zoom-in lift-card">
+              <div class="metric-value">100%</div>
+              <div class="metric-label">Domínio Software + Hardware PC</div>
+            </div>
+          </div>
         </div>
 
-        <!-- MOCKUP DO APP FUNCIONAL EMBUTIDO -->
-        <div class="relative flex justify-center lg:justify-end">
-            <!-- Glow background -->
-            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 bg-blue-600/30 blur-[100px] rounded-full pointer-events-none"></div>
-            
-            <!-- CELULAR -->
-            <div class="bg-black rounded-[2.5rem] w-full max-w-[380px] h-[750px] overflow-hidden border-[8px] border-slate-800 shadow-2xl relative ring-4 ring-slate-900/50 flex flex-col z-20">
-                
-                <!-- TELA DO APLICATIVO REAL -->
-                <div class="app-bg w-full h-full flex flex-col relative overflow-y-auto scrollbar-hide pb-10">
-                    <div class="p-4 flex-1 flex flex-col">
-                        <h1 class="text-[#007BFF] text-lg font-bold text-center mb-4 tracking-wide mt-2">REPOSIÇÃO DE ESTOQUE</h1>
-
-                        <!-- CÂMERA MOCKUP / LEITOR -->
-                        <div class="w-full h-[180px] bg-black mb-4 relative rounded-lg overflow-hidden border border-slate-700 shrink-0">
-                            <div id="reader" class="w-full h-full object-cover"></div>
-                            <div id="scanner-laser" class="absolute inset-x-0 top-0 h-0.5 bg-blue-500 shadow-[0_0_15px_#3B82F6] animate-scan hidden z-20"></div>
-
-                            <div id="cam-botoes" class="absolute top-2 right-2 flex gap-2 z-30">
-                                <button onclick="alert('IA do Google simulada no Web.')" class="w-8 h-8 bg-[#252F40]/80 backdrop-blur rounded-full flex items-center justify-center text-[#4285F4] hover:bg-[#252F40] text-sm">🧠</button>
-                                <button onclick="alert('Zaccode Lens simulado no Web.')" class="w-8 h-8 bg-[#252F40]/80 backdrop-blur rounded-full flex items-center justify-center text-[#A6E3A1] hover:bg-[#252F40] text-sm">🔍</button>
-                                <button onclick="toggleCamera()" id="btn-cam" class="w-8 h-8 bg-[#252F40]/80 backdrop-blur rounded-full flex items-center justify-center text-[#F2D406] hover:bg-[#252F40] text-sm">📷</button>
-                            </div>
-
-                            <div id="cam-status" class="absolute inset-0 flex items-center justify-center text-xs text-slate-500 font-bold bg-black/50 z-10 pointer-events-none">
-                                Câmera inativa. Clique no botão 📷.
-                            </div>
-                        </div>
-
-                        <!-- IDENTIFICAÇÃO DO PRODUTO -->
-                        <div class="app-card rounded-lg p-3 mb-3 shrink-0">
-                            <label class="text-[#88FFFFFF] text-xs font-semibold mb-1 block">Identificação do Produto</label>
-                            <input type="text" id="edtCodigo" readonly placeholder="Bipe o código..." class="w-full bg-transparent border-b border-slate-600 text-white placeholder-slate-500 py-2 text-sm outline-none mb-2">
-                            <input type="number" id="edtCodigoProduto" placeholder="Ou digite o código interno" class="w-full bg-transparent border-b border-slate-600 text-white placeholder-slate-500 py-1 text-sm outline-none">
-                        </div>
-
-                        <!-- GRIDS DE STATUS E LOCAL -->
-                        <div class="app-card rounded-lg p-3 mb-3 flex gap-2 shrink-0">
-                            <div class="flex-1">
-                                <label class="text-[#88FFFFFF] text-[10px] font-bold block mb-2">📍 LOCAL</label>
-                                <div class="space-y-1.5">
-                                    <label class="flex items-center gap-2 text-xs text-white cursor-pointer">
-                                        <input type="radio" name="local" value="LOJA" checked class="accent-[#007BFF] w-3 h-3"> NA LOJA
-                                    </label>
-                                    <label class="flex items-center gap-2 text-xs text-white cursor-pointer">
-                                        <input type="radio" name="local" value="ESTOQUE" class="accent-[#007BFF] w-3 h-3"> ESTOQUE
-                                    </label>
-                                </div>
-                            </div>
-                            <div class="flex-1">
-                                <label class="text-[#88FFFFFF] text-[10px] font-bold block mb-2">📊 STATUS</label>
-                                <div class="space-y-1.5">
-                                    <label class="flex items-center gap-2 text-xs text-[#28A745] font-bold cursor-pointer">
-                                        <input type="radio" name="status" value="OK" class="accent-[#28A745] w-3 h-3"> TEM (OK)
-                                    </label>
-                                    <label class="flex items-center gap-2 text-xs text-[#DC3545] font-bold cursor-pointer">
-                                        <input type="radio" name="status" value="F" checked class="accent-[#DC3545] w-3 h-3"> FALTA (F)
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- QUANTIDADE E TIPO -->
-                        <div class="app-card rounded-lg p-3 mb-3 flex items-center justify-between shrink-0">
-                            <input type="text" id="edtQuantidade" value="1" placeholder="Qtd" class="w-1/3 bg-transparent text-[#A6E3A1] font-bold text-lg outline-none border-b border-slate-600 pb-1 text-center">
-                            
-                            <div class="flex gap-3">
-                                <label class="flex items-center gap-1.5 text-xs text-white cursor-pointer">
-                                    <input type="radio" name="tipo" value="Un" checked class="accent-[#007BFF] w-3 h-3"> UN
-                                </label>
-                                <label class="flex items-center gap-1.5 text-xs text-white cursor-pointer">
-                                    <input type="radio" name="tipo" value="Cx" class="accent-[#007BFF] w-3 h-3"> CX
-                                </label>
-                            </div>
-                        </div>
-
-                        <!-- SWITCHES -->
-                        <div class="flex gap-4 mb-3 px-1 shrink-0">
-                            <label class="flex items-center gap-2 text-white text-xs cursor-pointer flex-1">
-                                <input type="checkbox" id="swVoz" class="accent-[#007BFF] w-3 h-3"> Voz
-                            </label>
-                            <label class="flex items-center gap-2 text-white text-xs cursor-pointer flex-1">
-                                <input type="checkbox" id="swAuto" class="accent-[#007BFF] w-3 h-3"> Auto
-                            </label>
-                        </div>
-
-                        <!-- BOTÕES DE AÇÃO -->
-                        <button onclick="processarEnvio()" class="w-full bg-[#007BFF] hover:bg-blue-600 text-white font-bold py-2.5 rounded-lg mb-3 transition-colors text-xs shadow-lg shrink-0">
-                            GRAVAR ITEM
-                        </button>
-
-                        <label class="text-[#88FFFFFF] text-[10px] font-semibold mb-1 block">ITENS CONTADOS</label>
-                        
-                        <!-- HISTÓRICO -->
-                        <div id="containerHistorico" class="bg-white/5 rounded-lg p-2 min-h-[80px] flex flex-col gap-2 mb-3 shrink-0">
-                            <!-- Itens gravados aparecerão aqui -->
-                        </div>
-
-                        <button onclick="analisarCruzamentosParaCD()" class="w-full bg-[#28A745] hover:bg-green-600 text-white font-bold py-2.5 rounded-lg mb-2 transition-colors text-xs shadow-lg shrink-0">
-                            CRUZAR E ENVIAR LOTE
-                        </button>
-                    </div>
-                </div>
-            </div>
+        <div class="hero-visual anim-zoom-in" data-parallax="-0.08">
+          <!-- 5. MORPHING BLOB -->
+          <div class="morph-blob" aria-hidden="true"></div>
+          <div class="avatar-card tilt-3d">
+            <span class="floating-chip chip-top">Google Play: ZacCode tech</span>
+            <img src="assets/img/avatar-isac.png" alt="Ilustração técnica de Isac Silva — ZaCode tech" />
+            <span class="floating-chip chip-bottom">GitHub: @ZaCode-tech</span>
+          </div>
         </div>
-    </main>
-
-    <!-- SEÇÕES INFORMATIVAS DA LANDING PAGE -->
-    <section id="funcionalidades" class="py-20 bg-[#0B1120] border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl font-black text-white mb-4">Como o Sistema Funciona?</h2>
-                <p class="text-slate-400">Tecnologia desenhada para quem está no corredor, de frente para a prateleira.</p>
-            </div>
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="app-card hover:bg-card-hover transition-colors p-6 rounded-2xl border border-slate-800">
-                    <div class="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center text-blue-400 text-2xl mb-6">📱</div>
-                    <h3 class="text-xl font-bold text-white mb-3">Auditoria de Gôndola</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">Abandone a prancheta. Registre imediatamente o que está em falta direto no app.</p>
-                </div>
-                <div class="app-card hover:bg-card-hover transition-colors p-6 rounded-2xl border border-slate-800">
-                    <div class="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center text-green-400 text-2xl mb-6">🎙️</div>
-                    <h3 class="text-xl font-bold text-white mb-3">Captura Multimodal</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">Identifique via Câmera ou <b>Reconhecimento de Voz</b> para ditar quantidades ("cinco caixas").</p>
-                </div>
-                <div class="app-card hover:bg-card-hover transition-colors p-6 rounded-2xl border border-slate-800">
-                    <div class="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center text-purple-400 text-2xl mb-6">🧠</div>
-                    <h3 class="text-xl font-bold text-white mb-3">Cruzamento (F+F)</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">Faltou na Loja e no Estoque? O sistema detecta a dupla falta e aciona pedido para o CD.</p>
-                </div>
-                <div class="app-card hover:bg-card-hover transition-colors p-6 rounded-2xl border border-slate-800">
-                    <div class="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center text-orange-400 text-2xl mb-6">⚡</div>
-                    <h3 class="text-xl font-bold text-white mb-3">Transmissão em Lote</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">Agrupa centenas de leituras e envia tudo de uma vez. Ideal para Wi-Fi instável.</p>
-                </div>
-            </div>
-        </div>
+      </div>
     </section>
 
-    <footer id="contato" class="border-t border-slate-800 bg-slate-900 py-12">
-        <div class="max-w-4xl mx-auto px-6 text-center">
-            <h2 class="text-2xl font-black text-white mb-4">A tecnologia da ZacCode ao seu alcance.</h2>
-            <div class="text-slate-500 text-sm font-semibold">
-                &copy; 2026 ZacCode Sistemas e Tecnologia Ltda. Todos os direitos reservados.
-            </div>
+    <!-- 21. MARQUEE DUPLO -->
+    <div class="marquee-section" aria-label="Tecnologias e Competências">
+      <div class="marquee-wrapper">
+        <div class="marquee-track">
+          <div class="marquee-tag"><span>//</span> KOTLIN &amp; ANDROID STUDIO</div>
+          <div class="marquee-tag"><span>//</span> PYTHON &amp; FASTAPI</div>
+          <div class="marquee-tag"><span>//</span> DART &amp; FLUTTER</div>
+          <div class="marquee-tag"><span>//</span> HTML5 • CSS3 • JAVASCRIPT ES6+</div>
+          <div class="marquee-tag"><span>//</span> THREE.JS &amp; WEBGL 3D</div>
+          <div class="marquee-tag"><span>//</span> GSAP SCROLLTRIGGER</div>
+          <div class="marquee-tag"><span>//</span> C++ • PHP • SQL • GDSCRIPT</div>
+          <div class="marquee-tag"><span>//</span> FIREBASE &amp; SELENIUM</div>
         </div>
-    </footer>
+        <div class="marquee-track" aria-hidden="true">
+          <div class="marquee-tag"><span>//</span> KOTLIN &amp; ANDROID STUDIO</div>
+          <div class="marquee-tag"><span>//</span> PYTHON &amp; FASTAPI</div>
+          <div class="marquee-tag"><span>//</span> DART &amp; FLUTTER</div>
+          <div class="marquee-tag"><span>//</span> HTML5 • CSS3 • JAVASCRIPT ES6+</div>
+          <div class="marquee-tag"><span>//</span> THREE.JS &amp; WEBGL 3D</div>
+          <div class="marquee-tag"><span>//</span> GSAP SCROLLTRIGGER</div>
+          <div class="marquee-tag"><span>//</span> C++ • PHP • SQL • GDSCRIPT</div>
+          <div class="marquee-tag"><span>//</span> FIREBASE &amp; SELENIUM</div>
+        </div>
+      </div>
 
-    <!-- MODAL DO APP FUNCIONAL (F+F PEDIDO CD) -->
-    <div id="modalCD" class="fixed inset-0 bg-black/80 z-[100] hidden items-center justify-center p-4 backdrop-blur-sm">
-        <div class="bg-white rounded-2xl w-full max-w-sm p-6 space-y-4 shadow-2xl">
-            <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">🚨 PEDIDO PARA O CD</h2>
-            <p id="modalCDBody" class="text-slate-600 text-sm leading-relaxed">O produto faltou na LOJA e no ESTOQUE!<br><br>Qual a quantidade do pedido para o CD?</p>
-            <input type="number" id="modalCDQtd" class="w-full bg-slate-100 border border-slate-300 text-slate-900 font-bold p-3 rounded-lg outline-none text-lg text-center">
-            <div class="flex gap-4 justify-center py-2">
-                <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer font-bold">
-                    <input type="radio" name="modalCDTipo" value="Un" class="accent-blue-600 w-4 h-4"> Unidade
-                </label>
-                <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer font-bold">
-                    <input type="radio" name="modalCDTipo" value="Cx" class="accent-blue-600 w-4 h-4"> Caixa
-                </label>
-            </div>
-            <button onclick="salvarDecisaoCD()" class="w-full bg-blue-600 text-white font-bold py-3 rounded-xl hover:bg-blue-700">
-                SALVAR
-            </button>
+      <div class="marquee-wrapper reverse">
+        <div class="marquee-track">
+          <div class="marquee-tag"><span>[HW]</span> ARQUITETURA AMD RYZEN &amp; RADEON</div>
+          <div class="marquee-tag"><span>[HW]</span> DIAGNÓSTICO DE PLACA-MÃE &amp; BIOS</div>
+          <div class="marquee-tag"><span>[HW]</span> UPGRADE DDR4 DUAL-CHANNEL</div>
+          <div class="marquee-tag"><span>[HW]</span> ENGENHARIA TÉRMICA &amp; AIRFLOW</div>
+          <div class="marquee-tag"><span>[HW]</span> MANUTENÇÃO PREVENTIVA &amp; CORRETIVA</div>
+          <div class="marquee-tag"><span>[HW]</span> AMBIENTE LINUX / TERMUX &amp; BLENDER</div>
         </div>
+        <div class="marquee-track" aria-hidden="true">
+          <div class="marquee-tag"><span>[HW]</span> ARQUITETURA AMD RYZEN &amp; RADEON</div>
+          <div class="marquee-tag"><span>[HW]</span> DIAGNÓSTICO DE PLACA-MÃE &amp; BIOS</div>
+          <div class="marquee-tag"><span>[HW]</span> UPGRADE DDR4 DUAL-CHANNEL</div>
+          <div class="marquee-tag"><span>[HW]</span> ENGENHARIA TÉRMICA &amp; AIRFLOW</div>
+          <div class="marquee-tag"><span>[HW]</span> MANUTENÇÃO PREVENTIVA &amp; CORRETIVA</div>
+          <div class="marquee-tag"><span>[HW]</span> AMBIENTE LINUX / TERMUX &amp; BLENDER</div>
+        </div>
+      </div>
     </div>
 
-    <!-- AUDIO FILES SIMULADOS (Beep Fallback) -->
-    <audio id="audioBeep" src="https://www.soundjay.com/buttons/sounds/beep-07a.mp3" preload="auto"></audio>
+    <!-- 18. STICKY REVEAL — TRAJETÓRIA PROFISSIONAL & FORMAÇÃO -->
+    <section id="trajetoria">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">// 01. DESEMPENHO PROFISSIONAL &amp; FORMAÇÃO</div>
+          <h2 class="section-title text-mask-reveal">Experiência real unindo TI, Desenvolvimento e Operação</h2>
+          <p class="section-subtitle anim-fade-in">
+            Uma trajetória construída com disciplina operacional, suporte técnico prático e engenharia de software orientada a resolver problemas reais de empresas e usuários.
+          </p>
+        </div>
 
-    <!-- SCRIPTS DO APP FUNCIONAL -->
-    <script>
-        const inventario = new Map();
-        let html5QrCode = null;
-        let scannerAtivo = false;
-        
-        // Voz
-        let recognition = null;
-        let isEsperandoVoz = false;
+        <div class="sticky-layout">
+          <aside class="sticky-sidebar anim-slide-left">
+            <span class="timeline-badge">PERFIL &amp; OBJETIVO</span>
+            <h3 style="font-family: var(--font-display); font-size: 1.45rem; margin-bottom: 0.75rem;">
+              Isac Gonçalves da Silva
+            </h3>
+            <p style="color: var(--text-secondary); font-size: 0.94rem; margin-bottom: 1.25rem;">
+              Atuação focada exclusivamente na área de <strong>Tecnologia da Informação</strong> — Desenvolvimento de Software (Mobile, Web, Automação) e Suporte Técnico / Infraestrutura de Hardware.
+            </p>
+            <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+              <li>📍 Nova Iguaçu, Rio de Janeiro — RJ</li>
+              <li>🎓 ADS — Universidade Veiga de Almeida (UVA)</li>
+              <li>📱 WhatsApp: (21) 98281-4880</li>
+              <li>🚀 Publisher: ZacCode tech (Google Play)</li>
+            </ul>
+            <a href="https://github.com/ZaCode-tech" target="_blank" rel="noopener" class="btn btn-outline btn-fill ripple-trigger" style="width: 100%;">
+              <span>GitHub: github.com/ZaCode-tech</span>
+            </a>
+          </aside>
 
-        // F+F Logic
-        let filaFaltas = [];
-        let indexFaltaAtual = 0;
+          <div class="timeline-stack">
+            <article class="timeline-card lift-card tilt-3d anim-slide-right">
+              <span class="timeline-badge">2026 — ATUAL</span>
+              <h3>Fundador &amp; Desenvolvedor Full-Stack / Mobile</h3>
+              <div class="timeline-org">ZaCode tech (Google Play: ZacCode tech)</div>
+              <p style="color: var(--text-secondary); font-size: 0.94rem;">
+                Concepção, arquitetura e publicação de aplicativos Android nativos e multiplataforma (ZacLens, ZacVôlei, ZacGym, ZacPoint, ZacProtect, ZACurrículo), sistemas web com modelagem 3D/WebGL (ZacFurniture), e-commerces com integração Pix e bots/servidores em Python FastAPI.
+              </p>
+            </article>
 
-        // SISTEMA DE ÁUDIO SINTETIZADO NATIVO (Web Audio API)
-        function tocarBeepGarantido() {
-            try {
-                const AudioContext = window.AudioContext || window.webkitAudioContext;
-                if (AudioContext) {
-                    const ctx = new AudioContext();
-                    const osc = ctx.createOscillator();
-                    const gain = ctx.createGain();
+            <article class="timeline-card lift-card tilt-3d anim-slide-right">
+              <span class="timeline-badge">2026 — ATUAL</span>
+              <h3>Auxiliar de Escritório &amp; Suporte Técnico de TI</h3>
+              <div class="timeline-org">Tids Papelaria</div>
+              <p style="color: var(--text-secondary); font-size: 0.94rem;">
+                Responsável por suporte técnico em computadores, manutenção preventiva/corretiva de estações de trabalho, auditoria e controle de inventário de estoque, rotinas administrativas e automação de relatórios utilizando Excel Avançado e scripts próprios.
+              </p>
+            </article>
 
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(1800, ctx.currentTime); // Frequência do beep de bipador (1.8kHz)
-                    
-                    gain.gain.setValueAtTime(0.3, ctx.currentTime);
-                    gain.gain.exponentialRampToValueAtTime(0.00001, ctx.currentTime + 0.12);
+            <article class="timeline-card lift-card tilt-3d anim-slide-right">
+              <span class="timeline-badge">12/2021 — 08/2024</span>
+              <h3>Operador de Loja &amp; Logística</h3>
+              <div class="timeline-org">Vianense Supermercado</div>
+              <p style="color: var(--text-secondary); font-size: 0.94rem;">
+                Atuação consistente por quase 3 anos em operação de varejo de alto fluxo, controle rigoroso de mercadorias, organização logística e atendimento ao público — experiência que inspirou a criação de ferramentas como o scanner ZacLens e o coletor ZacCode.
+              </p>
+            </article>
 
-                    osc.connect(gain);
-                    gain.connect(ctx.destination);
+            <article class="timeline-card lift-card tilt-3d anim-slide-right">
+              <span class="timeline-badge">FORMAÇÃO ACADÊMICA &amp; CERTIFICAÇÕES</span>
+              <h3>Análise e Desenvolvimento de Sistemas (Graduação)</h3>
+              <div class="timeline-org">Universidade Veiga de Almeida (UVA) • Ensino Médio: CIEP Salgado Filho (2020)</div>
+              <p style="color: var(--text-secondary); font-size: 0.94rem;">
+                Qualificações complementares concluídas em 2026: <strong>Programação em Python Avançado</strong>, <strong>Excel Avançado</strong>, <strong>Gestão de Estoque</strong>, <strong>Pacote Office Avançado</strong>, <strong>Auxiliar Administrativo e Financeiro</strong>, <strong>Assistente de RH</strong> e <strong>Inteligência Emocional</strong>. Leitura técnica: <em>O Programador Pragmático</em>.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
 
-                    osc.start();
-                    osc.stop(ctx.currentTime + 0.12);
-                } else {
-                    document.getElementById('audioBeep').play().catch(e => {});
-                }
-            } catch (e) {
-                document.getElementById('audioBeep').play().catch(err => {});
-            }
-        }
+    <!-- LINGUAGENS DE PROGRAMAÇÃO & TECNOLOGIAS WEB -->
+    <section id="linguagens">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">// 02. STACK DE CÓDIGO &amp; DESENVOLVIMENTO WEB</div>
+          <h2 class="section-title text-mask-reveal">Todas as Linguagens de Programação &amp; Web</h2>
+          <p class="section-subtitle anim-fade-in">
+            Domínio multi-paradigma abrangendo aplicativos móveis nativos, backends escaláveis, bancos de dados relacionais/NoSQL, motores de jogos e interfaces web cinematográficas.
+          </p>
+        </div>
 
-        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
-            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-            recognition = new SpeechRecognition();
-            recognition.lang = 'pt-BR';
-            recognition.interimResults = false;
-            recognition.maxAlternatives = 1;
+        <div class="skills-grid">
+          <div class="lift-card tilt-3d anim-slide-up">
+            <h3 class="skill-group-title">📱 Mobile, Desktop &amp; Games</h3>
+            <p style="color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 1rem;">
+              Desenvolvimento nativo Android, apps híbridos fluidos e lógica de jogos 2D/3D com suporte a sensores e câmera.
+            </p>
+            <div class="skill-pills">
+              <span class="skill-pill">Kotlin</span>
+              <span class="skill-pill">Dart</span>
+              <span class="skill-pill">Flutter</span>
+              <span class="skill-pill">C++</span>
+              <span class="skill-pill">GDScript (Godot)</span>
+              <span class="skill-pill">CameraX &amp; ML Kit</span>
+              <span class="skill-pill">Android Studio</span>
+            </div>
+          </div>
 
-            recognition.onresult = function(event) {
-                const transcricao = event.results[0][0].transcript.toLowerCase();
-                tratarVoz(transcricao);
-            };
-            recognition.onerror = function(event) {
-                console.log("Erro no reconhecimento de voz:", event.error);
-                isEsperandoVoz = false;
-            };
-            recognition.onend = function() {
-                isEsperandoVoz = false;
-            };
-        }
+          <div class="lift-card tilt-3d anim-slide-up">
+            <h3 class="skill-group-title">🌐 Linguagens Web &amp; Motion 3D</h3>
+            <p style="color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 1rem;">
+              Construção de sites responsivos, e-commerces, landing pages de alta conversão e configuradores 3D no navegador.
+            </p>
+            <div class="skill-pills">
+              <span class="skill-pill">HTML5 Semântico</span>
+              <span class="skill-pill">CSS3 Moderno</span>
+              <span class="skill-pill">JavaScript (ES6+)</span>
+              <span class="skill-pill">Three.js / WebGL</span>
+              <span class="skill-pill">GSAP ScrollTrigger</span>
+              <span class="skill-pill">Lenis Smooth Scroll</span>
+              <span class="skill-pill">SEO Técnico</span>
+            </div>
+          </div>
 
-        function toggleCamera() {
-            if (scannerAtivo) {
-                if (html5QrCode) {
-                    html5QrCode.stop().then(() => {
-                        html5QrCode.clear();
-                        scannerAtivo = false;
-                        document.getElementById('scanner-laser').classList.add('hidden');
-                        document.getElementById('cam-status').style.display = 'flex';
-                    });
-                }
-            } else {
-                document.getElementById('cam-status').style.display = 'none';
-                html5QrCode = new Html5Qrcode("reader");
-                
-                // Configuração forçada de Zoom 1x através de restrições de alta resolução (Width 1280, Height 720 / 1920)
-                const config = { 
-                    fps: 15, 
-                    qrbox: { width: 250, height: 100 },
-                    videoConstraints: {
-                        facingMode: { ideal: "environment" },
-                        width: { ideal: 1920, min: 1280 },
-                        height: { ideal: 1080, min: 720 }
-                    }
-                };
-                
-                html5QrCode.start({ facingMode: { ideal: "environment" } }, config, acaoAposBip)
-                .then(() => {
-                    scannerAtivo = true;
-                    document.getElementById('scanner-laser').classList.remove('hidden');
-                })
-                .catch(err => {
-                    // Tenta fallback simples caso as constraints rígidas falhem em alguns modelos Android
-                    const configFallback = { fps: 10, qrbox: { width: 250, height: 100 } };
-                    html5QrCode.start({ facingMode: "environment" }, configFallback, acaoAposBip)
-                    .then(() => {
-                        scannerAtivo = true;
-                        document.getElementById('scanner-laser').classList.remove('hidden');
-                    })
-                    .catch(e => {
-                        alert("Erro ao iniciar câmera. Verifique as permissões de vídeo.");
-                        document.getElementById('cam-status').style.display = 'flex';
-                    });
-                });
-            }
-        }
+          <div class="lift-card tilt-3d anim-slide-up">
+            <h3 class="skill-group-title">⚙️ Backend, Dados &amp; Automação</h3>
+            <p style="color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 1rem;">
+              APIs de alta velocidade, web scraping, modelagem de bancos de dados e ambientes Linux portáteis.
+            </p>
+            <div class="skill-pills">
+              <span class="skill-pill">Python</span>
+              <span class="skill-pill">FastAPI</span>
+              <span class="skill-pill">Selenium</span>
+              <span class="skill-pill">PHP</span>
+              <span class="skill-pill">SQL</span>
+              <span class="skill-pill">Firebase</span>
+              <span class="skill-pill">Termux (Linux)</span>
+              <span class="skill-pill">Git &amp; GitHub Pages</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        function acaoAposBip(decodedText, decodedResult) {
-            tocarBeepGarantido();
-            if (navigator.vibrate) navigator.vibrate(150);
+    <!-- HARDWARE & MANUTENÇÃO DE COMPUTADORES -->
+    <section id="hardware">
+      <div class="container">
+        <div class="hardware-grid">
+          <div class="anim-slide-left">
+            <div class="section-kicker">// 03. TÉCNICO DE HARDWARE &amp; COMPUTADORES</div>
+            <h2 class="section-title text-mask-reveal">Montagem, Diagnóstico e Manutenção de Computadores</h2>
+            <p class="section-subtitle">
+              Além do código, atuo na camada física das máquinas: montagem completa de desktops customizados, diagnóstico avançado de placas-mãe, otimização térmica e recuperação de performance.
+            </p>
 
-            const edtCodigo = document.getElementById('edtCodigo');
-            edtCodigo.value = decodedText.trim();
+            <div class="hardware-list">
+              <div class="hw-item lift-card">
+                <strong>Montagem Custom &amp; Upgrades</strong>
+                <span>Plataformas AMD Ryzen, GPUs AMD Radeon, módulos DDR4 Dual-Channel (JUHOR) e fontes estabilizadas (Delta 650W).</span>
+              </div>
+              <div class="hw-item lift-card">
+                <strong>Engenharia Térmica &amp; Airflow</strong>
+                <span>Aplicação técnica de pasta térmica, instalação de dissipadores (Jonsbo) e fluxos de fans (Rise Mode).</span>
+              </div>
+              <div class="hw-item lift-card">
+                <strong>Diagnóstico de Placa-Mãe &amp; BIOS</strong>
+                <span>Identificação de falhas de POST, curto-circuito, atualização de firmware, testes de estresse e estabilidade.</span>
+              </div>
+              <div class="hw-item lift-card">
+                <strong>Sistemas, Redes &amp; Periféricos</strong>
+                <span>Formatação limpa, particionamento, dual-boot, placas Wi-Fi/Bluetooth, otimização de Windows e ambientes Linux.</span>
+              </div>
+            </div>
+          </div>
 
-            const swVoz = document.getElementById('swVoz').checked;
-            const swAuto = document.getElementById('swAuto').checked;
+          <div class="hardware-visual-wrap tilt-3d anim-zoom-in" data-parallax="0.06">
+            <img src="assets/img/hardware-rig.png" alt="Diagrama técnico de workstation customizada AMD Ryzen e Radeon montada por Isac Silva" />
+          </div>
+        </div>
+      </div>
+    </section>
 
-            if (swVoz && recognition) {
-                iniciarEscutaVoz();
-            } else if (swAuto) {
-                processarEnvio();
-            }
-            
-            if (html5QrCode) html5QrCode.pause();
-            setTimeout(() => { if (html5QrCode && scannerAtivo) html5QrCode.resume(); }, 2000);
-        }
+    <!-- 17. SCROLL HORIZONTAL + 22. SKELETON SCREEN — PROJETOS -->
+    <section id="projetos">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">// 04. PORTFÓLIO DE PROJETOS (SCROLL HORIZONTAL + SKELETON LOAD)</div>
+          <h2 class="section-title text-mask-reveal">Sistemas, Aplicativos &amp; Experiências 3D</h2>
+          <p class="section-subtitle">
+            Filtre por categoria para visualizar o efeito <strong>Skeleton Screen</strong> em ação e arraste ou use os controles para navegar horizontalmente pelos projetos.
+          </p>
+        </div>
 
-        function iniciarEscutaVoz() {
-            if (recognition && !isEsperandoVoz) {
-                isEsperandoVoz = true;
-                recognition.start();
-                document.getElementById('edtQuantidade').placeholder = "Ouvindo...";
-            }
-        }
+        <div class="filter-bar">
+          <div class="filter-tabs" role="tablist">
+            <button class="filter-btn active ripple-trigger" data-proj-filter="all">Todos os Projetos</button>
+            <button class="filter-btn ripple-trigger" data-proj-filter="mobile">Mobile &amp; Visão Computacional</button>
+            <button class="filter-btn ripple-trigger" data-proj-filter="web">Web 3D, Sistemas &amp; Lojas</button>
+            <button class="filter-btn ripple-trigger" data-proj-filter="games">Games &amp; IA Python</button>
+          </div>
+          <div class="horizontal-controls">
+            <button id="h-prev" class="h-nav-btn ripple-trigger" aria-label="Projeto anterior">←</button>
+            <button id="h-next" class="h-nav-btn ripple-trigger" aria-label="Próximo projeto">→</button>
+          </div>
+        </div>
 
-        function tratarVoz(texto) {
-            document.getElementById('edtQuantidade').placeholder = "Qtd";
-            if (texto.includes("cancela") || texto.includes("cancelar")) {
-                document.getElementById('edtCodigo').value = "";
-                document.getElementById('edtQuantidade').value = "1";
-                return;
-            }
-            if (texto.includes("caixa") || texto.includes("caixas")) {
-                document.querySelector('input[name="tipo"][value="Cx"]').checked = true;
-            } else if (texto.includes("unidade") || texto.includes("embalagem")) {
-                document.querySelector('input[name="tipo"][value="Un"]').checked = true;
-            }
+        <div id="projects-track" class="horizontal-track" aria-live="polite"></div>
+      </div>
+    </section>
 
-            const match = texto.match(/\d+/);
-            let quantidade = match ? match[0] : null;
+    <!-- ECOSSISTEMA DE 18 SKILLS DE ANIMAÇÃO, IA, VÍDEO, ÁUDIO E 3D + TWEAKPANE LAB -->
+    <section id="ai-motion">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">// 05. AI MOTION DESIGN, VIDEO ENGINES &amp; 3D LAB</div>
+          <h2 class="section-title text-mask-reveal">Ecossistema Completo das 18 Skills &amp; Motores Criativos</h2>
+          <p class="section-subtitle">
+            Catálogo interativo reunindo skills de direção audiovisual para agentes de IA, motores matemáticos/VFX, análise de áudio e pós-processamento 3D Web — com painel de calibração em tempo real inspirado no <code>cocopon/tweakpane</code>.
+          </p>
+        </div>
 
-            if (!quantidade) {
-                const numExt = {"um":"1", "uma":"1", "dois":"2", "duas":"2", "três":"3", "tres":"3", "quatro":"4", "cinco":"5", "seis":"6", "meia":"6", "sete":"7", "oito":"8", "nove":"9", "dez":"10"};
-                for (let palavra of texto.split(" ")) {
-                    if (numExt[palavra]) {
-                        quantidade = numExt[palavra];
-                        break;
-                    }
-                }
-            }
-            if (quantidade) {
-                document.getElementById('edtQuantidade').value = quantidade;
-                if (document.getElementById('swAuto').checked) processarEnvio();
-            }
-        }
+        <div class="filter-bar">
+          <div class="filter-tabs">
+            <button class="filter-btn active ripple-trigger" data-skill-filter="all">Todas as 18 Ferramentas</button>
+            <button class="filter-btn ripple-trigger" data-skill-filter="agents">1. Agentes IA &amp; Motion (9)</button>
+            <button class="filter-btn ripple-trigger" data-skill-filter="engines">2. Motores Vídeo &amp; Math (3)</button>
+            <button class="filter-btn ripple-trigger" data-skill-filter="audio">3. Áudio &amp; Mídia Aberta (3)</button>
+            <button class="filter-btn ripple-trigger" data-skill-filter="web3d">4. Web 3D &amp; UI Controls (3)</button>
+          </div>
+        </div>
 
-        function processarEnvio() {
-            const codInput = document.getElementById('edtCodigoProduto').value.trim();
-            const codBip = document.getElementById('edtCodigo').value.trim();
-            const cod = codInput !== "" ? codInput : codBip;
+        <div id="ai-skills-grid" class="ai-skills-grid"></div>
 
-            if (cod === "") { alert("Bipe ou digite um código!"); return; }
+        <!-- LIVE TWEAKPANE-STYLE MOTION INSPECTOR -->
+        <div class="tweakpane-panel anim-slide-up">
+          <div class="tweakpane-header">
+            <div>
+              <span style="color: var(--accent-cyan); font-size: 0.78rem;">[TWEAKPANE LIVE INSPECTOR]</span>
+              <h3 style="font-family: var(--font-display); font-size: 1.15rem;">Calibrador de Shaders, Partículas &amp; Física 3D em Tempo Real</h3>
+            </div>
+            <span style="font-size: 0.78rem; color: var(--accent-emerald);">● ENGINE ATIVA</span>
+          </div>
+          <div class="tweakpane-controls">
+            <div class="tp-control">
+              <label for="ctrl-particles"><span>Velocidade das Partículas</span><span id="val-particles">1.0x</span></label>
+              <input id="ctrl-particles" type="range" min="0.2" max="3.5" step="0.1" value="1.0" />
+            </div>
+            <div class="tp-control">
+              <label for="ctrl-aurora"><span>Ciclo Aurora Mesh</span><span id="val-aurora">16s</span></label>
+              <input id="ctrl-aurora" type="range" min="4" max="30" step="1" value="16" />
+            </div>
+            <div class="tp-control">
+              <label for="ctrl-hue"><span>Matiz Cromática (Hue)</span><span id="val-hue">0°</span></label>
+              <input id="ctrl-hue" type="range" min="0" max="360" step="5" value="0" />
+            </div>
+            <div class="tp-control">
+              <label for="ctrl-tilt"><span>Intensidade Tilt 3D</span><span id="val-tilt">1.0x</span></label>
+              <input id="ctrl-tilt" type="range" min="0" max="2" step="0.1" value="1.0" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            const isLoja = document.querySelector('input[name="local"]:checked').value === "LOJA";
-            const status = document.querySelector('input[name="status"]:checked').value;
-            const tipo = document.querySelector('input[name="tipo"]:checked').value;
-            
-            let rawQtd = document.getElementById('edtQuantidade').value.trim();
-            let qtd = 1;
-            
-            try {
-                if (rawQtd.includes("*")) { const p = rawQtd.split("*"); qtd = parseInt(p[0]) * parseInt(p[1]); }
-                else if (rawQtd.includes("+")) { const p = rawQtd.split("+"); qtd = parseInt(p[0]) + parseInt(p[1]); }
-                else if (rawQtd.includes("-")) { const p = rawQtd.split("-"); qtd = parseInt(p[0]) - parseInt(p[1]); }
-                else { qtd = parseInt(rawQtd) || 1; }
-            } catch (e) { qtd = 1; }
+    <!-- 23. ACCORDION SUAVE & MATRIZ DOS 23 EFEITOS -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">// 06. PERGUNTAS TÉCNICAS &amp; CHECKLIST DE ANIMAÇÕES</div>
+          <h2 class="section-title text-mask-reveal">Diferenciais para Recrutadores &amp; Clientes</h2>
+        </div>
 
-            let prod = inventario.get(cod);
-            if (!prod) {
-                prod = { codigo: cod, lojaStatus: "-", lojaQtd: 0, lojaTipo: "Un", estqStatus: "-", estqQtd: 0, estqTipo: "Un", cdQtdFinal: 0, cdTipoFinal: "Un" };
-            }
+        <div class="accordion-list anim-slide-up" style="margin-bottom: 3.5rem;">
+          <div class="accordion-item open">
+            <button class="accordion-trigger ripple-trigger" type="button">
+              <span>Como a união entre Hardware e Programação diferencia o trabalho do Isac?</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <p>
+                  Compreender desde a arquitetura física (CPU Ryzen, memória DDR4, GPU Radeon, gerenciamento térmico e rede) até o código de alto nível (Kotlin, Python, C++, JavaScript e WebGL) permite diagnosticar gargalos de desempenho na raiz, escrever aplicações otimizadas e oferecer suporte técnico completo de ponta a ponta.
+                </p>
+              </div>
+            </div>
+          </div>
 
-            if (isLoja) { prod.lojaStatus = status; prod.lojaQtd = qtd; prod.lojaTipo = tipo; } 
-            else { prod.estqStatus = status; prod.estqQtd = qtd; prod.estqTipo = tipo; }
+          <div class="accordion-item">
+            <button class="accordion-trigger ripple-trigger" type="button">
+              <span>Quais tipos de projetos a ZaCode tech desenvolve sob encomenda?</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <p>
+                  Aplicativos Android publicados na Google Play Store, sistemas de gestão e ponto eletrônico com geração de PDF, sites institucionais e e-commerces com integração Pix, configuradores interativos 3D em Three.js, automações em Python e manutenção/montagem especializada de computadores.
+                </p>
+              </div>
+            </div>
+          </div>
 
-            inventario.set(cod, prod);
-            atualizarTela();
-        }
+          <div class="accordion-item">
+            <button class="accordion-trigger ripple-trigger" type="button">
+              <span>Este portfólio está pronto para hospedagem imediata no GitHub Pages?</span>
+              <span class="accordion-icon">+</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <p>
+                  Sim! Toda a arquitetura foi estruturada em HTML5, CSS3 e JavaScript puro com caminhos relativos locais (<code>css/style.css</code>, <code>js/main.js</code>, <code>assets/img/</code>), exigindo zero build steps ou dependências externas para rodar em <code>zacode-tech.github.io</code>.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
 
-        function atualizarTela() {
-            const container = document.getElementById('containerHistorico');
-            container.innerHTML = "";
-            const itens = Array.from(inventario.values()).reverse();
+        <h3 style="font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 1rem;">
+          Matriz das 23 Animações &amp; Micro-interações Implementadas
+        </h3>
+        <div class="effects-grid anim-fade-in">
+          <div class="effect-badge"><i>✓</i> Fade-in</div>
+          <div class="effect-badge"><i>✓</i> Slide-up / Slide-in</div>
+          <div class="effect-badge"><i>✓</i> Zoom-in / Scale</div>
+          <div class="effect-badge"><i>✓</i> Parallax</div>
+          <div class="effect-badge"><i>✓</i> Scroll Horizontal</div>
+          <div class="effect-badge"><i>✓</i> Sticky Reveal</div>
+          <div class="effect-badge"><i>✓</i> Lift / Elevação</div>
+          <div class="effect-badge"><i>✓</i> Magnetic Button</div>
+          <div class="effect-badge"><i>✓</i> Fill / Preenchimento</div>
+          <div class="effect-badge"><i>✓</i> Underline animado</div>
+          <div class="effect-badge"><i>✓</i> Tilt 3D</div>
+          <div class="effect-badge"><i>✓</i> Ripple</div>
+          <div class="effect-badge"><i>✓</i> Staggered Text</div>
+          <div class="effect-badge"><i>✓</i> Typewriter</div>
+          <div class="effect-badge"><i>✓</i> Marquee</div>
+          <div class="effect-badge"><i>✓</i> Text Mask / Reveal</div>
+          <div class="effect-badge"><i>✓</i> Gradiente Aurora / Mesh</div>
+          <div class="effect-badge"><i>✓</i> Partículas</div>
+          <div class="effect-badge"><i>✓</i> Morphing / Blobs</div>
+          <div class="effect-badge"><i>✓</i> Skeleton Screen</div>
+          <div class="effect-badge"><i>✓</i> Barra de progresso</div>
+          <div class="effect-badge"><i>✓</i> Accordion suave</div>
+          <div class="effect-badge"><i>✓</i> Preloader</div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-            itens.forEach(p => {
-                const divRow = document.createElement('div');
-                divRow.className = "flex items-center justify-between p-2 bg-[#252F40] rounded border border-slate-700";
-                const textoLoja = p.lojaStatus !== "-" ? `🛒 L: ${p.lojaStatus} (${p.lojaQtd}${p.lojaTipo})` : "";
-                const textoEstq = p.estqStatus !== "-" ? `📦 E: ${p.estqStatus} (${p.estqQtd}${p.estqTipo})` : "";
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <img src="assets/img/logo-zacode.svg" alt="ZaCode tech" style="height: 38px; margin-bottom: 0.65rem;" />
+        <p style="color: var(--text-secondary); font-size: 0.88rem;">
+          Isac Gonçalves da Silva • Nova Iguaçu, RJ • WhatsApp: (21) 98281-4880
+        </p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
+        <button class="btn btn-outline ripple-trigger" data-open-cv>Imprimir Currículo</button>
+        <a class="btn btn-primary magnetic-btn ripple-trigger" href="https://github.com/ZaCode-tech" target="_blank" rel="noopener">GitHub @ZaCode-tech</a>
+      </div>
+    </div>
+  </footer>
 
-                divRow.innerHTML = `
-                    <div class="flex-1">
-                        <div class="text-white font-bold text-xs">${p.codigo}</div>
-                        <div class="text-[10px] text-slate-400 mt-0.5 flex gap-3">
-                            <span class="${p.lojaStatus === 'F' ? 'text-red-400' : 'text-green-400'}">${textoLoja}</span>
-                            <span class="${p.estqStatus === 'F' ? 'text-red-400' : 'text-green-400'}">${textoEstq}</span>
-                        </div>
-                    </div>
-                    <button onclick="apagarItem('${p.codigo}')" class="text-red-500 hover:text-red-400 p-1 text-lg">&times;</button>
-                `;
-                container.appendChild(divRow);
-            });
+  <!-- RECRUITER CV / RESUME MODAL -->
+  <div id="cv-modal" class="cv-modal" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title">
+    <div class="cv-sheet">
+      <div class="cv-top">
+        <div>
+          <h2 id="cv-modal-title" style="font-family: var(--font-display); font-size: 1.65rem;">Isac Gonçalves da Silva</h2>
+          <p style="color: var(--accent-cyan); font-family: var(--font-mono); font-size: 0.85rem;">
+            Desenvolvedor Full-Stack &amp; Mobile | Técnico de Hardware &amp; Suporte de TI
+          </p>
+          <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 0.25rem;">
+            Nova Iguaçu, Rio de Janeiro — RJ • Tel/WhatsApp: (21) 98281-4880 • GitHub: github.com/ZaCode-tech
+          </p>
+        </div>
+        <div class="no-print" style="display: flex; gap: 0.5rem;">
+          <button class="btn btn-primary" onclick="window.print()">Salvar PDF / Imprimir</button>
+          <button class="btn btn-outline" data-close-cv>Fechar</button>
+        </div>
+      </div>
 
-            document.getElementById('edtCodigo').value = "";
-            document.getElementById('edtCodigoProduto').value = "";
-            document.getElementById('edtQuantidade').value = "1";
-        }
+      <div class="cv-section">
+        <h4>Objetivo Profissional</h4>
+        <p>Atuar na área de Tecnologia da Informação como Desenvolvedor de Software (Mobile, Web, Automação) e/ou Técnico de Suporte e Infraestrutura de Hardware.</p>
+      </div>
 
-        function apagarItem(codigo) { inventario.delete(codigo); atualizarTela(); }
+      <div class="cv-section">
+        <h4>Formação Acadêmica</h4>
+        <ul>
+          <li><strong>Análise e Desenvolvimento de Sistemas (Graduação)</strong> — Universidade Veiga de Almeida (UVA) — Em andamento</li>
+          <li><strong>Ensino Médio Completo</strong> — CIEP Salgado Filho (Concluído em 2020)</li>
+        </ul>
+      </div>
 
-        function analisarCruzamentosParaCD() {
-            if (inventario.size === 0) { alert("Nenhum item contado."); return; }
-            filaFaltas = Array.from(inventario.values()).filter(p => p.lojaStatus === "F" && p.estqStatus === "F");
-            indexFaltaAtual = 0;
-            if (filaFaltas.length > 0) abrirModalFalta();
-            else enviarLoteAoServidor();
-        }
+      <div class="cv-section">
+        <h4>Experiência Profissional</h4>
+        <ul>
+          <li><strong>Fundador &amp; Desenvolvedor Full-Stack / Mobile — ZaCode tech (2026 – Atual):</strong> Desenvolvimento e publicação de aplicativos Android na Google Play Store (ZacLens, ZacVôlei, ZacGym, ZacPoint, ZacProtect, ZACurrículo), configuradores web 3D (Three.js/WebGL), automações em Python e e-commerces.</li>
+          <li><strong>Auxiliar de Escritório &amp; Suporte Técnico — Tids Papelaria (2026 – Atual):</strong> Suporte técnico de hardware/software, manutenção de estações de trabalho, auditoria de estoque, rotinas administrativas e relatórios automatizados.</li>
+          <li><strong>Operador de Loja — Vianense Supermercado (12/2021 – 08/2024):</strong> Operação comercial, controle de fluxo de mercadorias e organização logística.</li>
+        </ul>
+      </div>
 
-        function abrirModalFalta() {
-            if (indexFaltaAtual >= filaFaltas.length) { fecharModalFalta(); enviarLoteAoServidor(); return; }
-            const prod = filaFaltas[indexFaltaAtual];
-            document.getElementById('modalCDBody').innerHTML = `O produto <b>${prod.codigo}</b> faltou na LOJA e no ESTOQUE!<br><br>Qual a quantidade do pedido para o CD?`;
-            document.getElementById('modalCDQtd').value = Math.max(prod.lojaQtd, prod.estqQtd);
-            if (prod.lojaTipo === "Cx" || prod.estqTipo === "Cx") document.querySelector('input[name="modalCDTipo"][value="Cx"]').checked = true;
-            else document.querySelector('input[name="modalCDTipo"][value="Un"]').checked = true;
-            document.getElementById('modalCD').classList.remove('hidden');
-            document.getElementById('modalCD').classList.add('flex');
-        }
+      <div class="cv-section">
+        <h4>Competências Técnicas &amp; Linguagens</h4>
+        <p><strong>Linguagens &amp; Frameworks:</strong> Kotlin, Python (FastAPI, Selenium), Dart/Flutter, C++, PHP, SQL, GDScript, HTML5, CSS3, JavaScript (ES6+), Three.js, GSAP, Firebase.</p>
+        <p><strong>Hardware &amp; Infraestrutura:</strong> Montagem de PCs customizados (AMD Ryzen, Radeon, DDR4), diagnóstico de placas-mãe, gerenciamento térmico, manutenção preventiva/corretiva, redes Wi-Fi/Bluetooth, Windows e Linux/Termux.</p>
+      </div>
 
-        function salvarDecisaoCD() {
-            const prod = filaFaltas[indexFaltaAtual];
-            const qtdFinal = parseInt(document.getElementById('modalCDQtd').value) || 1;
-            const tipoFinal = document.querySelector('input[name="modalCDTipo"]:checked').value;
-            const itemReal = inventario.get(prod.codigo);
-            itemReal.cdQtdFinal = qtdFinal;
-            itemReal.cdTipoFinal = tipoFinal;
-            inventario.set(prod.codigo, itemReal);
-            indexFaltaAtual++;
-            abrirModalFalta();
-        }
+      <div class="cv-section">
+        <h4>Cursos &amp; Certificações (2026)</h4>
+        <p>Programação em Python Avançado • Excel Avançado • Gestão de Estoque • Pacote Office Avançado • Auxiliar Administrativo e Financeiro • Assistente de Recursos Humanos • Inteligência Emocional.</p>
+      </div>
+    </div>
+  </div>
 
-        function fecharModalFalta() {
-            document.getElementById('modalCD').classList.add('hidden');
-            document.getElementById('modalCD').classList.remove('flex');
-        }
+  <div id="toast">Telefone (21) 98281-4880 copiado!</div>
 
-        function enviarLoteAoServidor() {
-            const payload = [];
-            inventario.forEach((p, cod) => {
-                const stLoja = p.lojaStatus;
-                const stEstoque = p.estqStatus;
-                if (stLoja === "F" && stEstoque === "F") {
-                    payload.push(`PEDIDO_CD;${p.cdTipoFinal};${cod};${p.cdQtdFinal};${stLoja};${stEstoque}`);
-                } else {
-                    const qtdFinal = Math.max(p.lojaQtd, p.estqQtd);
-                    const tipoFinal = (p.estqTipo === "Cx" || p.lojaTipo === "Cx") ? "Cx" : "Un";
-                    payload.push(`REPOSICAO_LOJA;${tipoFinal};${cod};${qtdFinal};${stLoja};${stEstoque}`);
-                }
-            });
-            const stringFinal = `LOTE_COMPLETO|WebUser|WebSecao|${payload.join('|')}`;
-            console.log("Enviando ao servidor Socket (Simulado):", stringFinal);
-            alert("Lote enviado com sucesso ao servidor!\n\nPayload Gerado:\n" + stringFinal);
-            inventario.clear();
-            atualizarTela();
-        }
-    </script>
+  <script src="js/main.js"></script>
 </body>
 </html>
