@@ -1,344 +1,1589 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Isac Gonçalves da Silva — Suporte Técnico & Infraestrutura de TI | Nova Iguaçu, RJ</title>
-<meta name="description" content="Isac Gonçalves da Silva: profissional de Suporte Técnico e Infraestrutura (CPD) com 2 anos de experiência, Windows, Linux, redes, Microsoft 365 e Active Directory. Também desenvolve apps e sistemas. Nova Iguaçu, RJ — presencial, híbrido ou remoto." />
-<meta name="author" content="Isac Gonçalves da Silva" />
-<link rel="canonical" href="https://zacode-tech.github.io/Zaccode/" />
-<meta property="og:type" content="profile" />
-<meta property="og:title" content="Isac Gonçalves da Silva — Suporte Técnico & Infraestrutura de TI" />
-<meta property="og:description" content="2 anos de suporte técnico e CPD, redes, hardware, Microsoft 365 e automação. Nova Iguaçu, RJ." />
-<meta property="og:url" content="https://zacode-tech.github.io/Zaccode/" />
-<meta property="og:image" content="https://avatars.githubusercontent.com/u/268998852?s=480&amp;v=4" />
-<meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="Isac Gonçalves da Silva — Suporte Técnico & Infraestrutura de TI" />
-<meta name="twitter:description" content="2 anos de suporte técnico e CPD, redes, hardware, Microsoft 365 e automação. Nova Iguaçu, RJ." />
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Isac Gonçalves da Silva","jobTitle":"Profissional de Suporte Técnico e Infraestrutura de TI","email":"mailto:isacgoncalves2022@gmail.com","telephone":"+55-21-98281-4880","url":"https://zacode-tech.github.io/Zaccode/","image":"https://avatars.githubusercontent.com/u/268998852?s=480&v=4","address":{"@type":"PostalAddress","addressLocality":"Nova Iguaçu","addressRegion":"RJ","addressCountry":"BR"},"sameAs":["https://github.com/ZaCode-tech","https://www.linkedin.com/in/isac-gonçalves-651327238"],"knowsAbout":["Suporte técnico","Infraestrutura de TI","CPD","Redes de computadores","Microsoft 365","Active Directory","Windows","Linux","macOS","Hardware","Python","Flutter","Kotlin"]}
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
-<style>
-:root{--bg:#080808;--surface:#101014;--surface2:#16161d;--text:#f5f5f2;--muted:#a7a7b3;--cobalt:#1352ff;--cobalt-soft:#5b82ff;--yellow:#ffd900;--line:rgba(255,255,255,.09);--radius:20px}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
-::selection{background:var(--yellow);color:#080808}
-a{color:inherit;text-decoration:none}
-img{max-width:100%;display:block}
-.container{width:min(1160px,92%);margin:0 auto}
-.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(900px 500px at 85% -10%,rgba(19,82,255,.28),transparent 60%),radial-gradient(700px 420px at -10% 30%,rgba(255,217,0,.07),transparent 60%),var(--bg)}
-.aurora::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%)}
-header{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);background:rgba(8,8,8,.72);border-bottom:1px solid var(--line)}
-.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
-.brand{font-family:Syne,sans-serif;font-weight:800;font-size:1.15rem;letter-spacing:.02em}
-.brand span{color:var(--yellow)}
-nav{display:flex;gap:26px;font-size:.92rem;font-weight:600;color:var(--muted)}
-nav a{transition:color .25s}
-nav a:hover{color:var(--text)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:700;font-size:.95rem;transition:transform .25s,box-shadow .25s,background .25s;border:1px solid transparent;white-space:nowrap}
-.btn:hover{transform:translateY(-2px)}
-.btn-primary{background:var(--cobalt);color:#fff;box-shadow:0 10px 30px rgba(19,82,255,.35)}
-.btn-primary:hover{box-shadow:0 14px 38px rgba(19,82,255,.5)}
-.btn-yellow{background:var(--yellow);color:#080808}
-.btn-ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.03)}
-.btn-ghost:hover{border-color:rgba(255,255,255,.3)}
-.btn-sm{padding:9px 18px;font-size:.88rem}
-section{padding:96px 0}
-.eyebrow{font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--yellow);margin-bottom:14px}
-h1,h2,h3{font-family:Syne,sans-serif;line-height:1.12}
-h2{font-size:clamp(1.9rem,4.5vw,2.9rem);margin-bottom:16px}
-.lead{color:var(--muted);font-size:1.08rem;max-width:680px}
-/* HERO */
-.hero{padding:158px 0 84px}
-.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
-.status-pill{display:inline-flex;align-items:center;gap:9px;padding:7px 16px;border:1px solid var(--line);border-radius:999px;font-size:.85rem;font-weight:600;color:var(--muted);background:rgba(255,255,255,.03);margin-bottom:26px}
-.pulse{width:9px;height:9px;border-radius:50%;background:#2ee66b;box-shadow:0 0 0 0 rgba(46,230,107,.6);animation:pulse 2s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(46,230,107,0)}100%{box-shadow:0 0 0 0 rgba(46,230,107,0)}}
-.hero h1{font-size:clamp(2.5rem,6.2vw,4.4rem);font-weight:800}
-.hero h1 .accent{color:var(--cobalt-soft)}
-.hero h1 .mark{color:var(--yellow)}
-.hero-sub{margin:24px 0 8px;font-size:1.14rem;color:var(--muted);max-width:600px}
-.hero-sub strong{color:var(--text)}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin:32px 0 20px}
-.hero-contact{font-size:.95rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 22px}
-.hero-contact a{font-weight:700;color:var(--text);border-bottom:1px solid rgba(255,217,0,.5);transition:color .25s}
-.hero-contact a:hover{color:var(--yellow)}
-.hero-photo{position:relative;justify-self:center}
-.hero-photo img{width:min(360px,80vw);aspect-ratio:1;object-fit:cover;border-radius:28px;border:1px solid var(--line)}
-.hero-photo::before{content:"";position:absolute;inset:-14px;border-radius:36px;border:1px solid rgba(19,82,255,.45);z-index:-1;transform:rotate(-2deg)}
-.hero-badge{position:absolute;left:-18px;bottom:26px;background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:12px 18px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
-.hero-badge b{font-family:Syne,sans-serif;font-size:1.25rem;color:var(--yellow);display:block;line-height:1.1}
-.hero-badge span{font-size:.8rem;color:var(--muted);font-weight:600}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:64px}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:transform .3s,border-color .3s}
-.stat:hover{transform:translateY(-4px);border-color:rgba(255,217,0,.4)}
-.stat b{font-family:Syne,sans-serif;font-size:1.9rem;display:block}
-.stat b em{font-style:normal;color:var(--yellow)}
-.stat span{color:var(--muted);font-size:.9rem;font-weight:600}
-/* MARQUEE */
-.marquee{border-block:1px solid var(--line);padding:16px 0;overflow:hidden;background:rgba(255,255,255,.02)}
-.marquee-track{display:flex;gap:0;width:max-content;animation:scroll 30s linear infinite;font-family:'JetBrains Mono',monospace;font-size:.85rem;letter-spacing:.14em;color:var(--muted);white-space:nowrap}
-.marquee-track span{padding:0 18px}
-.marquee-track b{color:var(--yellow);font-weight:700}
-@keyframes scroll{to{transform:translateX(-50%)}}
-/* CARDS */
-.grid{display:grid;gap:18px;margin-top:44px}
-.grid-3{grid-template-columns:repeat(3,1fr)}
-.grid-2{grid-template-columns:repeat(2,1fr)}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px;transition:transform .3s,border-color .3s}
-.card:hover{transform:translateY(-4px);border-color:rgba(19,82,255,.55)}
-.card .icon{width:48px;height:48px;border-radius:14px;background:rgba(19,82,255,.16);display:grid;place-items:center;font-size:1.35rem;margin-bottom:18px}
-.card h3{font-size:1.22rem;margin-bottom:10px}
-.card p{color:var(--muted);font-size:.97rem}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.tag{font-family:'JetBrains Mono',monospace;font-size:.74rem;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
-.tag.hot{border-color:rgba(255,217,0,.45);color:var(--yellow)}
-/* EXPERIENCE */
-.exp{display:grid;grid-template-columns:220px 1fr;gap:32px;padding:36px 0;border-top:1px solid var(--line)}
-.exp:last-child{border-bottom:1px solid var(--line)}
-.exp-when{font-family:'JetBrains Mono',monospace;font-size:.85rem;color:var(--yellow);padding-top:6px}
-.exp h3{font-size:1.45rem}
-.exp .where{color:var(--cobalt-soft);font-weight:700;margin:4px 0 14px}
-.exp ul{list-style:none;color:var(--muted)}
-.exp li{padding-left:22px;position:relative;margin-bottom:8px}
-.exp li::before{content:"▸";position:absolute;left:0;color:var(--yellow)}
-/* PROJECTS */
-.project{display:flex;flex-direction:column}
-.project .kind{font-family:'JetBrains Mono',monospace;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);margin-bottom:10px}
-.project a.open{margin-top:auto;padding-top:20px;font-weight:800;color:var(--cobalt-soft);display:inline-flex;gap:6px;transition:gap .25s,color .25s}
-.project a.open:hover{gap:12px;color:var(--yellow)}
-/* FAQ */
-details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 26px;margin-top:14px}
-summary{font-weight:800;cursor:pointer;font-size:1.02rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::after{content:"+";color:var(--yellow);font-size:1.3rem;line-height:1}
-details[open] summary::after{content:"–"}
-details p{color:var(--muted);margin-top:12px}
-/* CONTACT */
-.contact-box{background:linear-gradient(135deg,rgba(19,82,255,.22),rgba(255,217,0,.06));border:1px solid rgba(19,82,255,.4);border-radius:28px;padding:56px;text-align:center}
-.contact-box h2{margin-bottom:12px}
-.contact-box p{color:var(--muted);max-width:560px;margin:0 auto}
-.contact-ctas{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:34px}
-footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:.9rem}
-.footer-inner{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
-.footer-inner a{font-weight:700;color:var(--text)}
-.footer-inner a:hover{color:var(--yellow)}
-.wa-float{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 14px 34px rgba(37,211,102,.45);transition:transform .25s}
-.wa-float:hover{transform:scale(1.08)}
-.wa-float svg{width:29px;height:29px;fill:#fff}
-.reveal{opacity:0;transform:translateY(28px)}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}.marquee-track{animation:none}html{scroll-behavior:auto}}
-@media(max-width:900px){nav{display:none}.hero-grid{grid-template-columns:1fr;gap:44px}.stats{grid-template-columns:repeat(2,1fr)}.grid-3,.grid-2{grid-template-columns:1fr}.exp{grid-template-columns:1fr;gap:10px}section{padding:68px 0}.hero{padding-top:128px}.contact-box{padding:40px 24px}.hero-badge{left:8px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Isac Gonçalves da Silva | Suporte Técnico N1/N2, Service Desk & Infraestrutura de TI</title>
+  <meta name="description" content="Portfólio profissional de Isac Gonçalves da Silva (Nova Iguaçu/RJ). Profissional de Suporte Técnico N1/N2, Service Desk, Redes, Active Directory, Microsoft 365 e CPD, com diferencial em desenvolvimento e automação.">
+  <meta name="keywords" content="Isac Gonçalves, Isac Gonçalves da Silva, Suporte Técnico, Service Desk, Infraestrutura de TI, Analista de Suporte Júnior, CPD, Active Directory, Redes, Nova Iguaçu, Rio de Janeiro, ZaCode">
+  <meta name="author" content="Isac Gonçalves da Silva">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://zacode-tech.github.io/Zaccode/">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Isac Gonçalves | Suporte Técnico N1/N2 & Infraestrutura de TI">
+  <meta property="og:description" content="2 anos de experiência prática em Suporte Técnico, CPD, Redes e Service Desk. Disponível para início imediato em Nova Iguaçu e Grande Rio.">
+  <meta property="og:url" content="https://zacode-tech.github.io/Zaccode/">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Isac Gonçalves | Suporte Técnico N1/N2 & Infraestrutura de TI">
+  <meta name="twitter:description" content="Profissional de Suporte Técnico & Infraestrutura (N1/N2, Redes, M365, AD, CPD) com diferencial em automação e desenvolvimento.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80">
+
+  <!-- Favicon SVG Inline -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080808'/%3E%3Crect x='4' y='4' width='56' height='56' rx='10' fill='none' stroke='%231352FF' stroke-width='4'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='26' fill='%23FFD900'%3EIG%3C/text%3E%3C/svg%3E">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- JSON-LD Structured Data para Recrutadores e Buscadores -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Isac Gonçalves da Silva",
+    "jobTitle": "Profissional de Suporte Técnico & Infraestrutura de TI",
+    "url": "https://zacode-tech.github.io/Zaccode/",
+    "email": "mailto:isacgoncalves2022@gmail.com",
+    "telephone": "+55-21-98281-4880",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Nova Iguaçu",
+      "addressRegion": "RJ",
+      "addressCountry": "BR"
+    },
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "Universidade Veiga de Almeida"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/isac-gon%C3%A7alves-651327238",
+      "https://github.com/ZaCode-tech"
+    ],
+    "knowsAbout": [
+      "Suporte Técnico N1 e N2",
+      "Service Desk",
+      "Infraestrutura de Redes",
+      "Active Directory",
+      "Microsoft 365",
+      "CPD",
+      "Manutenção de Hardware",
+      "Windows, Linux e macOS",
+      "Python",
+      "Kotlin",
+      "Flutter"
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg-primary: #080808;
+      --bg-surface: #0f1116;
+      --bg-surface-2: #151923;
+      --cobalt: #1352FF;
+      --cobalt-dark: #0b33a3;
+      --cobalt-glow: rgba(19, 82, 255, 0.25);
+      --yellow: #FFD900;
+      --yellow-hover: #ffe342;
+      --text-main: #F4F6FA;
+      --text-muted: #A1AAB8;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --border-cobalt: rgba(19, 82, 255, 0.45);
+      --font-display: 'Syne', sans-serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --container: 1200px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Grain sutil de fundo */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--yellow);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Barra de progresso do scroll */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--cobalt), var(--yellow));
+      transform-origin: 0% 50%;
+      transform: scaleX(0);
+      z-index: 1001;
+    }
+
+    /* Header fixo enxuto */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(8, 8, 8, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      background: var(--cobalt);
+      color: #fff;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 26px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--yellow);
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--yellow);
+      color: #080808;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 10px 16px;
+      border-radius: 10px;
+      min-height: 44px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .header-cta:hover {
+      background: var(--yellow-hover);
+      transform: translateY(-1px);
+    }
+
+    /* HERO - Leitura em 10 segundos */
+    .hero {
+      position: relative;
+      padding: 44px 0 64px;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(19, 82, 255, 0.28), transparent 45%),
+        radial-gradient(circle at 10% 80%, rgba(255, 217, 0, 0.08), transparent 40%);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .badge-immediate {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 217, 0, 0.14);
+      border: 1px solid rgba(255, 217, 0, 0.45);
+      color: var(--yellow);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--yellow);
+      box-shadow: 0 0 0 0 rgba(255, 217, 0, 0.7);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 217, 0, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(255, 217, 0, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 217, 0, 0); }
+    }
+
+    .badge-location {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.1rem, 6vw, 4.1rem);
+      line-height: 1.03;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+      margin-bottom: 12px;
+    }
+
+    .hero-name span {
+      color: var(--yellow);
+    }
+
+    .hero-role {
+      font-size: clamp(1.1rem, 2.5vw, 1.45rem);
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-role .tag-cobalt {
+      background: var(--cobalt);
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 0.95em;
+    }
+
+    .hero-pitch {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      max-width: 62ch;
+      margin-bottom: 24px;
+    }
+
+    .hero-pitch strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    /* Ficha de leitura rápida (3 cards compactos para recrutador) */
+    .quick-facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .fact-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .fact-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .fact-value {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #fff;
+      line-height: 1.25;
+    }
+
+    /* Botões principais do Hero */
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--yellow);
+      color: #080808;
+    }
+
+    .btn-primary:hover {
+      background: var(--yellow-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-cobalt {
+      background: var(--cobalt);
+      color: #fff;
+    }
+
+    .btn-cobalt:hover {
+      background: #2460ff;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      color: #fff;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--yellow);
+      color: var(--yellow);
+      transform: translateY(-2px);
+    }
+
+    /* Painel visual lateral do Hero (Terminal / Status Operacional) */
+    .hero-card {
+      position: relative;
+      background: linear-gradient(155deg, var(--cobalt) 0%, #091d5c 55%, #0b0e17 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+
+    .hero-card-media {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      margin-bottom: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .hero-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(8, 8, 8, 0.85), transparent 60%);
+      display: flex;
+      align-items: flex-end;
+      padding: 14px;
+    }
+
+    .overlay-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      background: rgba(8, 8, 8, 0.8);
+      border: 1px solid var(--yellow);
+      color: var(--yellow);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .ops-list {
+      display: grid;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+    }
+
+    .ops-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: rgba(8, 8, 8, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    .ops-item span:first-child {
+      color: #cbd5e1;
+    }
+
+    .ops-item strong {
+      color: var(--yellow);
+      text-align: right;
+    }
+
+    /* Seções Gerais */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-head {
+      margin-bottom: 36px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--yellow);
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.7rem, 4vw, 2.7rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      margin-top: 10px;
+      max-width: 60ch;
+      font-size: 0.98rem;
+    }
+
+    /* Cards com efeito Spotlight */
+    .spotlight-card {
+      position: relative;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(19, 82, 255, 0.22),
+        transparent 70%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    .spotlight-card:hover {
+      border-color: var(--border-cobalt);
+    }
+
+    /* BENTO GRID DE COMPETÊNCIAS (Suporte Primeiro) */
+    .skills-bento {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .skill-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .skill-card.primary-core {
+      background: linear-gradient(160deg, rgba(19, 82, 255, 0.18), var(--bg-surface) 65%);
+      border-color: var(--border-cobalt);
+    }
+
+    .skill-card.dev-bonus {
+      background: linear-gradient(160deg, rgba(255, 217, 0, 0.08), var(--bg-surface) 70%);
+      border-color: rgba(255, 217, 0, 0.28);
+    }
+
+    .skill-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .skill-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--cobalt);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .skill-card.dev-bonus .skill-icon {
+      background: var(--yellow);
+      color: #080808;
+    }
+
+    .skill-level {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--yellow);
+      text-transform: uppercase;
+    }
+
+    .skill-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      line-height: 1.2;
+    }
+
+    .skill-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      color: #e2e8f0;
+    }
+
+    .chip.highlight {
+      border-color: rgba(255, 217, 0, 0.4);
+      color: var(--yellow);
+    }
+
+    /* EXPERIÊNCIA & FORMAÇÃO */
+    .exp-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .exp-card {
+      padding: 26px;
+    }
+
+    .exp-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .exp-role {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .exp-company {
+      color: var(--yellow);
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .exp-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      background: var(--cobalt);
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .exp-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .exp-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 0.94rem;
+      color: var(--text-muted);
+    }
+
+    .exp-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--yellow);
+      font-weight: 700;
+    }
+
+    .edu-banner {
+      margin-top: 20px;
+      padding: 22px 24px;
+      background: linear-gradient(90deg, var(--cobalt-dark), var(--bg-surface));
+      border: 1px solid var(--border-cobalt);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .edu-banner h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+    }
+
+    .edu-banner p {
+      color: #dbeafe;
+      font-size: 0.92rem;
+    }
+
+    /* PROJETOS REAIS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-thumb {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #111;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .project-card:hover .project-thumb img {
+      transform: scale(1.06);
+    }
+
+    .project-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(8, 8, 8, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--yellow);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .project-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 12px;
+    }
+
+    .project-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+    }
+
+    .project-body p {
+      font-size: 0.91rem;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fff;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .project-link:hover {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #fff;
+    }
+
+    /* CONTATO & CTA FINAL */
+    .contact-panel {
+      background: linear-gradient(135deg, var(--cobalt) 0%, #0a2575 50%, #0b0d14 100%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 24px;
+      padding: 32px 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .contact-panel h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 4vw, 2.6rem);
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .contact-panel p {
+      color: #e2e8f0;
+      max-width: 52ch;
+      font-size: 0.98rem;
+    }
+
+    .contact-cards {
+      display: grid;
+      gap: 12px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(8, 8, 8, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 14px 16px;
+      border-radius: 14px;
+      min-height: 56px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .contact-item:hover {
+      border-color: var(--yellow);
+      transform: translateX(3px);
+    }
+
+    .contact-meta span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .contact-meta strong {
+      font-size: 0.92rem;
+      color: #fff;
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      background: var(--yellow);
+      color: #080808;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 8px;
+      min-height: 36px;
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 28px 0 40px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Breakpoints Desktop */
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+
+      .skills-bento {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .exp-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-panel {
+        padding: 44px;
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero {
+        padding: 64px 0 84px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.25fr 0.85fr;
+        gap: 44px;
+      }
+
+      .skills-bento {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .skill-card.primary-core {
+        grid-column: span 2;
+      }
+
+      .skill-card.dev-bonus {
+        grid-column: span 3;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
 </head>
 <body>
-<div class="aurora" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-<header>
-  <div class="container header-inner">
-    <a class="brand" href="#inicio">ISAC<span>.TI</span></a>
-    <nav aria-label="Navegação principal">
-      <a href="#competencias">Competências</a>
-      <a href="#experiencia">Experiência</a>
-      <a href="#projetos">Projetos</a>
-      <a href="#formacao">Formação</a>
-      <a href="#contato">Contato</a>
-    </nav>
-    <a class="btn btn-yellow btn-sm" href="https://wa.me/5521982814880?text=Ol%C3%A1%20Isac%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20agendar%20uma%20entrevista." target="_blank" rel="noopener">Agendar entrevista</a>
-  </div>
-</header>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#topo" class="brand" aria-label="Início - Isac Gonçalves">
+        <span class="brand-badge">TI // N1-N2</span>
+        <span>ISAC GONÇALVES</span>
+      </a>
 
-<main>
-<!-- HERO -->
-<section class="hero" id="inicio">
-  <div class="container">
-    <div class="hero-grid">
-      <div>
-        <div class="status-pill reveal"><span class="pulse"></span> Disponível para início imediato · Nova Iguaçu, RJ</div>
-        <h1 class="reveal">Suporte Técnico &amp; <span class="accent">Infraestrutura</span> que mantém a operação <span class="mark">rodando</span>.</h1>
-        <p class="hero-sub reveal">Sou <strong>Isac Gonçalves da Silva</strong>, profissional de TI com <strong>2 anos de experiência em suporte técnico e CPD</strong> em operação comercial real — hardware, redes, sistemas e atendimento ao usuário. Graduando em Análise e Desenvolvimento de Sistemas, também desenvolvo aplicativos e automações que cortam retrabalho da equipe.</p>
-        <div class="hero-ctas reveal">
-          <a class="btn btn-primary" href="https://wa.me/5521982814880?text=Ol%C3%A1%20Isac%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20agendar%20uma%20entrevista." target="_blank" rel="noopener">Chamar no WhatsApp</a>
-          <a class="btn btn-ghost" href="https://www.linkedin.com/in/isac-gonçalves-651327238" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="btn btn-ghost" href="https://github.com/ZaCode-tech" target="_blank" rel="noopener">GitHub</a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#competencias">Competências</a>
+        <a href="#experiencia">Experiência</a>
+        <a href="#projetos">Projetos Reais</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <a href="https://wa.me/5521982814880?text=Ol%C3%A1%20Isac%2C%20vi%20seu%20portf%C3%B3lio%20de%20Suporte%20T%C3%A9cnico%20e%20gostaria%20de%20conversar%20sobre%20uma%20vaga." target="_blank" rel="noopener noreferrer" class="header-cta magnetic">
+        <span>Chamar no WhatsApp</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- HERO DIRETO PARA RECRUTADORES -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-row">
+            <span class="badge-immediate">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Disponível para início imediato
+            </span>
+            <span class="badge-location">Nova Iguaçu • RJ</span>
+          </div>
+
+          <h1 class="hero-name">
+            Isac Gonçalves <span>da Silva</span>
+          </h1>
+
+          <p class="hero-role">
+            <span class="tag-cobalt">Suporte Técnico N1/N2 &amp; Service Desk</span>
+            <span>• Infraestrutura &amp; CPD</span>
+          </p>
+
+          <p class="hero-pitch">
+            Profissional de TI com <strong>2 anos de experiência prática em Suporte Técnico e CPD</strong> (Tids Papelaria e Vianense Supermercado), graduando em <strong>Análise e Desenvolvimento de Sistemas</strong>. Atendimento ágil ao usuário, diagnóstico de hardware e redes, administração de Active Directory e Microsoft 365, com capacidade extra de criar automações e sistemas próprios.
+          </p>
+
+          <div class="quick-facts" aria-label="Resumo rápido para recrutamento">
+            <div class="fact-box">
+              <span class="fact-label">Experiência</span>
+              <span class="fact-value">2 Anos em Suporte / CPD</span>
+            </div>
+            <div class="fact-box">
+              <span class="fact-label">Formação</span>
+              <span class="fact-value">ADS (Cursando)</span>
+            </div>
+            <div class="fact-box">
+              <span class="fact-label">Disponibilidade</span>
+              <span class="fact-value">Início Imediato</span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="https://wa.me/5521982814880?text=Ol%C3%A1%20Isac%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20agendar%20uma%20entrevista." target="_blank" rel="noopener noreferrer" class="btn btn-primary magnetic">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>WhatsApp Direto</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/isac-gon%C3%A7alves-651327238" target="_blank" rel="noopener noreferrer" class="btn btn-cobalt magnetic">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <a href="https://github.com/ZaCode-tech" target="_blank" rel="noopener noreferrer" class="btn btn-outline magnetic">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+              <span>GitHub (ZaCode-tech)</span>
+            </a>
+          </div>
         </div>
-        <div class="hero-contact reveal">
-          <a href="tel:+5521982814880">(21) 98281-4880</a>
-          <a href="mailto:isacgoncalves2022@gmail.com">isacgoncalves2022@gmail.com</a>
-          <span>Presencial (RJ/Baixada) · Híbrido · Remoto</span>
+
+        <aside class="hero-card" aria-label="Resumo operacional de infraestrutura">
+          <div class="hero-card-media">
+            <img
+              src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=80"
+              alt="Infraestrutura de servidores e redes"
+              width="900"
+              height="506"
+              fetchpriority="high"
+            >
+            <div class="hero-card-overlay">
+              <span class="overlay-tag">STATUS: PRONTO PARA OPERAÇÃO</span>
+            </div>
+          </div>
+
+          <div class="ops-list">
+            <div class="ops-item">
+              <span>Cargo-alvo</span>
+              <strong>Suporte Técnico N1/N2 / Service Desk</strong>
+            </div>
+            <div class="ops-item">
+              <span>Core Técnico</span>
+              <strong>Redes, AD, M365, Hardware &amp; CPD</strong>
+            </div>
+            <div class="ops-item">
+              <span>Sistemas</span>
+              <strong>Windows • Linux • macOS</strong>
+            </div>
+            <div class="ops-item">
+              <span>Contato Rápido</span>
+              <strong>(21) 98281-4880</strong>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- COMPETÊNCIAS TÉCNICAS (SUPORTE PRIMEIRO, DEV COMO DIFERENCIAL) -->
+    <section id="competencias">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">01 // Stack Operacional</span>
+          <h2 class="section-title">Infraestrutura &amp; Suporte no centro. Automação como diferencial.</h2>
+          <p class="section-sub">
+            Domínio prático do ambiente corporativo, atendimento ao usuário e sustentação de operações, somado à capacidade de desenvolver scripts e aplicações sob medida.
+          </p>
+        </div>
+
+        <div class="skills-bento">
+          <!-- Card 1: Suporte N1/N2 & Service Desk (Destaque Principal) -->
+          <article class="spotlight-card skill-card primary-core reveal">
+            <div class="skill-header">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <span class="skill-level">Foco Principal</span>
+            </div>
+            <div>
+              <h3>Suporte Técnico N1 / N2 &amp; Service Desk</h3>
+              <p>Atendimento presencial e remoto, triagem e resolução de chamados, suporte ao usuário final, operação de CPD, apoio a sistemas de gestão e rotinas operacionais.</p>
+            </div>
+            <div class="chip-list">
+              <span class="chip highlight">Atendimento N1 e N2</span>
+              <span class="chip highlight">Service Desk &amp; Chamados</span>
+              <span class="chip">Operação de CPD</span>
+              <span class="chip">Suporte Remoto &amp; Presencial</span>
+              <span class="chip">Gestão Flash e Autocom3</span>
+              <span class="chip">Automação Comercial / ERP</span>
+            </div>
+          </article>
+
+          <!-- Card 2: Redes & Conectividade -->
+          <article class="spotlight-card skill-card reveal">
+            <div class="skill-header">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+              </div>
+              <span class="skill-level">Infraestrutura</span>
+            </div>
+            <div>
+              <h3>Redes &amp; Conectividade</h3>
+              <p>Configuração, diagnóstico de falhas de rede local e sem fio, segmentação e estabilidade de enlaces corporativos.</p>
+            </div>
+            <div class="chip-list">
+              <span class="chip">Switches</span>
+              <span class="chip">Roteadores</span>
+              <span class="chip">Firewalls</span>
+              <span class="chip">Access Points (Wi-Fi)</span>
+              <span class="chip">Diagnóstico de Rede Local e Wi-Fi</span>
+              <span class="chip">Redes Cabeadas e Sem Fio</span>
+            </div>
+          </article>
+
+          <!-- Card 3: Microsoft 365 & Active Directory -->
+          <article class="spotlight-card skill-card reveal">
+            <div class="skill-header">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <span class="skill-level">Administração</span>
+            </div>
+            <div>
+              <h3>Microsoft 365 &amp; Active Directory</h3>
+              <p>Administração avançada do ecossistema Microsoft 365 e gestão intermediária de identidades, permissões e estações no domínio.</p>
+            </div>
+            <div class="chip-list">
+              <span class="chip highlight">Microsoft 365 Avançado</span>
+              <span class="chip highlight">Active Directory Intermediário</span>
+              <span class="chip">Gestão de Usuários &amp; Grupos</span>
+              <span class="chip">Permissões &amp; Políticas</span>
+              <span class="chip">Microsoft 365</span>
+            </div>
+          </article>
+
+          <!-- Card 4: Sistemas Operacionais & Hardware Completo -->
+          <article class="spotlight-card skill-card reveal">
+            <div class="skill-header">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+              </div>
+              <span class="skill-level">Multi-OS &amp; Bancada</span>
+            </div>
+            <div>
+              <h3>Sistemas &amp; Hardware Completo</h3>
+              <p>Montagem, manutenção preventiva e corretiva, diagnóstico em nível de componente e suporte multiplataforma.</p>
+            </div>
+            <div class="chip-list">
+              <span class="chip">Windows</span>
+              <span class="chip">Linux</span>
+              <span class="chip">macOS</span>
+              <span class="chip">Hardware Completo</span>
+              <span class="chip">Periféricos e Equipamentos</span>
+              <span class="chip">Diagnóstico e Manutenção</span>
+            </div>
+          </article>
+
+          <!-- Card 5: Diferencial em Desenvolvimento & Automação -->
+          <article class="spotlight-card skill-card dev-bonus reveal">
+            <div class="skill-header">
+              <div class="skill-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+              <span class="skill-level">Diferencial Técnico</span>
+            </div>
+            <div>
+              <h3>Desenvolvimento de Software, Web &amp; Automação</h3>
+              <p>Além do suporte tradicional, desenvolvo scripts de automação, aplicativos Android/multiplataforma e interfaces web modernas que eliminam tarefas manuais na operação.</p>
+            </div>
+            <div class="chip-list">
+              <span class="chip highlight">Python &amp; Selenium</span>
+              <span class="chip">Kotlin</span>
+              <span class="chip">Flutter</span>
+              <span class="chip">HTML5 / CSS3 / JavaScript</span>
+              <span class="chip">Three.js</span>
+              <span class="chip">GSAP</span>
+            </div>
+          </article>
         </div>
       </div>
-      <div class="hero-photo reveal">
-        <img src="https://avatars.githubusercontent.com/u/268998852?s=480&amp;v=4" alt="Foto de Isac Gonçalves da Silva" width="360" height="360" fetchpriority="high" />
-        <div class="hero-badge"><b>2 anos</b><span>de suporte técnico &amp; CPD</span></div>
+    </section>
+
+    <!-- EXPERIÊNCIA PROFISSIONAL & FORMAÇÃO -->
+    <section id="experiencia" style="background: rgba(15, 17, 22, 0.55); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">02 // Trajetória Comprovada</span>
+          <h2 class="section-title">Experiência em Suporte, CPD e Operação Real</h2>
+          <p class="section-sub">
+            2 anos de atuação direta com sistemas, computadores, redes e rotinas operacionais.
+          </p>
+        </div>
+
+        <div class="exp-grid">
+          <article class="spotlight-card exp-card reveal">
+            <div class="exp-top">
+              <div>
+                <h3 class="exp-role">Suporte Técnico &amp; CPD</h3>
+                <p class="exp-company">Tids Papelaria</p>
+              </div>
+              <span class="exp-tag">Suporte / Infraestrutura</span>
+            </div>
+            <ul class="exp-list">
+              <li>Administração de rotinas do Centro de Processamento de Dados (CPD) e suporte direto aos usuários internos.</li>
+              <li>Manutenção preventiva e corretiva de computadores, redes Wi-Fi/cabeadas e equipamentos e periféricos.</li>
+              <li>Suporte operacional em sistemas ERP (Autocom3 e Gestão Flash), conferência de estoque e integridade de dados.</li>
+              <li>Gestão de acessos, estações Windows e resolução ágil de incidentes no ambiente de loja e escritório.</li>
+            </ul>
+          </article>
+
+          <article class="spotlight-card exp-card reveal">
+            <div class="exp-top">
+              <div>
+                <h3 class="exp-role">Operação de Loja &amp; Apoio de CPD</h3>
+                <p class="exp-company">Vianense Supermercado</p>
+              </div>
+              <span class="exp-tag">Operação &amp; Suporte CPD</span>
+            </div>
+            <ul class="exp-list">
+              <li>Apoio técnico às rotinas de CPD e equipamentos de automação comercial.</li>
+              <li>Controle de estoque, conferência sistêmica de mercadorias e suporte às rotinas da operação.</li>
+              <li>Atendimento direto ao cliente com foco em resolução de problemas e organização.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="edu-banner reveal">
+          <div>
+            <span class="eyebrow" style="margin-bottom: 4px;">Formação Acadêmica</span>
+            <h3>Graduação em Análise e Desenvolvimento de Sistemas (ADS)</h3>
+            <p>Universidade Veiga de Almeida (UVA) — Em andamento • Base sólida em engenharia de software, bancos de dados e infraestrutura.</p>
+          </div>
+          <span class="badge-immediate">Cursando • Foco em TI</span>
+        </div>
       </div>
-    </div>
-    <div class="stats">
-      <div class="stat reveal"><b>2<em> anos</em></b><span>Suporte técnico e CPD em operação real</span></div>
-      <div class="stat reveal"><b>N1<em>/N2</em></b><span>Atendimento, diagnóstico e resolução</span></div>
-      <div class="stat reveal"><b>ADS<em> · UVA</em></b><span>Graduação em andamento</span></div>
-      <div class="stat reveal"><b>Play<em> Store</em></b><span>App publicado sob a marca ZaCode tech</span></div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee-track"></div></div>
-
-<!-- COMPETÊNCIAS -->
-<section id="competencias">
-  <div class="container">
-    <p class="eyebrow reveal">Competências técnicas</p>
-    <h2 class="reveal">O que eu resolvo no seu time de TI</h2>
-    <p class="lead reveal">Suporte e infraestrutura primeiro — é onde está minha experiência comprovada. Desenvolvimento entra como diferencial: automatizo a rotina manual que atrasa a equipe.</p>
-    <div class="grid grid-3">
-      <article class="card reveal"><div class="icon">🛠️</div><h3>Suporte técnico N1/N2</h3><p>Atendimento ao usuário presencial e remoto, diagnóstico de falhas de hardware, software e rede, formatação, instalação e configuração de estações de trabalho.</p><div class="tags"><span class="tag hot">Windows 7–11</span><span class="tag hot">Linux</span><span class="tag">macOS</span><span class="tag">Help desk</span></div></article>
-      <article class="card reveal"><div class="icon">🌐</div><h3>Redes &amp; infraestrutura</h3><p>Redes locais, cabeamento e conectividade, configuração e suporte a switches, roteadores, firewalls e access points Wi-Fi em ambiente corporativo e de loja.</p><div class="tags"><span class="tag hot">Redes LAN</span><span class="tag">Switches</span><span class="tag">Roteadores</span><span class="tag">Firewalls</span><span class="tag">Access Points</span></div></article>
-      <article class="card reveal"><div class="icon">☁️</div><h3>Microsoft 365 &amp; Active Directory</h3><p>Administração de contas, e-mails e ferramentas do Microsoft 365 em nível avançado; gestão de usuários e permissões no Active Directory.</p><div class="tags"><span class="tag hot">Microsoft 365 avançado</span><span class="tag">Active Directory</span><span class="tag">Excel avançado</span></div></article>
-      <article class="card reveal"><div class="icon">🖥️</div><h3>Hardware completo</h3><p>Montagem, upgrade e manutenção preventiva e corretiva: diagnóstico de placa-mãe, memória, SSD/HD e fonte, troca de componentes e recuperação de sistemas.</p><div class="tags"><span class="tag hot">Montagem de PCs</span><span class="tag">Diagnóstico</span><span class="tag">Upgrade</span><span class="tag">Impressoras</span></div></article>
-      <article class="card reveal"><div class="icon">📦</div><h3>CPD, ERP &amp; operação</h3><p>Rotina de CPD em varejo: relatórios, conferência e controle de estoque, lançamento de notas, DANFe, inventário e suporte a sistemas de gestão e frente de caixa.</p><div class="tags"><span class="tag hot">CPD</span><span class="tag">ERP</span><span class="tag">Estoque</span><span class="tag">DANFe</span></div></article>
-      <article class="card reveal"><div class="icon">⚡</div><h3>Automação &amp; desenvolvimento</h3><p>Scripts em Python/Selenium e planilhas inteligentes que eliminam digitação repetitiva; aplicativos Android e sites comerciais publicados sob a marca ZaCode tech.</p><div class="tags"><span class="tag hot">Python</span><span class="tag">Selenium</span><span class="tag">Kotlin</span><span class="tag">Flutter</span><span class="tag">SQL</span><span class="tag">JavaScript</span></div></article>
-    </div>
-  </div>
-</section>
-
-<!-- EXPERIÊNCIA -->
-<section id="experiencia" style="padding-top:20px">
-  <div class="container">
-    <p class="eyebrow reveal">Experiência profissional</p>
-    <h2 class="reveal">Vivência real de operação, não só teoria</h2>
-    <div style="margin-top:40px">
-      <article class="exp reveal">
-        <div class="exp-when">Experiência recente</div>
-        <div>
-          <h3>Auxiliar de Escritório / TI / CPD</h3>
-          <p class="where">Tids Papelaria</p>
-          <ul>
-            <li>Suporte técnico contínuo a computadores, redes locais e sistemas corporativos, mantendo a operação sem paradas.</li>
-            <li>Operações de CPD, conferência e controle de estoque, lançamento de notas e rotinas administrativas/financeiras.</li>
-            <li>Criação de automações em planilhas e scripts para acelerar conferências e eliminar tarefas manuais.</li>
-          </ul>
+    <!-- PROJETOS REAIS PUBLICADOS -->
+    <section id="projetos">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">03 // Portfólio Técnico &amp; Produtos</span>
+          <h2 class="section-title">Projetos Reais em Produção</h2>
+          <p class="section-sub">
+            Aplicações web e mobile desenvolvidas e publicadas por mim — prova prática de capacidade analítica, resolução de problemas e entrega completa.
+          </p>
         </div>
-      </article>
-      <article class="exp reveal">
-        <div class="exp-when">2021 — 2024</div>
-        <div>
-          <h3>Operador de Loja / Suporte CPD</h3>
-          <p class="where">Vianense Supermercado</p>
-          <ul>
-            <li>Apoio ao CPD: relatórios de vendas e quebras, inventários rotativos e auditoria de estoque físico x sistema.</li>
-            <li>Suporte técnico a estações, frente de caixa e equipamentos em horário de pico de operação.</li>
-            <li>Atendimento ao cliente e supervisão de rotina de caixa, com comunicação clara sob pressão.</li>
-          </ul>
+
+        <div class="projects-grid">
+          <!-- ZacVôlei -->
+          <article class="spotlight-card project-card reveal">
+            <div class="project-thumb">
+              <img
+                src="https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?auto=format&fit=crop&w=800&q=80"
+                alt="Quadra e bola de vôlei representando o aplicativo ZacVôlei na Play Store"
+                loading="lazy"
+                width="800"
+                height="500"
+              >
+              <span class="project-badge">Android • Play Store</span>
+            </div>
+            <div class="project-body">
+              <h3>ZacVôlei (Google Play Store)</h3>
+              <p>Aplicativo mobile desenvolvido para gestão de partidas de vôlei, placar em tempo real, sorteio de equipes e controle de rodízio em quadra.</p>
+              <a href="https://play.google.com/store/search?q=ZacV%C3%B4lei&c=apps" target="_blank" rel="noopener noreferrer" class="project-link">
+                <span>Ver na Google Play Store</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Doce Elena -->
+          <article class="spotlight-card project-card reveal">
+            <div class="project-thumb">
+              <img
+                src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=800&q=80"
+                alt="Cookies artesanais representando o projeto web Doce Elena"
+                loading="lazy"
+                width="800"
+                height="500"
+              >
+              <span class="project-badge">Web App • Vitrine Digital</span>
+            </div>
+            <div class="project-body">
+              <h3>Doce Elena</h3>
+              <p>Plataforma digital interativa de confeitaria com vitrine de produtos, experiência responsiva mobile-first e fluxo direto de pedidos.</p>
+              <a href="https://zacode-tech.github.io/doce-elena/" target="_blank" rel="noopener noreferrer" class="project-link">
+                <span>Acessar Doce Elena</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Mood Carioca RJ -->
+          <article class="spotlight-card project-card reveal">
+            <div class="project-thumb">
+              <img
+                src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80"
+                alt="Moda feminina e catálogo digital do projeto Mood Carioca RJ"
+                loading="lazy"
+                width="800"
+                height="500"
+              >
+              <span class="project-badge">E-commerce • Catálogo</span>
+            </div>
+            <div class="project-body">
+              <h3>Mood Carioca RJ</h3>
+              <p>Loja virtual de moda feminina com navegação otimizada para celular, catálogo estruturado e integração ágil de fechamento de pedido.</p>
+              <a href="https://zacode-tech.github.io/mood-carioca-rj/" target="_blank" rel="noopener noreferrer" class="project-link">
+                <span>Acessar Mood Carioca RJ</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Açaí Ritual -->
+          <article class="spotlight-card project-card reveal">
+            <div class="project-thumb">
+              <img
+                src="https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=800&q=80"
+                alt="Tigela de açaí com frutas representando o sistema web Açaí Ritual"
+                loading="lazy"
+                width="800"
+                height="500"
+              >
+              <span class="project-badge">Web Interativo • Pedidos</span>
+            </div>
+            <div class="project-body">
+              <h3>Açaí Ritual</h3>
+              <p>Sistema web interativo para montagem personalizada de pedidos em etapas, cálculo dinâmico de valores e envio estruturado para atendimento.</p>
+              <a href="https://zacode-tech.github.io/acai-ritual/" target="_blank" rel="noopener noreferrer" class="project-link">
+                <span>Acessar Açaí Ritual</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Brasa & Pão -->
+          <article class="spotlight-card project-card reveal">
+            <div class="project-thumb">
+              <img
+                src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80"
+                alt="Hambúrguer artesanal representando o cardápio digital Brasa & Pão"
+                loading="lazy"
+                width="800"
+                height="500"
+              >
+              <span class="project-badge">Cardápio Digital • UX</span>
+            </div>
+            <div class="project-body">
+              <h3>Brasa &amp; Pão</h3>
+              <p>Cardápio digital de alta conversão para hamburgueria artesanal, focado em carregamento rápido, leitura clara e pedido sem atrito.</p>
+              <a href="https://zacode-tech.github.io/brasa-e-pao/" target="_blank" rel="noopener noreferrer" class="project-link">
+                <span>Acessar Brasa &amp; Pão</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Atelier Carvalho -->
+          <article class="spotlight-card project-card reveal">
+            <div class="project-thumb">
+              <img
+                src="https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=800&q=80"
+                alt="Marcenaria sob medida e mobiliário representando Atelier Carvalho"
+                loading="lazy"
+                width="800"
+                height="500"
+              >
+              <span class="project-badge">Institucional • Marcenaria</span>
+            </div>
+            <div class="project-body">
+              <h3>Atelier Carvalho</h3>
+              <p>Site institucional e portfólio para marcenaria sob medida, apresentando projetos planejados com navegação fluida e captação de orçamentos.</p>
+              <a href="https://zacode-tech.github.io/atelier-carvalho/" target="_blank" rel="noopener noreferrer" class="project-link">
+                <span>Acessar Atelier Carvalho</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
         </div>
-      </article>
-      <article class="exp reveal">
-        <div class="exp-when">Em paralelo</div>
-        <div>
-          <h3>Desenvolvedor independente</h3>
-          <p class="where">ZaCode tech</p>
-          <ul>
-            <li>Aplicativos Android publicados na Google Play, sistemas web e e-commerces com checkout Pix.</li>
-            <li>Automações Python/Selenium integradas a sistemas de gestão e planilhas.</li>
-            <li>Projetos completos do levantamento à publicação — prova de autonomia para aprender qualquer stack ou ERP.</li>
-          </ul>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- PROJETOS -->
-<section id="projetos" style="padding-top:20px">
-  <div class="container">
-    <p class="eyebrow reveal">Projetos no ar</p>
-    <h2 class="reveal">Prova de execução, com link funcionando</h2>
-    <p class="lead reveal">Sistemas reais que projetei, codei e publiquei. Clique e veja funcionando — sem mockup, sem promessa.</p>
-    <div class="grid grid-3">
-      <article class="card project reveal"><p class="kind">Google Play · Flutter + Firebase</p><h3>ZacVôlei</h3><p>Placar de vôlei publicado na Google Play: espelhamento em tempo real, sorteio de times, controle de rodízio e narração por voz em português.</p><div class="tags"><span class="tag">Flutter</span><span class="tag">Firebase</span><span class="tag">Publicado</span></div><a class="open" href="https://github.com/ZaCode-tech" target="_blank" rel="noopener">Ver no GitHub →</a></article>
-      <article class="card project reveal"><p class="kind">Site comercial · Carrinho + Pix</p><h3>Doce Elena</h3><p>Loja virtual de cookies artesanais com montador interativo de caixa, carrinho, checkout Pix e pedido registrado em planilha.</p><div class="tags"><span class="tag">JavaScript</span><span class="tag">GSAP</span><span class="tag">Pix</span></div><a class="open" href="https://zacode-tech.github.io/doce-elena/" target="_blank" rel="noopener">Abrir site →</a></article>
-      <article class="card project reveal"><p class="kind">E-commerce · Moda feminina</p><h3>Mood Carioca RJ</h3><p>Vitrine virtual completa para loja real de Belford Roxo: catálogo, carrinho, checkout Pix e SEO para aparecer no Google.</p><div class="tags"><span class="tag">HTML/CSS/JS</span><span class="tag">SEO</span><span class="tag">Pix</span></div><a class="open" href="https://zacode-tech.github.io/mood-carioca-rj/" target="_blank" rel="noopener">Abrir site →</a></article>
-      <article class="card project reveal"><p class="kind">Experiência interativa · 3D</p><h3>Açaí Ritual</h3><p>Montador de açaí em camadas com pote 3D, preço ao vivo, upsell inteligente e card compartilhável para stories.</p><div class="tags"><span class="tag">Three.js</span><span class="tag">GSAP</span><span class="tag">UX</span></div><a class="open" href="https://zacode-tech.github.io/acai-ritual/" target="_blank" rel="noopener">Abrir site →</a></article>
-      <article class="card project reveal"><p class="kind">Site comercial · Hamburgueria</p><h3>Brasa &amp; Pão</h3><p>Cardápio digital com montador de hambúrguer camada a camada, carrinho, checkout Pix e confirmação de pedido.</p><div class="tags"><span class="tag">JavaScript</span><span class="tag">GSAP</span><span class="tag">Pix</span></div><a class="open" href="https://zacode-tech.github.io/brasa-e-pao/" target="_blank" rel="noopener">Abrir site →</a></article>
-      <article class="card project reveal"><p class="kind">Portfólio premium · Marcenaria</p><h3>Atelier Carvalho</h3><p>Site editorial de móveis planejados com portfólio em rolagem horizontal, loja integrada e checkout Pix.</p><div class="tags"><span class="tag">Design</span><span class="tag">GSAP</span><span class="tag">E-commerce</span></div><a class="open" href="https://zacode-tech.github.io/atelier-carvalho/" target="_blank" rel="noopener">Abrir site →</a></article>
-    </div>
-    <p class="lead reveal" style="margin-top:28px;font-size:.98rem">Também desenvolvi sistemas de ponto eletrônico com biometria facial (ZacPoint), coletor de código de barras integrado a ERP (ZacCode), visão computacional para varejo (ZacLens) e um addon completo de Minecraft — detalhes no <a href="https://github.com/ZaCode-tech" target="_blank" rel="noopener" style="color:var(--yellow);font-weight:700">GitHub</a>.</p>
-  </div>
-</section>
-
-<!-- FORMAÇÃO -->
-<section id="formacao" style="padding-top:20px">
-  <div class="container">
-    <p class="eyebrow reveal">Formação &amp; cursos</p>
-    <h2 class="reveal">Base técnica em evolução constante</h2>
-    <div class="grid grid-2">
-      <article class="card reveal"><div class="icon">🎓</div><h3>Análise e Desenvolvimento de Sistemas</h3><p>Universidade Veiga de Almeida (UVA) — graduação em andamento. Ensino médio completo (CIEP Salgado Filho, 2020).</p></article>
-      <article class="card reveal"><div class="icon">📜</div><h3>Cursos e certificações</h3><p>Python avançado, Excel avançado, Pacote Office avançado, gestão de estoque, auxiliar administrativo e financeiro, assistente de RH e inteligência emocional — além de trilhas na DIO, Alura, Santander Open Academy e Escola Virtual Gov.</p></article>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ RH -->
-<section id="faq" style="padding-top:20px">
-  <div class="container">
-    <p class="eyebrow reveal">Para o recrutador</p>
-    <h2 class="reveal">Respostas diretas, antes da entrevista</h2>
-    <details class="reveal"><summary>Para quais cargos meu perfil gera retorno imediato?</summary><p>Suporte Técnico (N1/N2), Técnico/Analista de Infraestrutura, Auxiliar/Assistente de CPD, Service Desk/Help Desk e Assistente de TI. Também atuo bem em rotinas administrativas e de estoque ligadas a sistemas.</p></details>
-    <details class="reveal"><summary>Qual minha disponibilidade e onde posso trabalhar?</summary><p>Moro em Nova Iguaçu (RJ), com circulação fácil pela Baixada Fluminense e Rio de Janeiro. Aceito presencial, híbrido ou remoto, com início imediato.</p></details>
-    <details class="reveal"><summary>Quais sistemas e ferramentas eu domino?</summary><p>Windows 7 a 11, Linux (uso autônomo) e macOS; Microsoft 365 avançado; Active Directory em nível intermediário; redes avançado (switches, roteadores, firewalls e access points); hardware completo, do diagnóstico à montagem. Inglês básico, em evolução.</p></details>
-    <details class="reveal"><summary>Por que contratar alguém que também programa?</summary><p>Porque além de resolver o chamado, eu elimino a causa: automatizo planilha, relatório e conferência repetitiva com Python e Excel. O time ganha suporte e ganho de processo no mesmo profissional.</p></details>
-  </div>
-</section>
-
-<!-- CONTATO -->
-<section id="contato" style="padding-top:20px">
-  <div class="container">
-    <div class="contact-box reveal">
-      <p class="eyebrow">Próximo passo</p>
-      <h2>Precisa de alguém que resolve sem microgerenciamento?</h2>
-      <p>Respondo rápido no WhatsApp e por e-mail. Estou pronto para conversar sobre como posso somar no suporte, na infraestrutura ou no CPD da sua empresa.</p>
-      <div class="contact-ctas">
-        <a class="btn btn-yellow" href="https://wa.me/5521982814880?text=Ol%C3%A1%20Isac%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20agendar%20uma%20entrevista." target="_blank" rel="noopener">WhatsApp · (21) 98281-4880</a>
-        <a class="btn btn-ghost" href="mailto:isacgoncalves2022@gmail.com">isacgoncalves2022@gmail.com</a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/isac-gonçalves-651327238" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn btn-ghost" href="https://github.com/ZaCode-tech" target="_blank" rel="noopener">GitHub</a>
       </div>
+    </section>
+
+    <!-- CONTATO DIRETO PARA RECRUTADORES -->
+    <section id="contato">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div>
+            <span class="eyebrow" style="color: #fff; background: rgba(8,8,8,0.45); padding: 4px 10px; border-radius: 6px;">04 // Contratação Imediata</span>
+            <h2>Vamos conversar sobre a sua equipe de Suporte?</h2>
+            <p>
+              Resido em <strong>Nova Iguaçu/RJ</strong>, tenho disponibilidade para <strong>início imediato</strong> e atuação presencial, híbrida ou remota em Suporte Técnico N1/N2, Service Desk e Infraestrutura.
+            </p>
+          </div>
+
+          <div class="contact-cards">
+            <a href="https://wa.me/5521982814880?text=Ol%C3%A1%20Isac%2C%20vi%20seu%20portf%C3%B3lio%20de%20Suporte%20T%C3%A9cnico%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer" class="contact-item">
+              <div class="contact-meta">
+                <span>WhatsApp / Telefone</span>
+                <strong>(21) 98281-4880</strong>
+              </div>
+              <span class="copy-btn">Abrir ↗</span>
+            </a>
+
+            <div class="contact-item">
+              <div class="contact-meta">
+                <span>E-mail Profissional</span>
+                <a href="mailto:isacgoncalves2022@gmail.com" style="color:inherit;text-decoration:none"><strong>isacgoncalves2022@gmail.com</strong></a>
+              </div>
+              <button type="button" class="copy-btn" id="copyEmailBtn" data-email="isacgoncalves2022@gmail.com">Copiar</button>
+            </div>
+
+            <a href="https://www.linkedin.com/in/isac-gon%C3%A7alves-651327238" target="_blank" rel="noopener noreferrer" class="contact-item">
+              <div class="contact-meta">
+                <span>LinkedIn</span>
+                <strong>in/isac-gonçalves-651327238</strong>
+              </div>
+              <span class="copy-btn">Perfil ↗</span>
+            </a>
+
+            <a href="https://github.com/ZaCode-tech" target="_blank" rel="noopener noreferrer" class="contact-item">
+              <div class="contact-meta">
+                <span>GitHub</span>
+                <strong>github.com/ZaCode-tech</strong>
+              </div>
+              <span class="copy-btn">Código ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>© 2026 <strong>Isac Gonçalves da Silva</strong> • Suporte Técnico &amp; Infraestrutura de TI • Nova Iguaçu/RJ</p>
+      <p style="font-family: var(--font-mono); font-size: 0.78rem;">Disponível para início imediato</p>
     </div>
-  </div>
-</section>
-</main>
+  </footer>
 
-<footer>
-  <div class="container footer-inner">
-    <span>© 2026 Isac Gonçalves da Silva (ZaCode tech) · Nova Iguaçu, RJ</span>
-    <span><a href="#inicio">Voltar ao topo ↑</a></span>
-  </div>
-</footer>
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 
-<a class="wa-float" href="https://wa.me/5521982814880?text=Ol%C3%A1%20Isac%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20agendar%20uma%20entrevista." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
-  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.7 2 6.7L4 29l7.6-2c1.3.7 2.8 1.1 4.4 1.1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm5.9 16.9c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.2-3.9-.8-3.3-1.3-5.4-4.7-5.6-4.9-.1-.2-1.3-1.8-1.3-3.4s.8-2.4 1.1-2.7c.3-.3.6-.4.9-.4h.6c.2 0 .5-.1.7.5l1 2.4c.1.2.1.4 0 .6l-.4.7-.5.6c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.4 1.1c.3.2.5.3.6.4 0 .1 0 .7-.3 1.3z"/></svg>
-</a>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script>
-(function(){
-  var items=['SUPORTE TÉCNICO N1/N2','INFRAESTRUTURA & CPD','REDES & HARDWARE','MICROSOFT 365','ACTIVE DIRECTORY','WINDOWS · LINUX · MACOS','AUTOMAÇÃO EM PYTHON','EXCEL AVANÇADO'];
-  var track=document.getElementById('marquee-track');
-  var html=items.map(function(t){return '<span>'+t+' <b>✦</b></span>';}).join('');
-  track.innerHTML=html+html;
-  if(window.gsap && window.ScrollTrigger && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    gsap.registerPlugin(ScrollTrigger);
-    gsap.utils.toArray('.reveal').forEach(function(el){
-      gsap.to(el,{opacity:1,y:0,duration:.85,ease:'power3.out',
-        scrollTrigger:{trigger:el,start:'top 88%',once:true}});
+      // 1. Copiar e-mail com feedback instantâneo
+      const copyBtn = document.getElementById('copyEmailBtn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          const email = copyBtn.dataset.email;
+          try {
+            await navigator.clipboard.writeText(email);
+            const original = copyBtn.textContent;
+            copyBtn.textContent = 'Copiado!';
+            setTimeout(() => { copyBtn.textContent = original; }, 2000);
+          } catch {
+            window.location.href = `mailto:${email}`;
+          }
+        });
+      }
+
+      // 2. Spotlight nos cards
+      document.querySelectorAll('.spotlight-card').forEach(card => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        });
+      });
+
+      // 3. Botões magnéticos discretos (apenas desktop com ponteiro fino)
+      if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
+        document.querySelectorAll('.magnetic').forEach(btn => {
+          btn.addEventListener('mousemove', (e) => {
+            const rect = btn.getBoundingClientRect();
+            const x = (e.clientX - rect.left - rect.width / 2) * 0.2;
+            const y = (e.clientY - rect.top - rect.height / 2) * 0.2;
+            btn.style.transform = `translate(${x}px, ${y}px)`;
+          });
+          btn.addEventListener('mouseleave', () => {
+            btn.style.transform = '';
+          });
+        });
+      }
+
+      // 4. GSAP + ScrollTrigger
+      if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined' && !prefersReducedMotion) {
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Barra de progresso superior
+        gsap.to('#scrollProgress', {
+          scaleX: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: document.body,
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: true
+          }
+        });
+
+        // Entrada sutil do Hero sem bloquear leitura
+        gsap.from('.hero-content > *', {
+          y: 18,
+          opacity: 0,
+          duration: 0.55,
+          stagger: 0.07,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity'
+        });
+
+        gsap.from('.hero-card', {
+          y: 22,
+          opacity: 0,
+          duration: 0.65,
+          delay: 0.15,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity'
+        });
+
+        // Revelação dos blocos ao rolar
+        gsap.utils.toArray('.reveal').forEach((el) => {
+          gsap.from(el, {
+            y: 26,
+            opacity: 0,
+            duration: 0.6,
+            ease: 'power2.out',
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 88%',
+              once: true
+            }
+          });
+        });
+      }
     });
-  }else{
-    document.querySelectorAll('.reveal').forEach(function(el){el.style.opacity=1;el.style.transform='none';});
-  }
-})();
-</script>
+  </script>
 </body>
 </html>
