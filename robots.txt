@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zacode-tech.github.io/Zaccode/sitemap.xml
