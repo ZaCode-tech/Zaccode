@@ -1,0 +1,81 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZAZACK 24 — Saque Inicial</title>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Satoshi,sans-serif;background:#071018;color:#fff;overflow-x:hidden}
+.hero{min-height:100svh;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:24px}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(1.15)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,16,24,.15),rgba(7,16,24,.92) 78%)}
+.hero>*{position:relative;z-index:2}
+.pill{display:inline-flex;gap:8px;background:rgba(255,255,255,.14);backdrop-filter:blur(12px);padding:8px 14px;border-radius:99px;font-weight:700;width:max-content}
+h1{font-family:"Clash Display";font-size:clamp(64px,17vw,190px);line-height:.86;letter-spacing:-.02em}
+h1 em{color:#ffd60a;font-style:normal}
+.sub{font-size:clamp(18px,4vw,28px);max-width:640px;margin:16px 0 24px}
+.stats{display:flex;gap:12px;flex-wrap:wrap}.stat{background:rgba(255,255,255,.12);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:16px 20px;min-width:130px}
+.stat b{font-family:"Clash Display";font-size:40px;color:#ffd60a;display:block}
+section{padding:70px 24px;max-width:1100px;margin:auto}
+h2{font-family:"Clash Display";font-size:clamp(38px,9vw,76px);line-height:.95;margin-bottom:14px}
+#quadra{width:100%;height:520px;background:linear-gradient(#0b2a3f,#071018);border:2px solid rgba(255,255,255,.15);border-radius:28px;touch-action:none;overflow:hidden}
+.hud{display:flex;justify-content:space-between;align-items:center;margin:16px 0;font-weight:700}
+button{background:#ffd60a;border:0;padding:14px 22px;border-radius:99px;font-weight:800;font-size:16px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{border-radius:24px;overflow:hidden;background:#0d1f2d}.card img{width:100%;height:220px;object-fit:cover;display:block}
+.card div{padding:18px}.card h3{font-family:"Clash Display";font-size:28px;margin-bottom:6px}
+.marquee{white-space:nowrap;overflow:hidden;background:#ffd60a;color:#071018;font-family:"Clash Display";font-weight:700;font-size:28px;padding:12px 0}
+.marquee span{display:inline-block;animation:m 14s linear infinite}@keyframes m{to{transform:translateX(-50%)}}
+footer{padding:50px 24px;text-align:center;opacity:.85}
+.reveal{opacity:0;transform:translateY(36px)}
+</style></head><body>
+<header class="hero"><img class="bg" src="https://images.unsplash.com/photo-1592656094267-764a45160876?w=1600&q=80" alt="Bola de vôlei real na areia">
+<div class="pill">🏐 16.12 • 24 ANOS • ZACCODE</div>
+<h1><span class="letra">ZAZACK</span><br><em>24.</em></h1>
+<p class="sub">Saque inicial de um ano novo: quadra, código e produto de verdade. Sem bola desenhada em CSS — essa aí é real.</p>
+<div class="stats">
+<div class="stat"><b id="n1">0</b>anos de jogo</div>
+<div class="stat"><b id="n2">0</b>apps e sistemas</div>
+<div class="stat"><b id="n3">0</b>cm de altura</div>
+</div></header>
+<div class="marquee"><span>SAQUE • BLOQUEIO • ATAQUE • CÓDIGO • ZACCODE • SAQUE • BLOQUEIO • ATAQUE • CÓDIGO • ZACCODE •&nbsp;</span></div>
+<section>
+<h2 class="reveal">Arraste a bola.<br>Acerte o alvo.</h2>
+<p class="reveal">Konva na quadra: pegue a bola real, mire nos alvos dourados e faça 24 pontos — um pra cada ano.</p>
+<div class="hud"><span>🏆 Pontos: <b id="pontos">0</b>/24</span><button id="reset">Recomeçar</button></div>
+<div id="quadra"></div><p id="msg" style="margin-top:14px;font-weight:700">Segura a bola e solta no alvo 🎯</p>
+</section>
+<section><h2 class="reveal">O elenco</h2><div class="cards">
+<article class="card reveal"><img src="https://images.unsplash.com/photo-1547347298-4074fc3086f0?w=1200&q=80" alt="Jogo de vôlei real"><div><h3>Quadra</h3><p>Vôlei toda semana, leitura de jogo e reflexo — o mesmo instinto que resolve bug em produção.</p></div></article>
+<article class="card reveal"><img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=1200&q=80" alt="Treino real"><div><h3>Treino</h3><p>Musculação, proteína e constância. Meta diária, sem desculpa.</p></div></article>
+<article class="card reveal"><img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?w=1200&q=80" alt="Esporte real"><div><h3>ZacCode</h3><p>Apps publicados, sites 3D, automações e suporte técnico — produto completo, nada pela metade.</p></div></article>
+</div></section>
+<footer>Feito com ASTRA ⚡ Konva + Anime.js + Ola • Feliz 24, Isac 🎂</footer>
+<script src="konva.min.js"></script><script src="anime.min.js"></script><script src="ola.js"></script>
+<script>
+// Ola contadores suaves
+[[n1,24],[n2,9],[n3,185]].forEach(([el,v])=>{const o=Ola(0);o.set(v,1800);const t=setInterval(()=>{el.textContent=Math.round(o.value);if(Math.round(o.value)===v)clearInterval(t)},30)});
+// Anime hero + reveal
+anime({targets:'.pill,.sub,.stat',translateY:[40,0],opacity:[0,1],delay:anime.stagger(120),duration:900,easing:'easeOutExpo'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)anime({targets:e.target,translateY:[36,0],opacity:[0,1],duration:800,easing:'easeOutExpo'})}),{threshold:.2});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// Konva quadra
+const box=document.getElementById('quadra');let W=box.clientWidth,H=520;
+const stage=new Konva.Stage({container:'quadra',width:W,height:H});const layer=new Konva.Layer();stage.add(layer);
+// rede
+for(let x=0;x<W;x+=28)layer.add(new Konva.Line({points:[x,70,x,190],stroke:'rgba(255,255,255,.25)',strokeWidth:1}));
+for(let y=70;y<=190;y+=24)layer.add(new Konva.Line({points:[0,y,W,y],stroke:'rgba(255,255,255,.25)',strokeWidth:1}));
+layer.add(new Konva.Rect({x:0,y:62,width:W,height:8,fill:'#fff'}));
+let pontos=0,alvo;
+function novoAlvo(){if(alvo)alvo.destroy();alvo=new Konva.Circle({x:60+Math.random()*(W-120),y:80+Math.random()*300,radius:34,stroke:'#ffd60a',strokeWidth:5,fill:'rgba(255,214,10,.18)'});layer.add(alvo);alvo.moveToBottom();layer.draw();
+anime({targets:{s:.6},s:1,duration:400,easing:'easeOutBack',update:a=>{const v=a.animations[0].currentValue;alvo.scale({x:v,y:v});layer.batchDraw()}})}
+const img=new Image();img.crossOrigin='anonymous';img.src='https://images.unsplash.com/photo-1592656094267-764a45160876?w=520&h=520&fit=crop&crop=entropy&q=80';
+img.onload=()=>{const bola=new Konva.Image({image:img,cornerRadius:55,x:W/2-55,y:H-150,width:110,height:110,draggable:true,shadowColor:'#000',shadowBlur:18,shadowOpacity:.5});
+layer.add(bola);novoAlvo();
+bola.on('dragstart',()=>bola.scale({x:1.12,y:1.12}));
+bola.on('dragend',()=>{bola.scale({x:1,y:1});const cx=bola.x()+55,cy=bola.y()+55;
+if(Math.hypot(cx-alvo.x(),cy-alvo.y())<70){pontos+=4;document.getElementById('pontos').textContent=Math.min(pontos,24);
+msg.textContent=pontos>=24?'🎂 24/24! Ano completo, campeão!':'Ponto! 🔥 Faltam '+(24-pontos);novoAlvo();
+if(pontos>=24)for(let i=0;i<40;i++){const c=new Konva.Circle({x:cx,y:cy,radius:5,fill:['#ffd60a','#fff','#2ec4b6'][i%3]});layer.add(c);
+anime({targets:{x:cx,y:cy},x:cx+(Math.random()-.5)*420,y:cy-Math.random()*320,duration:900,easing:'easeOutQuad',update:a=>{c.x(a.animations[0].currentValue);c.y(a.animations[1].currentValue);layer.batchDraw()},complete:()=>c.destroy()})}}
+else msg.textContent='Fora! Mira no círculo dourado 🎯';layer.draw()});
+document.getElementById('reset').onclick=()=>{pontos=0;document.getElementById('pontos').textContent=0;bola.position({x:W/2-55,y:H-150});novoAlvo();msg.textContent='Segura a bola e solta no alvo 🎯'}};
+addEventListener('resize',()=>{W=box.clientWidth;stage.width(W);layer.draw()});
+</script></body></html>
