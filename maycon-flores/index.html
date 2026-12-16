@@ -169,6 +169,10 @@ html{scroll-snap-type:y proximity}
 .flip-face .card-in{position:absolute;left:0;right:0;bottom:0;z-index:2}
 .card .flip-face:first-child::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(20,38,26,.82));pointer-events:none}
 .flip-back p{color:rgba(250,245,236,.9)}
+
+.card.flip::after{display:none}
+.flip-face .card-in h3{color:#fff}
+.flip-face .card-in p{color:rgba(255,255,255,.94)}
 </style>
 </head>
 <body>
