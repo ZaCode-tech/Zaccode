@@ -1,7 +1,7 @@
 # Isac Gonçalves da Silva — Portfólio
 
 Profissional de **Suporte Técnico & Infraestrutura de TI** (CPD), Nova Iguaçu/RJ.
-2 anos de experiência em suporte e CPD, graduando em Análise e Desenvolvimento de Sistemas (UVA).
+2 anos de experiência em suporte e CPD, com capacitações em Python, Excel avançado e infraestrutura.
 Também desenvolve aplicativos e automações sob a marca ZaCode tech.
 
 - Site: https://zacode-tech.github.io/Zaccode/
