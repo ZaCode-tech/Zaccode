@@ -24,11 +24,12 @@ body{font-family:var(--sans);background:var(--bg);color:var(--ink);overflow-x:hi
 #pre b{font-family:var(--serif);font-size:clamp(2rem,8vw,4.5rem);letter-spacing:.35em;color:var(--cream);animation:pulse 1s ease-in-out infinite alternate}
 @keyframes pulse{from{opacity:.35}to{opacity:1}}
 #prog{position:fixed;top:0;left:0;height:3px;background:var(--acc);width:0;z-index:90}
-nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:80;display:flex;gap:6px;align-items:center;padding:8px 10px;border-radius:999px;background:color-mix(in srgb,var(--deep) 55%,transparent);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);max-width:94vw}
+nav{transition:transform .45s cubic-bezier(.2,.8,.2,1);position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:80;display:flex;gap:6px;align-items:center;padding:8px 10px;border-radius:999px;background:color-mix(in srgb,var(--deep) 55%,transparent);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);max-width:94vw}
 nav .brand{font-family:var(--serif);font-weight:700;letter-spacing:.18em;color:var(--cream);padding:6px 12px;white-space:nowrap}
 nav a{color:var(--cream);text-decoration:none;font-size:.85rem;padding:7px 12px;border-radius:999px;transition:.25s;white-space:nowrap}
 nav a:hover{background:rgba(255,255,255,.16)}
 nav a.cta{background:var(--acc);color:#fff;font-weight:600}
+nav.hide{transform:translate(-50%,-170%)}
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
 .hero .bg{position:absolute;inset:-12% 0;background-size:cover;background-position:center;will-change:transform;animation:kb 22s ease-in-out infinite alternate}
 @keyframes kb{from{scale:1}to{scale:1.09}}
@@ -36,6 +37,7 @@ nav a.cta{background:var(--acc);color:#fff;font-weight:600}
 #fx{position:absolute;inset:0;z-index:2;pointer-events:none}
 .hero .in{position:relative;z-index:3;padding:0 6vw 9vh;width:100%}
 .kicker{letter-spacing:.42em;font-size:.72rem;font-weight:700;color:var(--acc2);text-transform:uppercase}
+.hero .kicker{display:inline-block;padding:9px 16px;border-radius:999px;background:rgba(0,0,0,.55);backdrop-filter:blur(10px);text-shadow:0 1px 8px rgba(0,0,0,.6)}
 h1{font-family:var(--serif);font-size:clamp(3.4rem,14vw,11rem);line-height:.92;color:var(--cream);text-shadow:0 10px 50px rgba(0,0,0,.45)}
 h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom}
 h1 .w span{display:inline-block;transform:translateY(110%);animation:up 1s cubic-bezier(.2,.8,.2,1) forwards}
@@ -58,9 +60,9 @@ h2{font-family:var(--serif);font-size:clamp(2.1rem,6vw,4rem);line-height:1.05;ma
 .lead{margin-top:16px;font-size:1.08rem;line-height:1.65;opacity:.85;max-width:38rem}
 .rv{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
 .rv.on{opacity:1;transform:none}
-.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 6vw 10px;margin:0 -6vw;scrollbar-width:none}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:18px;padding:34px 0 10px}
 .strip::-webkit-scrollbar{display:none}
-.card{scroll-snap-align:start;flex:0 0 min(78vw,340px);border-radius:26px;padding:30px 26px;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(12px);border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);box-shadow:0 24px 50px -28px rgba(0,0,0,.45);transition:transform .35s;transform-style:preserve-3d}
+.card{border-radius:26px;padding:30px 26px;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(12px);border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);box-shadow:0 24px 50px -28px rgba(0,0,0,.45);transition:transform .35s;transform-style:preserve-3d}
 .card .n{font-family:var(--serif);font-size:2.6rem;color:var(--acc)}
 .card h3{font-family:var(--serif);font-size:1.45rem;margin:10px 0 8px}
 .card p{line-height:1.6;opacity:.82;font-size:.98rem}
@@ -140,7 +142,7 @@ addEventListener('load',()=>setTimeout(()=>$('#pre').classList.add('done'),450))
 setTimeout(()=>$('#pre').classList.add('done'),1800);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.14});
 $$('.rv').forEach(el=>io.observe(el));
-addEventListener('scroll',()=>{const h=document.documentElement;$('#prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+let lastY=0;addEventListener('scroll',()=>{const nav=document.querySelector('nav');nav.classList.toggle('hide',scrollY>innerHeight*.85&&scrollY>lastY);lastY=scrollY;const h=document.documentElement;$('#prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
 const y=scrollY;if(y<innerHeight)$('.hero .bg').style.transform=`translateY(${y*.32}px)`},{passive:true});
 $$('.btn').forEach(b=>{b.addEventListener('pointermove',e=>{if(matchMedia('(hover:none)').matches)return;const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`});
 b.addEventListener('pointerleave',()=>b.style.transform='');
