@@ -1,3 +1,3 @@
-# Matsuri Nova Iguaçu
+# Matsuri
 
-Site demonstrativo publicado em https://zacode-tech.github.io/Zaccode/matsuri-nova-iguacu/ — dados de contato/horário conferidos em perfil público da loja em 2026-12-17, sem preços.
+Site demonstrativo publicado em https://zacode-tech.github.io/Zaccode/matsuri-nova-iguacu/ — conteúdo conferido nos canais públicos da loja em 2026-12-17.
