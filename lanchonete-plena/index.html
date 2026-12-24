@@ -269,7 +269,71 @@ footer{margin-top:110px;background:var(--marrom);color:var(--creme);overflow:hid
     <div class="marquee-trilho" id="marquee"></div>
   </div></div>
 
-  <section id="cardapio">
+  <style>
+#z-preloader{position:fixed;inset:0;z-index:9999;background:#160b04;color:#fff;display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+#z-preloader.z-saiu{opacity:0;visibility:hidden}
+.z-load-nome{font-size:clamp(28px,6vw,54px);font-weight:900;letter-spacing:-.02em;animation:zPulsa 1s ease-in-out infinite alternate}
+.z-load-barra{width:min(280px,70vw);height:6px;background:#ffffff2a;border-radius:99px;overflow:hidden;margin:18px auto 0}
+.z-load-barra i{display:block;height:100%;width:40%;background:#b3540a;border-radius:99px;animation:zCorre 1s ease-in-out infinite}
+@keyframes zPulsa{from{transform:scale(.97);opacity:.75}to{transform:scale(1.03);opacity:1}}
+@keyframes zCorre{0%{transform:translateX(-100%)}100%{transform:translateX(280%)}}
+.z-principais{padding:70px 0 30px;overflow:hidden}
+.z-principais h2{text-align:center;font-size:clamp(30px,5vw,52px);margin:0 16px 8px}
+.z-principais p{text-align:center;opacity:.75;margin:0 16px 26px}
+.z-trilho{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(16px,6vw) 24px;scrollbar-width:none;cursor:grab}
+.z-trilho::-webkit-scrollbar{display:none}
+.z-item{flex:0 0 min(320px,78vw);scroll-snap-align:center;border-radius:26px;overflow:hidden;background:#fff;box-shadow:0 18px 44px #0003;transition:transform .35s}
+.z-item:hover{transform:translateY(-8px) rotate(-1deg)}
+.z-item img{width:100%;height:230px;object-fit:cover;display:block;animation:zKen 7s ease-in-out infinite alternate}
+@keyframes zKen{from{transform:scale(1)}to{transform:scale(1.1)}}
+.z-item div{padding:16px 18px;color:#241207}.z-item h3{margin:0 0 6px}
+.z-abrir{display:block;margin:6px auto 10px;background:#b3540a;color:#fff;border:0;border-radius:99px;padding:16px 34px;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 12px 30px #0004;transition:transform .25s}
+.z-abrir:hover{transform:scale(1.05)}
+#z-popup{position:fixed;inset:0;z-index:9998;background:#000a;backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;opacity:0;visibility:hidden;transition:.35s}
+#z-popup.z-aberto{opacity:1;visibility:visible}
+.z-popup-caixa{background:#fff8ef;color:#241207;width:min(920px,100%);max-height:88vh;overflow:auto;border-radius:30px;padding:28px;transform:translateY(40px) scale(.96);transition:.4s cubic-bezier(.2,1.4,.3,1)}
+#z-popup.z-aberto .z-popup-caixa{transform:none}
+.z-popup-topo{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.z-fechar{background:#b3540a;color:#fff;border:0;width:46px;height:46px;border-radius:50%;font-size:22px;cursor:pointer;flex:none}
+.z-popup-grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:20px}
+.z-popup-item{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 26px #0002}
+.z-popup-item img{width:100%;height:150px;object-fit:cover;display:block}
+.z-popup-item div{padding:12px 14px}.z-popup-item h3{margin:4px 0}
+.z-icone{width:34px;height:34px;border-radius:12px;background:#b3540a;color:#fff;display:grid;place-items:center}
+.z-rodape-criador{text-align:center;padding:34px 16px;background:#160b04;color:#fff}
+.z-rodape-criador b{color:#ffb25e}
+</style><div id="z-preloader" aria-hidden="true"><div><div class="z-load-nome">Lanchonete Plena</div><div class="z-load-barra"><i></i></div></div></div>
+<section class="z-principais" id="principais"><h2>Principais pratos</h2><p>Arrasta pro lado e escolhe o seu favorito</p><div class="z-trilho" id="z-trilho"></div><button class="z-abrir" id="z-abrir-cardapio" type="button">Abrir cardápio</button></section>
+<div id="z-popup" role="dialog" aria-modal="true" aria-label="Cardápio"><div class="z-popup-caixa"><div class="z-popup-topo"><h2>Cardápio — Lanchonete Plena</h2><button class="z-fechar" id="z-fechar-cardapio" type="button" aria-label="Fechar cardápio">✕</button></div><div class="z-popup-grade" id="z-popup-grade"></div></div></div>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+ const cards=[...document.querySelectorAll('.x-card')].slice(0,8);
+ const icone='<span class="z-icone"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 3v7a2 2 0 0 0 2 2h0a2 2 0 0 0 2-2V3M6 3v18M18 3c-2 0-3 3-3 6 0 2 1 3 3 3v9"/></svg></span>';
+ cards.forEach(c=>{
+  const img=c.querySelector('img'),h=c.querySelector('h3'),p=c.querySelector('p');
+  if(!img||!h)return;
+  const d=document.createElement('article');d.className='z-item';
+  d.innerHTML='<img alt=""> <div><h3></h3><p></p></div>';
+  d.querySelector('img').src=img.src;d.querySelector('h3').textContent=h.textContent;d.querySelector('p').textContent=p?p.textContent:'';
+  document.getElementById('z-trilho').appendChild(d);
+  const q=document.createElement('article');q.className='z-popup-item';
+  q.innerHTML='<img alt=""><div>'+icone+'<h3></h3><p></p></div>';
+  q.querySelector('img').src=img.src;q.querySelector('h3').textContent=h.textContent;q.querySelector('p').textContent=p?p.textContent:'';
+  document.getElementById('z-popup-grade').appendChild(q);
+ });
+ const pop=document.getElementById('z-popup');
+ document.getElementById('z-abrir-cardapio').onclick=()=>{pop.classList.add('z-aberto');document.body.style.overflow='hidden'};
+ const fechar=()=>{pop.classList.remove('z-aberto');document.body.style.overflow=''};
+ document.getElementById('z-fechar-cardapio').onclick=fechar;
+ pop.addEventListener('click',e=>{if(e.target===pop)fechar()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')fechar()});
+ const trilho=document.getElementById('z-trilho');let down=false,sx=0,sl=0;
+ trilho.addEventListener('pointerdown',e=>{down=true;sx=e.clientX;sl=trilho.scrollLeft});
+ addEventListener('pointermove',e=>{if(down)trilho.scrollLeft=sl-(e.clientX-sx)});
+ addEventListener('pointerup',()=>down=false);
+ setTimeout(()=>document.getElementById('z-preloader').classList.add('z-saiu'),1100);
+});
+</script><section id="cardapio">
     <div class="reveal">
       <span class="kicker">Cardápio</span>
       <h2>O que sai daqui</h2>
@@ -534,5 +598,6 @@ footer{margin-top:110px;background:var(--marrom);color:var(--creme);overflow:hid
  addEventListener('scroll',function(){document.querySelectorAll('.x-par').forEach(function(el){var r=el.getBoundingClientRect();el.style.transform='translateY('+(r.top*-.04)+'px)'})},{passive:true});
 })();
 </script>
+<footer class="z-rodape-criador">Site criado por <b>ZaCode-tech</b></footer>
 </body>
 </html>
