@@ -20,7 +20,7 @@ label{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:upper
 <img id="hud-escudo" alt="Escudo do time" class="w-11 h-11 rounded-full object-cover hidden">
 <div><h1 class="text-sm sm:text-base font-black">ZacVolei <span class="text-emerald-400">3D Creator</span></h1>
 <p id="hud-name" class="text-xs font-semibold">Gabriel Costa</p><p id="hud-meta" class="text-[11px] text-slate-400"></p></div></div>
-<div class="bg-slate-900/80 backdrop-blur border border-emerald-500/40 rounded-2xl px-4 py-2.5 text-right"><span class="block text-[10px] uppercase tracking-widest text-emerald-400 font-bold">Altura</span><span id="hud-height" class="text-xl font-black">1.85m</span></div></div>
+<div class="bg-slate-900/80 backdrop-blur border border-emerald-500/40 rounded-2xl px-4 py-2.5 text-right"><span class="block text-[10px] uppercase tracking-widest text-emerald-400 font-bold">Altura</span><span id="hud-height" class="text-xl font-black">1.85m</span><span class="block text-[10px] uppercase tracking-widest text-amber-300 font-bold mt-1">Overall</span><span id="hud-ovr" class="text-xl font-black text-amber-300">--</span></div></div>
 <div id="loading" class="absolute inset-0 grid place-items-center text-emerald-300 font-bold">Carregando molde do jogo…</div>
 <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 bg-slate-900/85 backdrop-blur border border-slate-700/60 rounded-full px-3 py-1.5 whitespace-nowrap">
 <button id="btn-cam" class="text-xs font-semibold px-2 py-1">Resetar câmera</button><span class="w-px bg-slate-700"></span>
@@ -109,44 +109,44 @@ function buildOverlay(){overlay.clear();if(!model)return;scene.add(overlay);
  const lock=(x,y,z,len,r,rx=0,ry=0,rz=0,mat=hairMat)=>add(new THREE.CapsuleGeometry(r,len,5,12),mat,x,y,z,1,1,.72,rx,ry,rz);
  const E=state.expressao||'sorrindo';
  // orelhas + bochechas (rosto de verdade, nao mascara lisa)
- for(const d of[-1,1]){add(new THREE.SphereGeometry(.026,14,12),skinMat,d*.098,-.012,.018,.42,.78,.58);
-  add(new THREE.SphereGeometry(.026,14,12),new THREE.MeshStandardMaterial({color:'#d98a72',roughness:.8,transparent:true,opacity:.16}),d*.058,-.055,.104,.8,.5,.22)}
+ for(const d of[-1,1]){add(new THREE.SphereGeometry(.022,14,12),skinMat,d*.093,.008,.012,.38,.72,.52);
+  add(new THREE.SphereGeometry(.026,14,12),new THREE.MeshStandardMaterial({color:'#d98a72',roughness:.8,transparent:true,opacity:.07}),d*.056,-.028,.104,.8,.5,.22)}
  // olhos: branco amendoado, iris da cor escolhida, pupila, brilho e linha da palpebra
- const white=new THREE.MeshStandardMaterial({color:'#fffaf2',roughness:.28}),iris=new THREE.MeshStandardMaterial({color:state.olhos,roughness:.22}),
+ const white=new THREE.MeshStandardMaterial({color:'#e9e2d6',roughness:.35}),iris=new THREE.MeshStandardMaterial({color:state.olhos,roughness:.22}),
  pupil=new THREE.MeshStandardMaterial({color:'#090909',roughness:.2}),line=new THREE.MeshStandardMaterial({color:'#241612',roughness:.7});
- const browY=E==='bravo'?.038:E==='triste'?.052:.047,browA=E==='bravo'?.42:E==='triste'?-.3:.08;
+ const browY=E==='bravo'?.054:E==='triste'?.066:.061,browA=E==='bravo'?.42:E==='triste'?-.3:.08;
  for(const d of[-1,1]){
-  add(new THREE.SphereGeometry(.017,18,14),white,d*.039,.008,.108,1.28,.68,.42);
-  add(new THREE.SphereGeometry(.0095,16,12),iris,d*.039,.008,.121,1,1,.42);
-  add(new THREE.SphereGeometry(.0045,12,10),pupil,d*.039,.008,.128,1,1,.4);
-  add(new THREE.SphereGeometry(.0026,8,8),new THREE.MeshBasicMaterial({color:'#ffffff'}),d*.036,.013,.132);
-  lock(d*.039,.023,.116,.034,.0035,0,0,Math.PI/2+d*.08,line);
-  lock(d*.041,browY,.114,.046,.0065,0,0,Math.PI/2-d*browA,hairDark);
+  add(new THREE.SphereGeometry(.0145,18,14),white,d*.038,.038,.113,1.35,.68,.42);
+  add(new THREE.SphereGeometry(.0092,16,12),iris,d*.038,.038,.122,1,1,.42);
+  add(new THREE.SphereGeometry(.0042,12,10),pupil,d*.038,.038,.128,1,1,.4);
+  add(new THREE.SphereGeometry(.0016,8,8),new THREE.MeshBasicMaterial({color:'#ffffff'}),d*.035,.042,.131);
+  lock(d*.038,.049,.123,.026,.0022,0,0,Math.PI/2+d*.08,line);
+  lock(d*.039,browY,.115,.038,.0042,0,0,Math.PI/2-d*browA,hairDark);
  }
  // nariz com dorso, ponta e narinas
- lock(0,-.032,.112,.038,.0085,.08,0,0,skinShade);
- add(new THREE.SphereGeometry(.014,16,12),skinShade,0,-.061,.12,1.15,.72,.75);
- for(const d of[-1,1])add(new THREE.SphereGeometry(.0038,10,8),line,d*.009,-.071,.13,1,.65,.5);
+ lock(0,.008,.114,.03,.008,.08,0,0,skinMat);
+ add(new THREE.SphereGeometry(.012,16,12),skinMat,0,-.016,.122,1.2,.75,.8);
+ for(const d of[-1,1])add(new THREE.SphereGeometry(.0038,10,8),line,d*.01,-.026,.135,1,.65,.5);
  // boca expressiva (ciclo 174: neutro/sorrindo/rindo/triste/bravo)
- const lip=new THREE.MeshStandardMaterial({color:'#a95d50',roughness:.58}),mouthDark=new THREE.MeshStandardMaterial({color:'#4a1f1c',roughness:.75});
- if(E==='rindo'){add(new THREE.SphereGeometry(.023,18,14),mouthDark,0,-.108,.112,1.15,.78,.32);
-  add(new THREE.SphereGeometry(.021,16,10),new THREE.MeshStandardMaterial({color:'#fff8ea',roughness:.35}),0,-.097,.124,1.12,.38,.28);
-  add(new THREE.SphereGeometry(.018,14,10),lip,0,-.126,.116,1.15,.42,.3)}
+ const lip=new THREE.MeshStandardMaterial({color:'#96544a',roughness:.62}),mouthDark=new THREE.MeshStandardMaterial({color:'#4a1f1c',roughness:.75});
+ if(E==='rindo'){add(new THREE.SphereGeometry(.023,18,14),mouthDark,0,-.054,.116,1.15,.78,.32);
+  add(new THREE.SphereGeometry(.021,16,10),new THREE.MeshStandardMaterial({color:'#fff8ea',roughness:.35}),0,-.044,.128,1.12,.38,.28);
+  add(new THREE.SphereGeometry(.018,14,10),lip,0,-.07,.12,1.15,.42,.3)}
  else{const lift=E==='sorrindo'?.009:E==='triste'?-.009:0,ang=E==='sorrindo'?.5:E==='triste'?-.5:0;
-  add(new THREE.SphereGeometry(.021,16,10),lip,0,-.103,.114,1.28,.34,.3);
-  add(new THREE.SphereGeometry(.019,16,10),lip,0,-.116,.112,1.12,.42,.3);
-  lock(0,-.109,.124,.038,.0028,0,0,Math.PI/2,line);
-  for(const d of[-1,1])lock(d*.03,-.109+lift/2,.12,.016,.003,0,0,Math.PI/2-d*ang,line)}
+  add(new THREE.SphereGeometry(.018,16,10),lip,0,-.05,.118,1.25,.34,.32);
+  add(new THREE.SphereGeometry(.016,16,10),lip,0,-.061,.116,1.1,.42,.32);
+  lock(0,-.056,.127,.03,.0022,0,0,Math.PI/2,line);
+  for(const d of[-1,1])lock(d*.032,-.056+lift/2,.124,.016,.003,0,0,Math.PI/2-d*ang,line)}
  // cabelo volumoso em mechas (referencia ZacMesh ciclo 174), substituindo a faixa do molde
  const H=state.cabelo;
- const cap=(y=.12,z=-.034,r=.103,sx=1.05,sy=.66,sz=1.08,mat=hairMat)=>add(new THREE.SphereGeometry(r,24,18),mat,0,y,z,sx,sy,sz);
+ const cap=(y=.125,z=-.04,r=.098,sx=1.0,sy=.58,sz=1.02,mat=hairMat)=>add(new THREE.SphereGeometry(r,24,18),mat,0,y,z,sx,sy,sz);
  const fringe=(n=7,y=.082,z=.096,len=.035,r=.016)=>{for(let i=0;i<n;i++){const t=n===1?0:i/(n-1)*2-1;
    lock(t*.07,y-Math.abs(t)*.01+((i%2)?.004:0),z-Math.abs(t)*.02,len,r*.82,.35,t*.2,t*.28,i%2?hairMat:hairDark)}};
  const sides=(len=.075,y=.035,r=.02)=>{for(const d of[-1,1])for(let i=0;i<3;i++)
-   lock(d*(.096-i*.008),y-i*.018,.055-i*.045,len,r,.12,d*.18,d*.16,i%2?hairDark:hairMat)};
+   lock(d*(.1-i*.008),y-i*.018,.028-i*.04,len,r,.12,d*.18,d*.16,i%2?hairDark:hairMat)};
  const topLocks=(n=9,y=.145,len=.075,r=.018)=>{for(let i=0;i<n;i++){const t=i/(n-1)*2-1;
    lock(t*.07,y-Math.abs(t)*.018,.035-Math.abs(t)*.025,len,r,1.05,t*.35,t*.55,i%3?hairMat:hairLight)}};
- if(H==='curto'){cap();topLocks();fringe();sides(.06,.025,.017)}
+ if(H==='curto'){cap(.12,-.04,.098,1.0,.68,1.02);topLocks(9,.145,.065,.015);fringe(7,.088,.092,.026,.013);sides(.035,.045,.01)}
  if(H==='social'){cap(.108,-.02,.108,1.06,.82,1.12);topLocks(8,.15,.09,.017);fringe(6,.09,.1,.045,.015);sides(.075,.03,.018)}
  if(H==='degrade'){cap(.112,-.022,.104,1.03,.72,1.08);topLocks(7,.148,.055,.015);fringe(7,.096,.094,.025,.013)}
  if(H==='ondulado'){cap(.112,-.018,.112,1.12,.86,1.14);topLocks(11,.155,.085,.02);fringe(8,.078,.102,.055,.018);sides(.13,.005,.023)}
@@ -164,12 +164,12 @@ function buildOverlay(){overlay.clear();if(!model)return;scene.add(overlay);
   for(let i=0;i<6;i++)lock(Math.cos(i)*.025,.185+Math.sin(i*2)*.018,-.075+Math.sin(i)*.02,.035,.012,i,i,0,hairLight)}
  // barba/bigode/cavanhaque ancorados no rosto real
  const B=state.barba;
- if(B==='bigode'||B==='cavanhaque'){for(const d of[-1,1])lock(d*.021,-.092,.124,.032,.009,0,0,Math.PI/2+d*.28,beardMat)}
- if(B==='cavanhaque')add(new THREE.SphereGeometry(.03,18,14),beardMat,0,-.14,.095,.9,1.05,.58);
+ if(B==='bigode'||B==='cavanhaque'){for(const d of[-1,1])lock(d*.016,-.038,.127,.024,.0048,0,0,Math.PI/2+d*.18,beardMat)}
+ if(B==='cavanhaque'){add(new THREE.SphereGeometry(.022,18,14),beardMat,0,-.078,.102,.7,1.0,.48);lock(0,-.068,.116,.016,.0045,0,0,0,beardMat)}
  if(B==='barba-curta'||B==='barba-cheia'||B==='barba-longa'){
   const big=B!=='barba-curta';add(new THREE.SphereGeometry(big?.104:.096,22,16),beardMat,0,big?-.105:-.09,.035,.94,big?1.08:.9,.88);
   add(new THREE.SphereGeometry(.052,18,12),skinMat,0,-.082,.095,1.05,.82,.55);
-  for(const d of[-1,1])lock(d*.021,-.092,.126,.032,.009,0,0,Math.PI/2+d*.28,beardMat);
+  for(const d of[-1,1])lock(d*.022,-.068,.132,.036,.011,0,0,Math.PI/2+d*.28,beardMat);
   if(B==='barba-longa')for(let i=-3;i<=3;i++)lock(i*.02,-.24-Math.abs(i)*.008,.075,.17,.014,.06,0,i*.08,i%2?beardMat:hairDark)}
  if(B==='costeleta'){for(const d of[-1,1])for(let i=0;i<3;i++)lock(d*.1,-.035-i*.035,.045-i*.012,.055,.013,.05,0,d*.08,beardMat)}
 
@@ -189,6 +189,14 @@ function buildOverlay(){overlay.clear();if(!model)return;scene.add(overlay);
   if(state.tatuagem==='perna')add(new THREE.TorusGeometry(.062,.013,8,24),tm,-.1,-1.02,.02,1,1,1,Math.PI/2,0,0)}
  if(state.manguito!=='nenhum'){const mm=new THREE.MeshStandardMaterial({color:state.manguito==='branco'?'#f8fafc':effColors()[1],roughness:.75});
   for(const d of[-1,1]){const m=add(new THREE.CapsuleGeometry(.056,.2,6,16),mm,d*.5,-.285,.01,1,1,.82);m.rotation.z=Math.PI/2}}
+ // numero legivel em placa no peito e costas (UV do molde cortava)
+ {const nc=document.createElement('canvas');nc.width=nc.height=256;const nx=nc.getContext('2d');nx.clearRect(0,0,256,256);
+  nx.font='900 150px Inter,Arial';nx.textAlign='center';nx.lineWidth=18;nx.strokeStyle='rgba(0,0,0,.85)';nx.fillStyle='#ffffff';
+  nx.strokeText(state.numero,128,175);nx.fillText(state.numero,128,175);
+  const nt=new THREE.CanvasTexture(nc);nt.colorSpace=THREE.SRGBColorSpace;
+  const nm=new THREE.MeshBasicMaterial({map:nt,transparent:true});
+  const front=new THREE.Mesh(new THREE.PlaneGeometry(.11,.11),nm);front.position.set(.07,1.36,.218);overlay.add(front);
+  const back=new THREE.Mesh(new THREE.PlaneGeometry(.3,.3),nm);back.position.set(0,1.32,-.215);back.rotation.y=Math.PI;overlay.add(back)}
  // escudo original no peito (coords locais do molde, overlay ja escalado)
  if(escudoMesh){overlay.remove(escudoMesh);escudoMesh=null}
  const t=team();if(t&&t.escudo&&state.time!=='Personalizado'){new THREE.TextureLoader().load('data:image/jpeg;base64,'+window.ZAC_ASSETS[t.escudo],tex=>{tex.colorSpace=THREE.SRGBColorSpace;
@@ -203,7 +211,7 @@ async function loadBase(){ $('loading').classList.remove('hidden');
   if(o.isBone)bones[o.name]=o});
  baseHeight=1.83;model.position.y=.03;
  scene.add(model);$('loading').classList.add('hidden');applyLook()}
-function updateHUD(){$('hud-name').textContent=state.nome||'Atleta Sem Nome';$('hud-meta').textContent=`${teamName()} • ${state.posicao} • #${state.numero} • ${BASES.find(b=>b.id===state.base).nome}`;$('hud-height').textContent=state.altura.toFixed(2)+'m';
+function updateHUD(){$('hud-name').textContent=state.nome||'Atleta Sem Nome';$('hud-meta').textContent=`${teamName()} • ${state.posicao} • #${state.numero} • ${BASES.find(b=>b.id===state.base).nome}`;$('hud-height').textContent=state.altura.toFixed(2)+'m';$('hud-ovr').textContent=overall();
  const t=team(),img=$('hud-escudo');if(t&&t.escudo&&state.time!=='Personalizado'){img.src='data:image/jpeg;base64,'+window.ZAC_ASSETS[t.escudo];img.classList.remove('hidden')}else img.classList.add('hidden');
  const j=$('json-preview');if(j)j.textContent=JSON.stringify(payload(),null,2)}
 // UI
@@ -318,11 +326,13 @@ function render(){renderTabs();const p=$('panel');
   const opts=sel=>`<option value="">— escolher —</option>`+saved.map((x,i)=>`<option value="${i}" ${String(sel)===String(i)?'selected':''}>${x.nome} (${x.posicao})</option>`).join('');
   p.innerHTML=`<div class="bg-slate-800/50 border border-slate-700/70 rounded-2xl p-3.5"><label>JSON para importar no jogo</label>
   <pre id="json-preview" class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-[11px] text-emerald-300 overflow-x-auto max-h-52"></pre>
-  <div class="flex gap-3 items-center mt-3"><img alt="QR para importar no jogo" class="w-28 h-28 rounded-xl bg-white p-1" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(location.origin+location.pathname+'#codigo='+code.slice(0,900))}">
-  <div class="flex-1"><b class="text-sm">QR / código p/ importar no jogo</b><p class="text-xs text-slate-400 my-1">Aponte a câmera ou copie o código e importe no ZacVolei Gamer.</p>
-  <button id="btn-code" class="chip">Copiar código</button></div></div></div>
+  <div class="mt-3"><b class="text-sm">Código p/ importar no jogo</b><p class="text-xs text-slate-400 my-1">Copie o código completo e importe no ZacVolei Gamer, ou cole um código/JSON abaixo para carregar aqui.</p>
+  <textarea id="code-out" readonly rows="3" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2 text-[10px] text-slate-300 break-all">${code}</textarea>
+  <div class="flex gap-2 mt-2"><button id="btn-code" class="chip">Copiar código</button></div>
+  <textarea id="import-text" rows="3" placeholder="Cole aqui o código ou o JSON do personagem" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2 text-[11px] text-slate-200 mt-3"></textarea>
+  <button id="btn-import-text" class="chip mt-2">Importar código colado</button></div></div>
   <div class="grid grid-cols-2 gap-2"><button id="btn-copy" class="chip py-3">Copiar JSON</button><button id="btn-import" class="chip py-3">Importar JSON</button></div>
-  <div><label>Galeria pública salva no site (${saved.length}) ${cloudCache?'':'— carregando…'} ${cloudError?'— erro: '+cloudError:''}</label><div class="space-y-2">
+  <div><label>Galeria pública salva no site (${saved.length}) ${cloudCache?'':'— carregando…'} ${cloudError?'— sem conexão com a galeria agora (tente de novo)':''}</label><div class="space-y-2">
   ${saved.length?saved.map((x,i)=>{const tm=TEAMS.find(t=>t.nome===x.time),likes=Object.keys((soc.likes||{})[x._key]||{}).length,
     comments=Object.values((soc.comments||{})[x._key]||{});
     return `<div class="bg-slate-800/60 border border-slate-700 rounded-2xl p-3">
@@ -344,6 +354,10 @@ function render(){renderTabs();const p=$('panel');
   $('btn-copy').onclick=async()=>{await navigator.clipboard.writeText(JSON.stringify(payload(),null,2));toast('JSON copiado')};
   $('btn-code').onclick=async()=>{await navigator.clipboard.writeText(code);toast('Código de importação copiado')};
   $('btn-import').onclick=()=>$('file-import').click();
+  $('btn-import-text').onclick=async()=>{const t=$('import-text').value.trim();if(!t){toast('Cole um código ou JSON primeiro');return}
+   try{let obj;try{obj=JSON.parse(t)}catch{obj=JSON.parse(decodeURIComponent(escape(atob(t.replace(/\s/g,'')))))}
+    if(!obj||!obj.nome)throw new Error('sem nome');applySaved(obj);tab='identidade';render();await loadBase();toast('Importado: '+obj.nome)}
+   catch{toast('Código/JSON inválido — confira se copiou completo')}};
   document.querySelectorAll('[data-load]').forEach(b=>b.onclick=async()=>{const x=saved[+b.dataset.load];applySaved(x);tab='identidade';render();await loadBase();toast('Carregado: '+x.nome)});
   document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{const x=saved[+b.dataset.del];if(x.dono_hash!==await sha(ownerToken())){toast('Só quem salvou neste aparelho pode excluir');return}await fetch(API+'/'+encodeURIComponent(x._key)+'.json',{method:'DELETE'});cloudCache=null;render();toast('Excluído do site')});
   document.querySelectorAll('[data-like]').forEach(b=>b.onclick=async()=>{const x=saved[+b.dataset.like],me=(await sha(ownerToken())).slice(0,12);
