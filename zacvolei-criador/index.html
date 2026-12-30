@@ -20,7 +20,7 @@ label{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:upper
 <img id="hud-escudo" alt="Escudo do time" class="w-11 h-11 rounded-full object-cover hidden">
 <div><h1 class="text-sm sm:text-base font-black">ZacVolei <span class="text-emerald-400">3D Creator</span></h1>
 <p id="hud-name" class="text-xs font-semibold">Gabriel Costa</p><p id="hud-meta" class="text-[11px] text-slate-400"></p></div></div>
-<div class="bg-slate-900/80 backdrop-blur border border-emerald-500/40 rounded-2xl px-4 py-2.5 text-right"><span class="block text-[10px] uppercase tracking-widest text-emerald-400 font-bold">Altura</span><span id="hud-height" class="text-xl font-black">1.85m</span></div></div>
+<div class="bg-slate-900/80 backdrop-blur border border-emerald-500/40 rounded-2xl px-4 py-2.5 text-right"><span class="block text-[10px] uppercase tracking-widest text-emerald-400 font-bold">Altura</span><span id="hud-height" class="text-xl font-black">1.85m</span><span class="block text-[10px] uppercase tracking-widest text-amber-300 font-bold mt-1">Overall</span><span id="hud-ovr" class="text-xl font-black text-amber-300">--</span></div></div>
 <div id="loading" class="absolute inset-0 grid place-items-center text-emerald-300 font-bold">Carregando molde do jogo…</div>
 <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 bg-slate-900/85 backdrop-blur border border-slate-700/60 rounded-full px-3 py-1.5 whitespace-nowrap">
 <button id="btn-cam" class="text-xs font-semibold px-2 py-1">Resetar câmera</button><span class="w-px bg-slate-700"></span>
@@ -44,15 +44,16 @@ const BASES=[{id:'atual',nome:'Base Atual do jogo',desc:'Molde Açores original,
 {id:'v2',nome:'Molde V2 — roupa grudada',desc:'Roupa em malha própria com pesos do corpo.',file:'assets/molde-v2.glb'},
 {id:'v3',nome:'Molde V3 — última (0,5mm)',desc:'Última base feita: roupa a ~0,5mm do corpo. Padrão do site.',file:'assets/molde-v3.glb'}];
 const state={nome:'Gabriel Costa',time:'Casa dos Açores A',customTime:'',posicao:'Ponteiro',numero:10,altura:1.85,cor1:'#111318',cor2:'#0FA84A',
-base:'v3',corpo:'atletico',massa:50,musculo:55,pele:'#c68642',olhos:'#3b2314',cabeloCor:'#1e1b18',cabelo:'curto',barba:'cavanhaque',
-atributos:{ataque:5,defesa:3,levantamento:3,bloqueio:4},autoRotate:true};
+base:'v3',corpo:'atletico',massa:50,musculo:55,pele:'#c68642',olhos:'#3b2314',cabeloCor:'#1e1b18',cabelo:'curto',barba:'cavanhaque',expressao:'sorrindo',
+atributos:{ataque:5,defesa:3,levantamento:3,bloqueio:4},autoRotate:true,uniforme:'casa',tenisCor:'#0FA84A',joelheiraCor:'#111827',manguito:'nenhum',faixa:'nenhuma',tatuagem:'nenhuma',oculos:'nenhum',brinco:'nenhum',comemoracao:'punho',animacao:'parado',apelido:'',frase:'',clubeAnterior:'',historico:'',mao:'direita',alcance:2.35,salto:3.05};
 let tab='identidade';
 const $=id=>document.getElementById(id);
 function toast(m){const t=$('toast');t.textContent=m;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),3500)}
 function slug(s){return(s||'atleta').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'atleta'}
 function team(){return TEAMS.find(t=>t.nome===state.time)}
 function teamName(){return state.time==='Personalizado'?(state.customTime.trim()||'Time Personalizado'):state.time}
-function payload(){return{id:slug(state.nome),nome:state.nome.trim()||'Atleta Sem Nome',time:teamName(),cor_primaria:state.cor1,cor_secundaria:state.cor2,posicao:state.posicao,numero:+state.numero||10,altura_m:+state.altura.toFixed(2),base_modelo:state.base,corpo:{tipo:state.corpo,massa:state.massa,musculo:state.musculo},aparencia:{pele:state.pele,olhos:state.olhos,cabelo_cor:state.cabeloCor,cabelo_tipo:state.cabelo,barba_tipo:state.barba},atributos:{...state.atributos},pontos_totais:Object.values(state.atributos).reduce((a,b)=>a+b,0),criado_em:new Date().toISOString(),origem:'zacvolei-criador-web'}}
+function payload(){return{id:slug(state.nome),nome:state.nome.trim()||'Atleta Sem Nome',time:teamName(),cor_primaria:state.cor1,cor_secundaria:state.cor2,posicao:state.posicao,numero:+state.numero||10,altura_m:+state.altura.toFixed(2),base_modelo:state.base,corpo:{tipo:state.corpo,massa:state.massa,musculo:state.musculo},aparencia:{pele:state.pele,olhos:state.olhos,cabelo_cor:state.cabeloCor,cabelo_tipo:state.cabelo,barba_tipo:state.barba,expressao:state.expressao},uniforme:state.uniforme,acessorios:{tenis_cor:state.tenisCor,joelheira_cor:state.joelheiraCor,manguito:state.manguito,faixa:state.faixa,tatuagem:state.tatuagem,oculos:state.oculos,brinco:state.brinco},comemoracao:state.comemoracao,apelido:state.apelido,frase_narrador:state.frase,clube_anterior:state.clubeAnterior,historico:state.historico,mao_dominante:state.mao,alcance_m:+state.alcance,salto_m:+state.salto,overall:overall(),atributos:{...state.atributos},pontos_totais:Object.values(state.atributos).reduce((a,b)=>a+b,0),criado_em:new Date().toISOString(),origem:'zacvolei-criador-web'}}
+function overall(){const a=Object.values(state.atributos);return Math.round(40+(a.reduce((x,y)=>x+y,0)/a.length/5)*59)}
 const API='https://zacvolei-default-rtdb.firebaseio.com/personagens_publicos';
 let cloudCache=null,cloudError='';
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
@@ -74,53 +75,133 @@ const pad=new THREE.Mesh(new THREE.CylinderGeometry(.68,.74,.03,48),new THREE.Me
 const ball=new THREE.Mesh(new THREE.SphereGeometry(.115,24,24),new THREE.MeshStandardMaterial({color:'#f8fafc',roughness:.45}));ball.position.set(.55,.145,.25);ball.castShadow=true;scene.add(ball);
 let model=null,mats={},bones={},overlay=new THREE.Group(),escudoMesh=null,baseHeight=1.85;
 const loader=new GLTFLoader();
-function jerseyTexture(){const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle=state.cor1;x.fillRect(0,0,512,512);
-x.fillStyle=state.cor2;x.beginPath();x.moveTo(0,360);x.lineTo(512,120);x.lineTo(512,210);x.lineTo(0,450);x.closePath();x.fill();
+function effColors(){return state.uniforme==='casa'?[state.cor1,state.cor2]:[state.cor2,state.cor1]}
+function jerseyTexture(){const[ec1,ec2]=effColors();const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle=ec1;x.fillRect(0,0,512,512);
+x.fillStyle=ec2;x.beginPath();x.moveTo(0,360);x.lineTo(512,120);x.lineTo(512,210);x.lineTo(0,450);x.closePath();x.fill();
 x.fillStyle='#fff';x.strokeStyle='rgba(0,0,0,.55)';x.lineWidth=10;x.font='900 190px Inter,Arial';x.textAlign='center';x.strokeText(state.numero,256,300);x.fillText(state.numero,256,300);
 const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
 function applyLook(){if(!model)return;
  for(const[n,m]of Object.entries(mats)){m.transparent=false;m.opacity=1;
   if(n.includes('pele'))m.color.set(state.pele);
-  if(n.includes('cabelo')){m.color.set(state.cabeloCor);if(state.cabelo==='careca'){m.transparent=true;m.opacity=0}}
+  if(n.includes('cabelo')){m.color.set(state.cabeloCor);m.transparent=true;m.opacity=0}
   if(n==='molde_camisa'||n==='molde_camisa_base'){m.color.set('#ffffff');m.map=jerseyTexture();m.needsUpdate=true}
-  if(n.includes('short')){m.map=null;m.color.set(state.cor1)}
-  if(n.includes('tenis'))m.color.set(state.cor2);
+  if(n.includes('short')){m.map=null;m.color.set(effColors()[0])}
+  if(n.includes('tenis'))m.color.set(state.tenisCor);
   if(n.includes('meia'))m.color.set('#f8fafc');
-  if(n.includes('joelheira'))m.color.set('#111827');}
+  if(n.includes('joelheira'))m.color.set(state.joelheiraCor);}
  const s=state.altura/baseHeight,w=.82+(state.massa/100)*.45+(state.musculo/100)*.18;
  model.scale.set(w,s,w);
  if(bones.chest)bones.chest.scale.setScalar(1+(state.musculo-50)/220);
  if(bones.hips)bones.hips.scale.setScalar(1+(state.massa-50)/260);
  buildOverlay();updateHUD()}
-function headPos(){const v=new THREE.Vector3(0,1.68,0);if(bones.head){bones.head.getWorldPosition(v);v.y+=.09}return v}
+function headPos(){return new THREE.Vector3(0,1.645,.055)}
 function buildOverlay(){overlay.clear();if(!model)return;scene.add(overlay);
- const hp=headPos(),hairMat=new THREE.MeshStandardMaterial({color:state.cabeloCor,roughness:.85}),skinDark=new THREE.MeshStandardMaterial({color:state.barba==='nenhuma'?state.pele:state.cabeloCor,roughness:.9});
- const add=(geo,mat,x,y,z,sx=1,sy=1,sz=1)=>{const m=new THREE.Mesh(geo,mat);m.position.set(hp.x+x,hp.y+y,hp.z+z);m.scale.set(sx,sy,sz);m.castShadow=true;overlay.add(m);return m};
- // olhos
- const eyeMat=new THREE.MeshStandardMaterial({color:state.olhos,roughness:.25});
- add(new THREE.SphereGeometry(.016,12,12),eyeMat,-.038,.015,.105);add(new THREE.SphereGeometry(.016,12,12),eyeMat,.038,.015,.105);
- // cabelo (sobre o molde; careca esconde o do molde)
+ const w=.82+(state.massa/100)*.45+(state.musculo/100)*.18,sc=state.altura/baseHeight;
+ overlay.scale.set(w,sc,w);overlay.position.y=.03;overlay.rotation.y=model.rotation.y;
+ const hp=headPos();
+ const hairMat=new THREE.MeshStandardMaterial({color:state.cabeloCor,roughness:.82});
+ const hairLight=new THREE.MeshStandardMaterial({color:new THREE.Color(state.cabeloCor).lerp(new THREE.Color('#ffffff'),.07),roughness:.95});
+ const hairDark=new THREE.MeshStandardMaterial({color:new THREE.Color(state.cabeloCor).multiplyScalar(.68),roughness:.9});
+ const beardMat=new THREE.MeshStandardMaterial({color:state.cabeloCor,roughness:.92});
+ const skinMat=new THREE.MeshStandardMaterial({color:state.pele,roughness:.62});
+ const skinShade=new THREE.MeshStandardMaterial({color:new THREE.Color(state.pele).multiplyScalar(.8),roughness:.68});
+ const add=(geo,mat,x,y,z,sx=1,sy=1,sz=1,rx=0,ry=0,rz=0)=>{const m=new THREE.Mesh(geo,mat);m.position.set(hp.x+x,hp.y+y,hp.z+z);m.scale.set(sx,sy,sz);m.rotation.set(rx,ry,rz);m.castShadow=true;overlay.add(m);return m};
+ const lock=(x,y,z,len,r,rx=0,ry=0,rz=0,mat=hairMat)=>add(new THREE.CapsuleGeometry(r,len,5,12),mat,x,y,z,1,1,.72,rx,ry,rz);
+ const E=state.expressao||'sorrindo';
+ // orelhas + bochechas (rosto de verdade, nao mascara lisa)
+ for(const d of[-1,1]){add(new THREE.SphereGeometry(.026,14,12),skinMat,d*.098,-.012,.018,.42,.78,.58);
+  add(new THREE.SphereGeometry(.026,14,12),new THREE.MeshStandardMaterial({color:'#d98a72',roughness:.8,transparent:true,opacity:.16}),d*.058,-.055,.104,.8,.5,.22)}
+ // olhos: branco amendoado, iris da cor escolhida, pupila, brilho e linha da palpebra
+ const white=new THREE.MeshStandardMaterial({color:'#fffaf2',roughness:.28}),iris=new THREE.MeshStandardMaterial({color:state.olhos,roughness:.22}),
+ pupil=new THREE.MeshStandardMaterial({color:'#090909',roughness:.2}),line=new THREE.MeshStandardMaterial({color:'#241612',roughness:.7});
+ const browY=E==='bravo'?.038:E==='triste'?.052:.047,browA=E==='bravo'?.42:E==='triste'?-.3:.08;
+ for(const d of[-1,1]){
+  add(new THREE.SphereGeometry(.017,18,14),white,d*.04,.02,.112,1.45,.82,.5);
+  add(new THREE.SphereGeometry(.0095,16,12),iris,d*.04,.02,.126,1.15,1.15,.5);
+  add(new THREE.SphereGeometry(.0045,12,10),pupil,d*.04,.02,.133,1.1,1.1,.45);
+  add(new THREE.SphereGeometry(.0026,8,8),new THREE.MeshBasicMaterial({color:'#ffffff'}),d*.037,.026,.137);
+  lock(d*.04,.037,.12,.034,.0035,0,0,Math.PI/2+d*.08,line);
+  lock(d*.041,browY,.114,.046,.0065,0,0,Math.PI/2-d*browA,hairDark);
+ }
+ // nariz com dorso, ponta e narinas
+ lock(0,-.012,.116,.034,.0095,.08,0,0,skinShade);
+ add(new THREE.SphereGeometry(.014,16,12),skinShade,0,-.04,.125,1.25,.8,.85);
+ for(const d of[-1,1])add(new THREE.SphereGeometry(.0038,10,8),line,d*.01,-.05,.135,1,.65,.5);
+ // boca expressiva (ciclo 174: neutro/sorrindo/rindo/triste/bravo)
+ const lip=new THREE.MeshStandardMaterial({color:'#a95d50',roughness:.58}),mouthDark=new THREE.MeshStandardMaterial({color:'#4a1f1c',roughness:.75});
+ if(E==='rindo'){add(new THREE.SphereGeometry(.023,18,14),mouthDark,0,-.082,.116,1.15,.78,.32);
+  add(new THREE.SphereGeometry(.021,16,10),new THREE.MeshStandardMaterial({color:'#fff8ea',roughness:.35}),0,-.072,.128,1.12,.38,.28);
+  add(new THREE.SphereGeometry(.018,14,10),lip,0,-.098,.12,1.15,.42,.3)}
+ else{const lift=E==='sorrindo'?.009:E==='triste'?-.009:0,ang=E==='sorrindo'?.5:E==='triste'?-.5:0;
+  add(new THREE.SphereGeometry(.021,16,10),lip,0,-.078,.118,1.35,.38,.35);
+  add(new THREE.SphereGeometry(.019,16,10),lip,0,-.09,.116,1.2,.46,.35);
+  lock(0,-.084,.128,.038,.0028,0,0,Math.PI/2,line);
+  for(const d of[-1,1])lock(d*.032,-.084+lift/2,.124,.016,.003,0,0,Math.PI/2-d*ang,line)}
+ // cabelo volumoso em mechas (referencia ZacMesh ciclo 174), substituindo a faixa do molde
  const H=state.cabelo;
- if(H==='curto'||H==='social')add(new THREE.SphereGeometry(.122,20,14,0,Math.PI*2,0,Math.PI*.55),hairMat,0,.035,-.012,.96,1,1.02);
- if(H==='ondulado'||H==='cacheado'||H==='black-power'){const n=H==='black-power'?26:18,r=H==='black-power'?.075:.052;
-  for(let i=0;i<n;i++){const a=i/n*Math.PI*2;add(new THREE.SphereGeometry(r,10,10),hairMat,Math.cos(a)*.085,.075+Math.sin(i*2.7)*.035,Math.sin(a)*.085-.01)}add(new THREE.SphereGeometry(.11,16,12),hairMat,0,.09,-.01,1,.8,1)}
- if(H==='longo'){add(new THREE.SphereGeometry(.125,20,14,0,Math.PI*2,0,Math.PI*.6),hairMat,0,.04,-.015);add(new THREE.CapsuleGeometry(.105,.34,6,14),hairMat,0,-.18,-.085,1,1,.55)}
- if(H==='moicano')add(new THREE.BoxGeometry(.045,.13,.24),hairMat,0,.14,-.01);
- if(H==='degrade')add(new THREE.SphereGeometry(.12,20,14,0,Math.PI*2,0,Math.PI*.42),hairMat,0,.045,-.01,.95,.9,1);
- if(H==='coque'){add(new THREE.SphereGeometry(.12,20,14,0,Math.PI*2,0,Math.PI*.5),hairMat,0,.04,-.01);add(new THREE.SphereGeometry(.055,14,14),hairMat,0,.16,-.07)}
- // barba/bigode/cavanhaque
+ const cap=(y=.125,z=-.04,r=.098,sx=1.0,sy=.58,sz=1.02,mat=hairMat)=>add(new THREE.SphereGeometry(r,24,18),mat,0,y,z,sx,sy,sz);
+ const fringe=(n=7,y=.082,z=.096,len=.035,r=.016)=>{for(let i=0;i<n;i++){const t=n===1?0:i/(n-1)*2-1;
+   lock(t*.07,y-Math.abs(t)*.01+((i%2)?.004:0),z-Math.abs(t)*.02,len,r*.82,.35,t*.2,t*.28,i%2?hairMat:hairDark)}};
+ const sides=(len=.075,y=.035,r=.02)=>{for(const d of[-1,1])for(let i=0;i<3;i++)
+   lock(d*(.096-i*.008),y-i*.018,.055-i*.045,len,r,.12,d*.18,d*.16,i%2?hairDark:hairMat)};
+ const topLocks=(n=9,y=.145,len=.075,r=.018)=>{for(let i=0;i<n;i++){const t=i/(n-1)*2-1;
+   lock(t*.07,y-Math.abs(t)*.018,.035-Math.abs(t)*.025,len,r,1.05,t*.35,t*.55,i%3?hairMat:hairLight)}};
+ if(H==='curto'){cap();topLocks();fringe();sides(.06,.025,.017)}
+ if(H==='social'){cap(.108,-.02,.108,1.06,.82,1.12);topLocks(8,.15,.09,.017);fringe(6,.09,.1,.045,.015);sides(.075,.03,.018)}
+ if(H==='degrade'){cap(.112,-.022,.104,1.03,.72,1.08);topLocks(7,.148,.055,.015);fringe(7,.096,.094,.025,.013)}
+ if(H==='ondulado'){cap(.112,-.018,.112,1.12,.86,1.14);topLocks(11,.155,.085,.02);fringe(8,.078,.102,.055,.018);sides(.13,.005,.023)}
+ if(H==='cacheado'||H==='black-power'){const R=H==='black-power'?.145:.122;
+  add(new THREE.SphereGeometry(R,24,18),hairDark,0,.115,-.018,1.08,.92,1.08);
+  for(let i=0;i<(H==='black-power'?64:48);i++){const a=i*2.399,y=.045+((i*37)%70)/70*.15,rr=R*(.72+((i*29)%30)/100);
+   add(new THREE.TorusGeometry(.021,.011,8,16),i%3?hairMat:hairLight,Math.cos(a)*rr,y,Math.sin(a)*rr*.92-.012,1,1,1,i,i*1.7,a)}}
+ if(H==='longo'){cap(.112,-.02,.112,1.12,.88,1.14);topLocks(9,.155,.09,.019);fringe(7,.086,.1,.04,.016);
+  for(const d of[-1,1])for(let i=0;i<5;i++){const sway=Math.sin(i*1.35)*.018;
+   lock(d*(.126-i*.004)+sway,-.035-i*.082,.08-i*.018,.105,.021,.08,d*.12,d*(.1+sway),i%2?hairMat:hairLight)}
+  for(let i=-3;i<=3;i++)lock(i*.03,-.16-Math.abs(i)*.012,-.105,.3,.026,.04,0,i*.05,i%2?hairMat:hairDark)}
+ if(H==='moicano'){sides(.035,.045,.013);for(let i=0;i<8;i++){const z=.085-i*.026;lock(0,.16-Math.abs(i-3.5)*.008,z,.075,.024,-.18,0,(i%2?.14:-.14),i%2?hairLight:hairMat)}}
+ if(H==='coque'){cap(.108,-.024,.106,1.04,.78,1.1);fringe(7,.094,.096,.028,.014);sides(.055,.03,.015);
+  add(new THREE.SphereGeometry(.052,20,16),hairMat,0,.185,-.075,1,.92,1);
+  for(let i=0;i<6;i++)lock(Math.cos(i)*.025,.185+Math.sin(i*2)*.018,-.075+Math.sin(i)*.02,.035,.012,i,i,0,hairLight)}
+ // barba/bigode/cavanhaque ancorados no rosto real
  const B=state.barba;
- if(B==='bigode')add(new THREE.CapsuleGeometry(.014,.07,4,10),skinDark,0,-.052,.108,1,.7,.6).rotation.z=Math.PI/2;
- if(B==='cavanhaque'){add(new THREE.CapsuleGeometry(.014,.06,4,10),skinDark,0,-.052,.108,1,.7,.6).rotation.z=Math.PI/2;add(new THREE.SphereGeometry(.045,14,12),skinDark,0,-.105,.082,.85,1.15,.6)}
- if(B==='barba-curta')add(new THREE.SphereGeometry(.105,18,14,0,Math.PI*2,Math.PI*.45,Math.PI*.55),skinDark,0,-.045,.018,.92,.95,.92);
- if(B==='barba-cheia')add(new THREE.SphereGeometry(.115,18,14,0,Math.PI*2,Math.PI*.4,Math.PI*.6),skinDark,0,-.07,.02,.95,1.25,.95);
- if(B==='barba-longa'){add(new THREE.SphereGeometry(.11,18,14,0,Math.PI*2,Math.PI*.42,Math.PI*.58),skinDark,0,-.06,.02,.95,1.1,.95);add(new THREE.CapsuleGeometry(.07,.2,6,12),skinDark,0,-.24,.055,1,1,.6)}
- if(B==='costeleta'){add(new THREE.BoxGeometry(.025,.13,.05),skinDark,-.105,-.03,.02);add(new THREE.BoxGeometry(.025,.13,.05),skinDark,.105,-.03,.02)}
- // escudo original no peito
+ if(B==='bigode'||B==='cavanhaque'){for(const d of[-1,1])lock(d*.02,-.062,.128,.03,.007,0,0,Math.PI/2+d*.28,beardMat)}
+ if(B==='cavanhaque')add(new THREE.SphereGeometry(.03,18,14),beardMat,0,-.112,.1,.78,.95,.55);
+ if(B==='barba-curta'||B==='barba-cheia'||B==='barba-longa'){
+  const big=B!=='barba-curta';add(new THREE.SphereGeometry(big?.104:.096,22,16),beardMat,0,big?-.105:-.09,.035,.94,big?1.08:.9,.88);
+  add(new THREE.SphereGeometry(.052,18,12),skinMat,0,-.082,.095,1.05,.82,.55);
+  for(const d of[-1,1])lock(d*.022,-.068,.132,.036,.011,0,0,Math.PI/2+d*.28,beardMat);
+  if(B==='barba-longa')for(let i=-3;i<=3;i++)lock(i*.02,-.24-Math.abs(i)*.008,.075,.17,.014,.06,0,i*.08,i%2?beardMat:hairDark)}
+ if(B==='costeleta'){for(const d of[-1,1])for(let i=0;i<3;i++)lock(d*.1,-.035-i*.035,.045-i*.012,.055,.013,.05,0,d*.08,beardMat)}
+
+ // acessorios: faixa, oculos, brinco, tatuagem, manguito
+ const accMat=new THREE.MeshStandardMaterial({color:effColors()[1],roughness:.55});
+ if(state.faixa!=='nenhuma')add(new THREE.TorusGeometry(.104,.018,10,32),state.faixa==='branca'?new THREE.MeshStandardMaterial({color:'#f8fafc'}):accMat,0,.078,-.005,1,1,1.08,Math.PI/2.25,0,0);
+ if(state.oculos!=='nenhum'){const gm=new THREE.MeshStandardMaterial({color:'#111827',roughness:.35,metalness:.4});
+  for(const d of[-1,1]){add(new THREE.TorusGeometry(.027,.004,8,24),gm,d*.04,.008,.132,1.15,.82,1);
+   if(state.oculos==='escuro')add(new THREE.SphereGeometry(.026,16,12),new THREE.MeshStandardMaterial({color:'#111827',roughness:.15,transparent:true,opacity:.88}),d*.04,.008,.13,1.12,.78,.25);
+   lock(d*.075,.018,.07,.07,.003,Math.PI/2,0,d*.2,gm)}
+  lock(0,.016,.134,.025,.003,0,0,Math.PI/2,gm)}
+ if(state.brinco!=='nenhum')add(new THREE.TorusGeometry(state.brinco==='argola'?.014:.007,.003,8,20),new THREE.MeshStandardMaterial({color:'#f5c542',metalness:.85,roughness:.25}),-.102,-.045,.025);
+ if(state.tatuagem!=='nenhuma'){const tm=new THREE.MeshStandardMaterial({color:'#1f2937',roughness:.8});
+  if(state.tatuagem==='braco'){add(new THREE.TorusGeometry(.052,.012,8,24),tm,-.5,-.285,.02,1,1,1,0,0,Math.PI/2);
+   add(new THREE.SphereGeometry(.028,12,10),tm,-.56,-.285,.065,1,1,.3)}
+  if(state.tatuagem==='pescoco')add(new THREE.SphereGeometry(.02,12,10),tm,.055,-.19,.075,1,1.3,.3);
+  if(state.tatuagem==='perna')add(new THREE.TorusGeometry(.062,.013,8,24),tm,-.1,-1.02,.02,1,1,1,Math.PI/2,0,0)}
+ if(state.manguito!=='nenhum'){const mm=new THREE.MeshStandardMaterial({color:state.manguito==='branco'?'#f8fafc':effColors()[1],roughness:.75});
+  for(const d of[-1,1]){const m=add(new THREE.CapsuleGeometry(.056,.2,6,16),mm,d*.5,-.285,.01,1,1,.82);m.rotation.z=Math.PI/2}}
+ // numero legivel em placa no peito e costas (UV do molde cortava)
+ {const nc=document.createElement('canvas');nc.width=nc.height=256;const nx=nc.getContext('2d');nx.clearRect(0,0,256,256);
+  nx.font='900 150px Inter,Arial';nx.textAlign='center';nx.lineWidth=18;nx.strokeStyle='rgba(0,0,0,.85)';nx.fillStyle='#ffffff';
+  nx.strokeText(state.numero,128,175);nx.fillText(state.numero,128,175);
+  const nt=new THREE.CanvasTexture(nc);nt.colorSpace=THREE.SRGBColorSpace;
+  const nm=new THREE.MeshBasicMaterial({map:nt,transparent:true});
+  const front=new THREE.Mesh(new THREE.PlaneGeometry(.11,.11),nm);front.position.set(.07,1.36,.218);overlay.add(front);
+  const back=new THREE.Mesh(new THREE.PlaneGeometry(.3,.3),nm);back.position.set(0,1.32,-.215);back.rotation.y=Math.PI;overlay.add(back)}
+ // escudo original no peito (coords locais do molde, overlay ja escalado)
  if(escudoMesh){overlay.remove(escudoMesh);escudoMesh=null}
  const t=team();if(t&&t.escudo&&state.time!=='Personalizado'){new THREE.TextureLoader().load('data:image/jpeg;base64,'+window.ZAC_ASSETS[t.escudo],tex=>{tex.colorSpace=THREE.SRGBColorSpace;
   escudoMesh=new THREE.Mesh(new THREE.CircleGeometry(.055,32),new THREE.MeshBasicMaterial({map:tex,transparent:true}));
-  const w=.82+(state.massa/100)*.45;escudoMesh.position.set(-.09*w,1.34*(state.altura/baseHeight),.20*w);overlay.add(escudoMesh)})}
+  escudoMesh.position.set(-.09,1.34,.205);overlay.add(escudoMesh)})}
 }
 async function loadBase(){ $('loading').classList.remove('hidden');
  if(model){scene.remove(model);model=null}
@@ -130,7 +211,7 @@ async function loadBase(){ $('loading').classList.remove('hidden');
   if(o.isBone)bones[o.name]=o});
  baseHeight=1.83;model.position.y=.03;
  scene.add(model);$('loading').classList.add('hidden');applyLook()}
-function updateHUD(){$('hud-name').textContent=state.nome||'Atleta Sem Nome';$('hud-meta').textContent=`${teamName()} • ${state.posicao} • #${state.numero} • ${BASES.find(b=>b.id===state.base).nome}`;$('hud-height').textContent=state.altura.toFixed(2)+'m';
+function updateHUD(){$('hud-name').textContent=state.nome||'Atleta Sem Nome';$('hud-meta').textContent=`${teamName()} • ${state.posicao} • #${state.numero} • ${BASES.find(b=>b.id===state.base).nome}`;$('hud-height').textContent=state.altura.toFixed(2)+'m';$('hud-ovr').textContent=overall();
  const t=team(),img=$('hud-escudo');if(t&&t.escudo&&state.time!=='Personalizado'){img.src='data:image/jpeg;base64,'+window.ZAC_ASSETS[t.escudo];img.classList.remove('hidden')}else img.classList.add('hidden');
  const j=$('json-preview');if(j)j.textContent=JSON.stringify(payload(),null,2)}
 // UI
@@ -139,6 +220,19 @@ function renderTabs(){$('tabs').innerHTML=TABS.map(([id,n])=>`<button data-tab="
  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()})}
 const chips=(key,opts)=>`<div class="flex flex-wrap gap-2">${opts.map(([v,n])=>`<button class="chip ${state[key]===v?'on':''}" data-set="${key}:${v}">${n}</button>`).join('')}</div>`;
 const swatches=(key,cols)=>`<div class="flex flex-wrap gap-2 items-center">${cols.map(c=>`<button class="sw ${state[key]===c?'on':''}" style="background:${c}" data-set="${key}:${c}" aria-label="${c}"></button>`).join('')}<input type="color" value="${state[key]}" data-color="${key}" class="w-10 h-10 bg-transparent cursor-pointer"></div>`;
+function radarSVG(a){const ks=['ataque','defesa','levantamento','bloqueio'],cx=110,cy=100,R=68,ang=[-Math.PI/2,0,Math.PI/2,Math.PI];
+ const pts=ks.map((k,i)=>`${cx+Math.cos(ang[i])*R*(a[k]||0)/5},${cy+Math.sin(ang[i])*R*(a[k]||0)/5}`).join(' ');
+ const grid=[1,2,3,4,5].map(l=>`<polygon points="${ang.map(x=>`${cx+Math.cos(x)*R*l/5},${cy+Math.sin(x)*R*l/5}`).join(' ')}" fill="none" stroke="#334155"/>`).join('');
+ return `<svg viewBox="0 0 220 205" class="w-full max-w-[240px] mx-auto">${grid}<polygon points="${pts}" fill="rgba(16,185,129,.3)" stroke="#10b981" stroke-width="2.5"/>
+ <text x="110" y="18" fill="#cbd5e1" font-size="11" text-anchor="middle">ATA ${a.ataque||0}</text><text x="192" y="104" fill="#cbd5e1" font-size="11">DEF ${a.defesa||0}</text>
+ <text x="110" y="198" fill="#cbd5e1" font-size="11" text-anchor="middle">LEV ${a.levantamento||0}</text><text x="4" y="104" fill="#cbd5e1" font-size="11">BLO ${a.bloqueio||0}</text></svg>`}
+function compareHTML(a,b){if(!a||!b)return '<p class="text-xs text-slate-400">Escolha dois personagens salvos.</p>';
+ const row=(n,x,y)=>`<div class="grid grid-cols-3 gap-2 py-1 border-b border-slate-800"><span class="text-slate-400">${n}</span><b>${x??'-'}</b><b>${y??'-'}</b></div>`;
+ return `<div class="grid grid-cols-3 gap-2 font-black"><span></span><span>${a.nome}</span><span>${b.nome}</span></div>`+
+ row('Overall',a.overall,b.overall)+row('Posição',a.posicao,b.posicao)+row('Altura',a.altura_m+'m',b.altura_m+'m')+
+ ['ataque','defesa','levantamento','bloqueio'].map(k=>row(k,(a.atributos||{})[k],(b.atributos||{})[k])).join('')+
+ `<div class="grid grid-cols-2">${radarSVG(a.atributos||{})}${radarSVG(b.atributos||{})}</div>`}
+function importCode(){return btoa(unescape(encodeURIComponent(JSON.stringify(payload()))))}
 function render(){renderTabs();const p=$('panel');
  if(tab==='identidade'){p.innerHTML=`
  <div><label>Base do personagem — compare e escolha (nenhuma excluída)</label><div class="space-y-2">${BASES.map(b=>`<button class="basecard ${state.base===b.id?'on':''}" data-base="${b.id}"><span class="font-black text-sm">${b.nome}</span><span class="block text-xs text-slate-400 mt-1">${b.desc}</span></button>`).join('')}</div></div>
@@ -150,7 +244,16 @@ function render(){renderTabs();const p=$('panel');
  <div><label>Cor secundária</label><input type="color" id="f-cor2" value="${state.cor2}" class="w-full h-11 bg-slate-800 rounded-xl cursor-pointer"></div>
  <div><label>Camisa nº</label><input type="number" id="f-num" min="1" max="99" value="${state.numero}"></div></div>
  <div class="bg-slate-800/50 border border-slate-700/70 rounded-2xl p-4"><div class="flex justify-between"><label>Altura</label><b class="text-emerald-400">${state.altura.toFixed(2)} m</b></div>
- <input type="range" id="f-altura" min="1.50" max="2.20" step="0.01" value="${state.altura}"><div class="flex justify-between text-[11px] text-slate-500"><span>1.50m</span><span>1.85m</span><span>2.20m</span></div></div>`;
+ <input type="range" id="f-altura" min="1.50" max="2.20" step="0.01" value="${state.altura}"><div class="flex justify-between text-[11px] text-slate-500"><span>1.50m</span><span>1.85m</span><span>2.20m</span></div></div>
+ <div><label>Uniforme</label>${chips('uniforme',[['casa','Casa'],['fora','Fora'],['libero','Líbero']])}</div>
+ <div class="grid sm:grid-cols-2 gap-3"><div><label>Apelido</label><input type="text" id="f-apelido" value="${state.apelido.replace(/"/g,'&quot;')}" placeholder="Ex: Zazack"></div>
+ <div><label>Clube anterior</label><input type="text" id="f-clube" value="${state.clubeAnterior.replace(/"/g,'&quot;')}"></div></div>
+ <div><label>Frase do narrador</label><input type="text" id="f-frase" value="${state.frase.replace(/"/g,'&quot;')}" placeholder="Ex: Pega lá!"></div>
+ <div><label>Histórico</label><input type="text" id="f-hist" value="${state.historico.replace(/"/g,'&quot;')}" placeholder="Títulos, temporadas..."></div>
+ <div><label>Mão dominante</label>${chips('mao',[['direita','Direita'],['esquerda','Esquerda']])}</div>
+ <div class="grid grid-cols-2 gap-3"><div><label>Alcance (m)</label><input type="number" step="0.01" id="f-alcance" value="${state.alcance}"></div>
+ <div><label>Salto / ataque (m)</label><input type="number" step="0.01" id="f-salto" value="${state.salto}"></div></div>
+ <button id="btn-random-sims" class="w-full bg-emerald-500 text-slate-950 font-black py-3 rounded-xl">Randomizar estilo Sims</button>`;
   document.querySelectorAll('[data-base]').forEach(b=>b.onclick=async()=>{state.base=b.dataset.base;render();await loadBase();toast('Base: '+BASES.find(x=>x.id===state.base).nome)});
   $('f-nome').oninput=e=>{state.nome=e.target.value;updateHUD()};
   $('f-time').onchange=e=>{state.time=e.target.value;const t=team();if(t){state.cor1=t.cor;state.cor2=t.cor2}render();applyLook()};
@@ -158,7 +261,22 @@ function render(){renderTabs();const p=$('panel');
   const cu=$('f-custom');if(cu)cu.oninput=e=>{state.customTime=e.target.value;updateHUD()};
   $('f-cor1').oninput=e=>{state.cor1=e.target.value;applyLook()};$('f-cor2').oninput=e=>{state.cor2=e.target.value;applyLook()};
   $('f-num').oninput=e=>{state.numero=Math.max(1,Math.min(99,+e.target.value||1));applyLook()};
-  $('f-altura').oninput=e=>{state.altura=+e.target.value;applyLook();render()};}
+  $('f-altura').oninput=e=>{state.altura=+e.target.value;applyLook();render()};
+  for(const[id,k]of[['f-apelido','apelido'],['f-clube','clubeAnterior'],['f-frase','frase'],['f-hist','historico']])$(id).oninput=e=>state[k]=e.target.value;
+  $('f-alcance').oninput=e=>state.alcance=+e.target.value;$('f-salto').oninput=e=>state.salto=+e.target.value;
+  $('btn-random-sims').onclick=()=>{const pick=a=>a[Math.floor(Math.random()*a.length)],t=pick(TEAMS);
+   state.nome=pick(['Lucas','Gabriel','Rafael','Thiago','Pedro','João','Matheus','Felipe','Bruno','Caio'])+' '+pick(['Silva','Costa','Santos','Oliveira','Souza','Lima','Rocha','Almeida']);
+   state.time=t.nome;state.cor1=t.cor;state.cor2=t.cor2;state.posicao=pick(['Ponteiro','Oposto','Central','Levantador','Líbero']);state.numero=1+Math.floor(Math.random()*99);
+   state.altura=+(1.6+Math.random()*.55).toFixed(2);state.corpo=pick(['magro','atletico','musculoso','gordo']);state.massa=15+Math.random()*80|0;state.musculo=15+Math.random()*85|0;
+   state.pele=pick(['#ffe0bd','#f1c27d','#e0ac69','#c68642','#8d5524','#5c3836']);state.olhos=pick(['#3b2314','#6b4423','#2e5e4e','#2563eb','#64748b']);
+   state.cabelo=pick(['curto','social','degrade','ondulado','cacheado','black-power','longo','moicano','coque','careca']);
+   state.cabeloCor=pick(['#111111','#3b2314','#6b4423','#a16207','#d6c48f','#7c2d12']);state.barba=pick(['nenhuma','bigode','cavanhaque','barba-curta','barba-cheia','costeleta']);
+   state.expressao=pick(['neutro','sorrindo','rindo','triste','bravo']);state.uniforme=pick(['casa','fora','libero']);
+   state.faixa=pick(['nenhuma','time','branca']);state.oculos=pick(['nenhum','grau','escuro']);state.tatuagem=pick(['nenhuma','braco','pescoco','perna']);
+   state.manguito=pick(['nenhum','time','branco']);state.brinco=pick(['nenhum','ponto','argola']);state.mao=pick(['direita','esquerda']);
+   Object.keys(state.atributos).forEach(k=>state.atributos[k]=0);let left=15;const ks=Object.keys(state.atributos);
+   while(left){const k=ks[Math.floor(Math.random()*4)];if(state.atributos[k]<5){state.atributos[k]++;left--}}
+   render();applyLook();toast('Personagem randomizado estilo Sims')};}
  if(tab==='aparencia'){p.innerHTML=`
  <div><label>Tipo de corpo</label>${chips('corpo',[['magro','Magro'],['atletico','Atlético'],['musculoso','Musculoso'],['gordo','Gordo']])}</div>
  <div class="bg-slate-800/50 border border-slate-700/70 rounded-2xl p-4 space-y-4">
@@ -168,7 +286,17 @@ function render(){renderTabs();const p=$('panel');
  <div><label>Cor dos olhos</label>${swatches('olhos',['#3b2314','#6b4423','#2e5e4e','#2563eb','#38bdf8','#64748b','#111827'])}</div>
  <div><label>Tipo de cabelo</label>${chips('cabelo',[['careca','Careca'],['curto','Curto'],['social','Social'],['degrade','Degradê'],['ondulado','Ondulado'],['cacheado','Cacheado'],['black-power','Black power'],['longo','Longo'],['moicano','Moicano'],['coque','Coque']])}</div>
  <div><label>Cor do cabelo</label>${swatches('cabeloCor',['#111111','#1e1b18','#3b2314','#6b4423','#a16207','#d6c48f','#9ca3af','#7c2d12','#dc2626','#2563eb','#10b981'])}</div>
+ <div><label>Expressão do rosto</label>${chips('expressao',[['neutro','Neutro'],['sorrindo','Sorrindo'],['rindo','Rindo'],['triste','Triste'],['bravo','Bravo']])}</div>
  <div><label>Barba / bigode / cavanhaque</label>${chips('barba',[['nenhuma','Sem barba'],['bigode','Bigode'],['cavanhaque','Cavanhaque'],['barba-curta','Barba curta'],['barba-cheia','Barba cheia'],['barba-longa','Barba longa'],['costeleta','Costeleta']])}</div>
+ <div class="grid grid-cols-2 gap-3"><div><label>Cor do tênis</label><input type="color" value="${state.tenisCor}" data-color="tenisCor" class="w-full h-11 bg-slate-800 rounded-xl cursor-pointer"></div>
+ <div><label>Cor da joelheira</label><input type="color" value="${state.joelheiraCor}" data-color="joelheiraCor" class="w-full h-11 bg-slate-800 rounded-xl cursor-pointer"></div></div>
+ <div><label>Manguito</label>${chips('manguito',[['nenhum','Sem'],['time','Cor do time'],['branco','Branco']])}</div>
+ <div><label>Faixa na cabeça</label>${chips('faixa',[['nenhuma','Sem'],['time','Cor do time'],['branca','Branca']])}</div>
+ <div><label>Tatuagem</label>${chips('tatuagem',[['nenhuma','Sem'],['braco','Braço'],['pescoco','Pescoço'],['perna','Perna']])}</div>
+ <div><label>Óculos</label>${chips('oculos',[['nenhum','Sem'],['grau','Grau'],['escuro','Escuro']])}</div>
+ <div><label>Brinco</label>${chips('brinco',[['nenhum','Sem'],['ponto','Ponto'],['argola','Argola']])}</div>
+ <div><label>Animação no preview</label>${chips('animacao',[['parado','Parado'],['saque','Saque'],['ataque','Ataque'],['bloqueio','Bloqueio'],['comemoracao','Comemoração']])}</div>
+ <div><label>Comemoração</label>${chips('comemoracao',[['punho','Punho'],['bracos','Braços p/ cima'],['danca','Dancinha']])}</div>
  <button id="btn-random-look" class="w-full bg-slate-700 hover:bg-slate-600 font-bold py-3 rounded-xl">Sortear aparência</button>`;
   $('f-massa').oninput=e=>{state.massa=+e.target.value;applyLook();render()};
   $('f-musculo').oninput=e=>{state.musculo=+e.target.value;applyLook();render()};
@@ -183,6 +311,8 @@ function render(){renderTabs();const p=$('panel');
   ${meta.map(([k,n,c])=>`<div class="bg-slate-800/60 border border-slate-700/70 rounded-2xl p-3.5"><div class="flex justify-between items-center"><b>${n}</b><div class="flex items-center gap-2">
   <button class="chip" data-attr="${k}:-1">−</button><b class="w-12 text-center">${state.atributos[k]} / 5</b><button class="chip" data-attr="${k}:1">+</button></div></div>
   <div class="h-2.5 bg-slate-950 rounded-full mt-2 overflow-hidden"><div class="h-full" style="width:${state.atributos[k]*20}%;background:${c}"></div></div></div>`).join('')}
+  <div class="bg-slate-950/60 border border-slate-800 rounded-2xl p-4 text-center"><div class="text-[11px] uppercase tracking-widest text-slate-400 font-bold">Overall</div>
+  <div class="text-4xl font-black text-emerald-400">${overall()}</div>${radarSVG(state.atributos)}</div>
   <p class="text-xs text-slate-400">15 pontos no total, máximo 5 por atributo — igual à base que você mandou.</p>`;
   document.querySelectorAll('[data-attr]').forEach(b=>b.onclick=()=>{const[k,d]=b.dataset.attr.split(':');const nv=state.atributos[k]+ +d;
    if(nv<0||nv>5)return;if(+d>0&&used>=15)return;state.atributos[k]=nv;render();updateHUD()});
@@ -190,17 +320,50 @@ function render(){renderTabs();const p=$('panel');
   $('btn-rand-attr').onclick=()=>{Object.keys(state.atributos).forEach(k=>state.atributos[k]=0);let left=15;const ks=Object.keys(state.atributos);
    while(left){const k=ks[Math.floor(Math.random()*4)];if(state.atributos[k]<5){state.atributos[k]++;left--}}render()};}
  if(tab==='salvos'){const saved=cloudCache||[];if(!cloudCache){cloudList().then(()=>{if(tab==='salvos')render()})}
+  if(!window.__social){window.__social={likes:{},comments:{}};fetch(API.replace('personagens_publicos','social')+'.json').then(r=>r.json()).then(d=>{window.__social=d||{likes:{},comments:{}};if(tab==='salvos')render()}).catch(()=>{})}
+  const soc=window.__social||{likes:{},comments:{}},code=importCode();
+  const sexteto=JSON.parse(localStorage.getItem('zacvolei_sexteto')||'{}');
+  const opts=sel=>`<option value="">— escolher —</option>`+saved.map((x,i)=>`<option value="${i}" ${String(sel)===String(i)?'selected':''}>${x.nome} (${x.posicao})</option>`).join('');
   p.innerHTML=`<div class="bg-slate-800/50 border border-slate-700/70 rounded-2xl p-3.5"><label>JSON para importar no jogo</label>
-  <pre id="json-preview" class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-[11px] text-emerald-300 overflow-x-auto max-h-52"></pre></div>
+  <pre id="json-preview" class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-[11px] text-emerald-300 overflow-x-auto max-h-52"></pre>
+  <div class="flex gap-3 items-center mt-3"><img alt="QR para importar no jogo" class="w-28 h-28 rounded-xl bg-white p-1" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(location.origin+location.pathname+'#codigo='+code.slice(0,900))}">
+  <div class="flex-1"><b class="text-sm">QR / código p/ importar no jogo</b><p class="text-xs text-slate-400 my-1">Aponte a câmera ou copie o código e importe no ZacVolei Gamer.</p>
+  <button id="btn-code" class="chip">Copiar código</button></div></div></div>
   <div class="grid grid-cols-2 gap-2"><button id="btn-copy" class="chip py-3">Copiar JSON</button><button id="btn-import" class="chip py-3">Importar JSON</button></div>
   <div><label>Galeria pública salva no site (${saved.length}) ${cloudCache?'':'— carregando…'} ${cloudError?'— erro: '+cloudError:''}</label><div class="space-y-2">
-  ${saved.length?saved.map((s,i)=>`<div class="flex items-center gap-3 bg-slate-800/60 border border-slate-700 rounded-2xl p-3"><div class="flex-1 min-w-0"><b class="block truncate">${s.nome}</b><span class="text-xs text-slate-400">${s.time} • ${s.posicao} • #${s.numero} • ${s.altura_m}m</span></div>
-  <button class="chip" data-load="${i}">Carregar</button><button class="chip" data-del="${i}">Excluir</button></div>`).join(''):'<p class="text-sm text-slate-400">Nenhum ainda. Monte o atleta e toque em Salvar no site.</p>'}
-  </div></div>`;
+  ${saved.length?saved.map((x,i)=>{const tm=TEAMS.find(t=>t.nome===x.time),likes=Object.keys((soc.likes||{})[x._key]||{}).length,
+    comments=Object.values((soc.comments||{})[x._key]||{});
+    return `<div class="bg-slate-800/60 border border-slate-700 rounded-2xl p-3">
+    <div class="flex items-center gap-3">${tm&&tm.escudo?`<img src="data:image/jpeg;base64,${window.ZAC_ASSETS[tm.escudo]}" class="w-10 h-10 rounded-full object-cover">`:''}
+    <div class="flex-1 min-w-0"><b class="block truncate">${x.nome}${x.apelido?' “'+x.apelido+'”':''}</b><span class="text-xs text-slate-400">${x.time} • ${x.posicao} • #${x.numero} • ${x.altura_m}m • OVR ${x.overall||'-'}</span></div>
+    <button class="chip" data-load="${i}">Carregar</button><button class="chip" data-del="${i}">Excluir</button></div>
+    <div class="flex gap-2 mt-2 items-center"><button class="chip" data-like="${i}">Curtir (${likes})</button>
+    <input type="text" placeholder="Comentar..." data-comment-input="${i}" class="flex-1"><button class="chip" data-comment="${i}">Enviar</button></div>
+    ${comments.length?`<div class="text-xs text-slate-300 mt-2 space-y-1">${comments.slice(-5).map(c=>`<div><b>${c.autor||'Anônimo'}:</b> ${c.texto}</div>`).join('')}</div>`:''}
+    </div>`}).join(''):'<p class="text-sm text-slate-400">Nenhum ainda. Monte o atleta e toque em Salvar no site.</p>'}
+  </div></div>
+  <div class="bg-slate-800/50 border border-slate-700/70 rounded-2xl p-3.5"><label>Time dos sonhos — sexteto</label>
+  <div class="grid grid-cols-2 gap-2">${['Levantador','Oposto','Ponteiro 1','Ponteiro 2','Central 1','Central 2'].map((pos,i)=>
+   `<div><span class="text-xs text-slate-400">${pos}</span><select data-sexteto="${i}" class="w-full">${opts(sexteto[i])}</select></div>`).join('')}</div>
+  <p class="text-xs text-slate-400 mt-2">${Object.values(sexteto).filter(v=>saved[v]).map(v=>saved[v].nome).join(' • ')||'Escolha jogadores salvos para montar o sexteto.'}</p></div>
+  <div class="bg-slate-800/50 border border-slate-700/70 rounded-2xl p-3.5"><label>Comparar dois personagens</label>
+  <div class="grid grid-cols-2 gap-2"><select id="cmp-a">${opts(window.__cmpA)}</select><select id="cmp-b">${opts(window.__cmpB)}</select></div>
+  <div id="cmp-out" class="mt-2 text-sm">${compareHTML(saved[window.__cmpA],saved[window.__cmpB])}</div></div>`;
   $('btn-copy').onclick=async()=>{await navigator.clipboard.writeText(JSON.stringify(payload(),null,2));toast('JSON copiado')};
+  $('btn-code').onclick=async()=>{await navigator.clipboard.writeText(code);toast('Código de importação copiado')};
   $('btn-import').onclick=()=>$('file-import').click();
-  document.querySelectorAll('[data-load]').forEach(b=>b.onclick=async()=>{const s=saved[+b.dataset.load];applySaved(s);tab='identidade';render();await loadBase();toast('Carregado: '+s.nome)});
-  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{const s=saved[+b.dataset.del];if(s.dono_hash!==await sha(ownerToken())){toast('Só quem salvou neste aparelho pode excluir');return}await fetch(API+'/'+encodeURIComponent(s._key)+'.json',{method:'DELETE'});cloudCache=null;render();toast('Excluído do site')});}
+  document.querySelectorAll('[data-load]').forEach(b=>b.onclick=async()=>{const x=saved[+b.dataset.load];applySaved(x);tab='identidade';render();await loadBase();toast('Carregado: '+x.nome)});
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{const x=saved[+b.dataset.del];if(x.dono_hash!==await sha(ownerToken())){toast('Só quem salvou neste aparelho pode excluir');return}await fetch(API+'/'+encodeURIComponent(x._key)+'.json',{method:'DELETE'});cloudCache=null;render();toast('Excluído do site')});
+  document.querySelectorAll('[data-like]').forEach(b=>b.onclick=async()=>{const x=saved[+b.dataset.like],me=(await sha(ownerToken())).slice(0,12);
+   await fetch(API.replace('personagens_publicos','social')+'/likes/'+encodeURIComponent(x._key)+'/'+me+'.json',{method:'PUT',body:'true'});
+   window.__social=null;render();toast('Curtiu '+x.nome)});
+  document.querySelectorAll('[data-comment]').forEach(b=>b.onclick=async()=>{const i=+b.dataset.comment,x=saved[i],
+   inp=document.querySelector(`[data-comment-input="${i}"]`),texto=inp.value.trim();if(!texto)return;
+   await fetch(API.replace('personagens_publicos','social')+'/comments/'+encodeURIComponent(x._key)+'.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({autor:state.nome,texto,em:new Date().toISOString()})});
+   window.__social=null;render();toast('Comentário enviado')});
+  document.querySelectorAll('[data-sexteto]').forEach(sel=>sel.onchange=e=>{const sx=JSON.parse(localStorage.getItem('zacvolei_sexteto')||'{}');
+   sx[e.target.dataset.sexteto]=e.target.value;localStorage.setItem('zacvolei_sexteto',JSON.stringify(sx));render()});
+  $('cmp-a').onchange=e=>{window.__cmpA=e.target.value;render()};$('cmp-b').onchange=e=>{window.__cmpB=e.target.value;render()};}
  document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{const[k,v]=b.dataset.set.split(':');state[k]=v;
   if(k==='corpo'){const preset={magro:[22,35],atletico:[48,58],musculoso:[62,92],gordo:[92,38]}[v];state.massa=preset[0];state.musculo=preset[1]}
   render();applyLook()});
@@ -209,18 +372,34 @@ function render(){renderTabs();const p=$('panel');
 function applySaved(s){state.nome=s.nome;state.time=TEAMS.some(t=>t.nome===s.time)?s.time:'Personalizado';state.customTime=state.time==='Personalizado'?s.time:'';
  state.posicao=s.posicao;state.numero=s.numero;state.altura=s.altura_m;state.cor1=s.cor_primaria;state.cor2=s.cor_secundaria;state.base=s.base_modelo||'v3';
  if(s.corpo){state.corpo=s.corpo.tipo;state.massa=s.corpo.massa;state.musculo=s.corpo.musculo}
- if(s.aparencia){state.pele=s.aparencia.pele;state.olhos=s.aparencia.olhos;state.cabeloCor=s.aparencia.cabelo_cor;state.cabelo=s.aparencia.cabelo_tipo;state.barba=s.aparencia.barba_tipo}
- state.atributos={...s.atributos}}
+ if(s.aparencia){state.pele=s.aparencia.pele;state.olhos=s.aparencia.olhos;state.cabeloCor=s.aparencia.cabelo_cor;state.cabelo=s.aparencia.cabelo_tipo;state.barba=s.aparencia.barba_tipo;state.expressao=s.aparencia.expressao||'sorrindo'}
+ state.atributos={...s.atributos};state.uniforme=s.uniforme||'casa';state.apelido=s.apelido||'';state.frase=s.frase_narrador||'';
+ state.clubeAnterior=s.clube_anterior||'';state.historico=s.historico||'';state.mao=s.mao_dominante||'direita';
+ state.alcance=s.alcance_m||2.35;state.salto=s.salto_m||3.05;state.comemoracao=s.comemoracao||'punho';
+ if(s.acessorios){state.tenisCor=s.acessorios.tenis_cor||state.tenisCor;state.joelheiraCor=s.acessorios.joelheira_cor||state.joelheiraCor;
+ state.manguito=s.acessorios.manguito||'nenhum';state.faixa=s.acessorios.faixa||'nenhuma';state.tatuagem=s.acessorios.tatuagem||'nenhuma';
+ state.oculos=s.acessorios.oculos||'nenhum';state.brinco=s.acessorios.brinco||'nenhum'}}
 $('btn-save').onclick=async()=>{const p=payload();toast('Salvando no site…');try{await cloudSave(p);const saved=JSON.parse(localStorage.getItem('zacvolei_personagens')||'[]');const i=saved.findIndex(s=>s.id===p.id);if(i>=0)saved[i]=p;else saved.push(p);localStorage.setItem('zacvolei_personagens',JSON.stringify(saved));toast('Salvo no site: '+p.nome);tab='salvos';render()}catch(e){toast('Erro ao salvar no site: '+e.message)}};
 $('btn-download').onclick=()=>{const p=payload();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:'application/json'}));a.download=p.id+'.json';a.click();toast('JSON baixado: '+p.id+'.json')};
 $('file-import').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{applySaved(JSON.parse(await f.text()));tab='identidade';render();await loadBase();toast('Importado')}catch{toast('JSON inválido')}};
-$('btn-cam').onclick=()=>{camera.position.set(0,1.45,4.7);controls.target.set(0,.95,0)};
-$('btn-face').onclick=()=>{camera.position.set(0,1.72,1.15);controls.target.set(0,1.62,0)};
+$('btn-cam').onclick=()=>{window.__faceZoom=false;camera.position.set(0,1.45,4.7);controls.target.set(0,.95,0);controls.update()};
+$('btn-face').onclick=()=>{window.__faceZoom=true;camera.position.set(.06,1.7,1.02);controls.target.set(0,1.6,.06);controls.update()};
 $('btn-rot').onclick=e=>{state.autoRotate=!state.autoRotate;controls.autoRotate=state.autoRotate;e.target.textContent='Auto-girar: '+(state.autoRotate?'ON':'OFF')};
-function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;camera.aspect=w/h;if(camera.aspect<1&&camera.position.length()<5.5)camera.position.setLength(6.4);camera.updateProjectionMatrix();renderer.setSize(w,h)}
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;camera.aspect=w/h;if(camera.aspect<1&&camera.position.length()<5.5&&!window.__faceZoom)camera.position.setLength(6.4);camera.updateProjectionMatrix();renderer.setSize(w,h)}
 addEventListener('resize',resize);
 const clock=new THREE.Clock();
 (function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();ball.rotation.y+=.006;ball.position.y=.145+Math.abs(Math.sin(t*2))*.03;
- if(model)model.rotation.y=Math.sin(t*.5)*.04;controls.update();renderer.render(scene,camera)})();
-render();resize();addEventListener('load',resize);setTimeout(resize,300);loadBase().then(()=>resize()).catch(e=>{$('loading').textContent='Erro ao carregar molde: '+e.message});
+ if(model){model.rotation.y=Math.sin(t*.5)*.04;overlay.rotation.y=model.rotation.y;
+  const A=state.animacao,ph=(t%1.6)/1.6,jump=A==='ataque'||A==='bloqueio'?Math.sin(ph*Math.PI)*.34:A==='saque'?Math.sin(ph*Math.PI)*.12:0;
+  model.position.y=.03+jump;overlay.position.y=.03+jump;
+  const armL=bones['upper_arm.L'],armR=bones['upper_arm.R'],dom=state.mao==='esquerda'?armL:armR,oth=state.mao==='esquerda'?armR:armL;
+  if(armL&&armR){armL.rotation.set(0,0,0);armR.rotation.set(0,0,0);
+   if(A==='saque'){dom.rotation.z=(state.mao==='esquerda'?1:-1)*Math.sin(ph*Math.PI)*2.4;ball.position.set(state.mao==='esquerda'?-.45:.45,1.5+Math.sin(ph*Math.PI)*.8,.45)}
+   else if(A==='ataque'){dom.rotation.z=(state.mao==='esquerda'?1:-1)*(2.6-Math.sin(ph*Math.PI)*1.8);oth.rotation.z=(state.mao==='esquerda'?-1:1)*.7;ball.position.set(0,2.25-Math.sin(ph*Math.PI)*.5,.55)}
+   else if(A==='bloqueio'){armL.rotation.z=2.75;armR.rotation.z=-2.75;ball.position.set(0,2.35,.55)}
+   else if(A==='comemoracao'||state.comemoracao){const c=state.comemoracao;if(c==='punho')dom.rotation.z=(state.mao==='esquerda'?1:-1)*(2.4+Math.sin(t*8)*.25);
+    if(c==='bracos'){armL.rotation.z=2.7+Math.sin(t*6)*.2;armR.rotation.z=-2.7-Math.sin(t*6)*.2}
+    if(c==='danca'){model.rotation.y=Math.sin(t*5)*.45;overlay.rotation.y=model.rotation.y;armL.rotation.z=1.4+Math.sin(t*7);armR.rotation.z=-1.4-Math.sin(t*7)}}}
+  if(A==='parado')ball.position.set(.55,.145+Math.abs(Math.sin(t*2))*.03,.25)}controls.update();renderer.render(scene,camera)})();
+const q=new URLSearchParams(location.search);if(q.get('cabelo'))state.cabelo=q.get('cabelo');if(q.get('expressao'))state.expressao=q.get('expressao');if(q.get('barba'))state.barba=q.get('barba');if(q.get('tab'))tab=q.get('tab');if(q.get('animacao'))state.animacao=q.get('animacao');if(q.get('oculos'))state.oculos=q.get('oculos');if(q.get('faixa'))state.faixa=q.get('faixa');render();resize();addEventListener('load',resize);setTimeout(resize,300);loadBase().then(()=>{resize();if(q.get('zoom')==='rosto')$('btn-face').click()}).catch(e=>{$('loading').textContent='Erro ao carregar molde: '+e.message});
 </script></body></html>
