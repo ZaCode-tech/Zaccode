@@ -1,0 +1,222 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Criador de Atletas 3D — ZacVolei</title>
+<script src="assets/vendor/tailwind.js"></script>
+
+<style>*{box-sizing:border-box}html,body{margin:0;background:#090d16;color:#f1f5f9;font-family:Inter,sans-serif;overflow-x:hidden}
+.scroll::-webkit-scrollbar{width:6px}.scroll::-webkit-scrollbar-thumb{background:#334155;border-radius:99px}
+input[type=range]{-webkit-appearance:none;height:8px;border-radius:99px;background:#1e293b;width:100%}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#10b981;border:3px solid #ecfdf5;cursor:pointer}
+.chip{padding:.45rem .7rem;border-radius:.8rem;background:#1e293b;border:1px solid #334155;font-size:.78rem;font-weight:700;cursor:pointer}
+.chip.on{background:#10b981;color:#022c22;border-color:#10b981}.sw{width:34px;height:34px;border-radius:50%;border:3px solid #334155;cursor:pointer}.sw.on{border-color:#fff;transform:scale(1.12)}
+.basecard{border:2px solid #334155;border-radius:1rem;padding:.7rem;background:#0f172a;cursor:pointer;text-align:left;width:100%}.basecard.on{border-color:#10b981;background:#052e22}
+select,input[type=text],input[type=number]{width:100%;background:#1e293bcc;border:1px solid #334155;border-radius:.8rem;padding:.65rem .8rem;color:#fff}
+label{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;display:block;margin-bottom:.35rem}
+</style></head><body>
+<div class="flex flex-col lg:flex-row w-full min-h-screen lg:h-screen lg:overflow-hidden">
+<section class="relative w-full lg:w-[58%] h-[54vh] min-h-[400px] lg:h-full overflow-hidden select-none" style="background:radial-gradient(ellipse at 50% 30%,#123524,#090d16 65%)">
+<div id="stage3d" class="w-full h-full cursor-grab active:cursor-grabbing"></div>
+<div class="pointer-events-none absolute top-4 left-4 right-4 flex items-start justify-between gap-3">
+<div class="bg-slate-900/80 backdrop-blur border border-slate-700/60 rounded-2xl px-4 py-2.5 flex items-center gap-3">
+<img id="hud-escudo" alt="Escudo do time" class="w-11 h-11 rounded-full object-cover hidden">
+<div><h1 class="text-sm sm:text-base font-black">ZacVolei <span class="text-emerald-400">3D Creator</span></h1>
+<p id="hud-name" class="text-xs font-semibold">Gabriel Costa</p><p id="hud-meta" class="text-[11px] text-slate-400"></p></div></div>
+<div class="bg-slate-900/80 backdrop-blur border border-emerald-500/40 rounded-2xl px-4 py-2.5 text-right"><span class="block text-[10px] uppercase tracking-widest text-emerald-400 font-bold">Altura</span><span id="hud-height" class="text-xl font-black">1.85m</span></div></div>
+<div id="loading" class="absolute inset-0 grid place-items-center text-emerald-300 font-bold">Carregando molde do jogo…</div>
+<div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 bg-slate-900/85 backdrop-blur border border-slate-700/60 rounded-full px-3 py-1.5 whitespace-nowrap">
+<button id="btn-cam" class="text-xs font-semibold px-2 py-1">Resetar câmera</button><span class="w-px bg-slate-700"></span>
+<button id="btn-rot" class="text-xs font-semibold text-emerald-400 px-2 py-1">Auto-girar: ON</button><span class="w-px bg-slate-700"></span>
+<button id="btn-face" class="text-xs font-semibold px-2 py-1">Zoom rosto</button></div>
+</section>
+<aside class="w-full lg:w-[42%] lg:h-full bg-slate-900 border-t lg:border-t-0 lg:border-l border-slate-800 flex flex-col">
+<div class="grid grid-cols-4 gap-1 p-2.5 bg-slate-950/70 border-b border-slate-800 shrink-0" id="tabs"></div>
+<div class="flex-1 overflow-y-auto scroll p-4 sm:p-5 space-y-5" id="panel"></div>
+<div class="p-3 border-t border-slate-800 grid grid-cols-2 gap-2 shrink-0">
+<button id="btn-save" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-3 rounded-xl">Salvar personagem</button>
+<button id="btn-download" class="bg-slate-700 hover:bg-slate-600 font-bold py-3 rounded-xl">Baixar JSON p/ jogo</button></div>
+</aside></div>
+<div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl px-4 py-3 text-sm font-semibold bg-emerald-950 border border-emerald-500/60 text-emerald-100"></div>
+<input type="file" id="file-import" accept=".json,application/json" class="hidden">
+<script src="assets-data-1.js"></script><script src="assets-data-2.js"></script><script src="assets-data-3.js"></script><script type="importmap">{"imports":{"three":"./assets/vendor/three.module.js","three/addons/":"./assets/vendor/addons/"}}</script>
+<script type="module">
+import * as THREE from 'three';import{OrbitControls}from 'three/addons/controls/OrbitControls.js';import{GLTFLoader}from 'three/addons/loaders/GLTFLoader.js';
+const TEAMS=[{"nome": "EVC Elite Voleibol Clube", "cor": "#3B0F63", "cor2": "#111318", "escudo": "assets/escudos/evc-elite-voleibol-clube.png"}, {"nome": "Duques Vôlei", "cor": "#2A1E5B", "cor2": "#C0C6D1", "escudo": "assets/escudos/duques-volei.png"}, {"nome": "Arena Vôlei Caxias", "cor": "#0B2A5B", "cor2": "#111318", "escudo": "assets/escudos/arena-volei-caxias.jpg"}, {"nome": "BBV Vôlei da Bebê RJ", "cor": "#F2408C", "cor2": "#111318", "escudo": ""}, {"nome": "Supernova", "cor": "#C8102E", "cor2": "#1E6FE8", "escudo": "assets/escudos/supernova.jpg"}, {"nome": "TO BE", "cor": "#FFD21F", "cor2": "#111318", "escudo": "assets/escudos/to-be.jpg"}, {"nome": "LC Vôlei", "cor": "#111318", "cor2": "#D4A017", "escudo": ""}, {"nome": "Casa dos Açores A", "cor": "#111318", "cor2": "#0FA84A", "escudo": "assets/escudos/casa-dos-acores-a.jpg"}, {"nome": "Casa dos Açores B", "cor": "#111318", "cor2": "#0FA84A", "escudo": "assets/escudos/casa-dos-acores-b.jpg"}, {"nome": "Mirandela/BBV", "cor": "#1450A0", "cor2": "#FFFFFF", "escudo": ""}, {"nome": "De Tudo na Ilha", "cor": "#C8102E", "cor2": "#1450A0", "escudo": ""}, {"nome": "Superset A", "cor": "#3B0F63", "cor2": "#D4A017", "escudo": "assets/escudos/superset-a.jpg"}, {"nome": "Superset B", "cor": "#3B0F63", "cor2": "#D4A017", "escudo": "assets/escudos/superset-b.jpg"}, {"nome": "Superset Feminino", "cor": "#3B0F63", "cor2": "#D4A017", "escudo": "assets/escudos/superset-feminino.jpg"}, {"nome": "EJV A", "cor": "#0B4DA2", "cor2": "#0FA84A", "escudo": "assets/escudos/ejv-a.jpg"}, {"nome": "EJV B", "cor": "#0B4DA2", "cor2": "#0FA84A", "escudo": "assets/escudos/ejv-b.jpg"}, {"nome": "Vôlei Iguaçuano", "cor": "#0B4DA2", "cor2": "#F2760A", "escudo": ""}, {"nome": "Afronte Vôlei", "cor": "#111318", "cor2": "#C8102E", "escudo": ""}, {"nome": "Cariocas da Gema A", "cor": "#C8102E", "cor2": "#F2760A", "escudo": "assets/escudos/cariocas-da-gema-a.jpg"}, {"nome": "Cariocas da Gema B", "cor": "#C8102E", "cor2": "#F2760A", "escudo": "assets/escudos/cariocas-da-gema-b.jpg"}, {"nome": "Cariocas da Gema C", "cor": "#C8102E", "cor2": "#F2760A", "escudo": "assets/escudos/cariocas-da-gema-c.jpg"}, {"nome": "Cariocas da Gema D", "cor": "#C8102E", "cor2": "#F2760A", "escudo": "assets/escudos/cariocas-da-gema-d.jpg"}, {"nome": "Cariocas da Gema E", "cor": "#C8102E", "cor2": "#F2760A", "escudo": "assets/escudos/cariocas-da-gema-e.jpg"}, {"nome": "Cariocas da Gema F", "cor": "#C8102E", "cor2": "#F2760A", "escudo": "assets/escudos/cariocas-da-gema-f.jpg"}, {"nome": "Cia do Vôlei", "cor": "#111318", "cor2": "#0FA84A", "escudo": "assets/escudos/cia-do-volei.jpg"}, {"nome": "Leopoldina", "cor": "#4B1E8F", "cor2": "#1E6FE8", "escudo": ""}, {"nome": "Volleyshow RTC", "cor": "#C8102E", "cor2": "#111318", "escudo": "assets/escudos/volleyshow-rtc.jpg"}, {"nome": "Volleyshow CSSE", "cor": "#C8102E", "cor2": "#111318", "escudo": "assets/escudos/volleyshow-csse.jpg"}, {"nome": "Volleyshow Gold", "cor": "#111318", "cor2": "#D4A017", "escudo": "assets/escudos/volleyshow-gold.jpg"}, {"nome": "Volleyshow Niterói", "cor": "#111318", "cor2": "#F2408C", "escudo": "assets/escudos/volleyshow-niteroi.jpg"}, {"nome": "Volleyshow", "cor": "#C8102E", "cor2": "#111318", "escudo": "assets/escudos/volleyshow.jpg"}, {"nome": "Carioca Tigers", "cor": "#0B2A5B", "cor2": "#F2760A", "escudo": "assets/escudos/carioca-tigers.jpg"}, {"nome": "Araribóia Vôlei", "cor": "#4B1E8F", "cor2": "#FFD21F", "escudo": "assets/escudos/arariboia-volei.jpg"}, {"nome": "Araribóia B", "cor": "#4B1E8F", "cor2": "#FFD21F", "escudo": "assets/escudos/arariboia-b.jpg"}, {"nome": "VCA A", "cor": "#111318", "cor2": "#D4A017", "escudo": ""}, {"nome": "VCA B", "cor": "#111318", "cor2": "#D4A017", "escudo": ""}, {"nome": "Revella Barra Mansa", "cor": "#0B4DA2", "cor2": "#FFFFFF", "escudo": "assets/escudos/revella-barra-mansa.jpg"}, {"nome": "APV Angra", "cor": "#0B4DA2", "cor2": "#111318", "escudo": "assets/escudos/apv-angra.jpg"}, {"nome": "União NFC A", "cor": "#111318", "cor2": "#F2408C", "escudo": "assets/escudos/uniao-nfc-a.jpg"}, {"nome": "União NFC B", "cor": "#111318", "cor2": "#F2408C", "escudo": "assets/escudos/uniao-nfc-b.jpg"}, {"nome": "NBV", "cor": "#F2760A", "cor2": "#0B4DA2", "escudo": ""}, {"nome": "NBV B", "cor": "#F2760A", "cor2": "#0B4DA2", "escudo": ""}, {"nome": "Via Vôlei", "cor": "#F2760A", "cor2": "#0B4DA2", "escudo": "assets/escudos/via-volei.jpg"}, {"nome": "Labsports A", "cor": "#C8102E", "cor2": "#111318", "escudo": ""}, {"nome": "Labsports B", "cor": "#C8102E", "cor2": "#111318", "escudo": ""}, {"nome": "Super Vôlei Iguaçu", "cor": "#0B4DA2", "cor2": "#FFFFFF", "escudo": ""}, {"nome": "Super Vôlei Iguaçu B", "cor": "#0B4DA2", "cor2": "#FFFFFF", "escudo": ""}, {"nome": "Saquarema Vôlei Clube", "cor": "#F2760A", "cor2": "#4B1E8F", "escudo": "assets/escudos/saquarema-volei-clube.jpg"}, {"nome": "Old Lions", "cor": "#0B2A5B", "cor2": "#D4A017", "escudo": ""}, {"nome": "Vôlei UERJ", "cor": "#0B4DA2", "cor2": "#FFFFFF", "escudo": "assets/escudos/volei-uerj.jpg"}, {"nome": "Fluminensinho/Flu AC A", "cor": "#C8102E", "cor2": "#0E7A3E", "escudo": ""}, {"nome": "Flu AC B", "cor": "#C8102E", "cor2": "#0E7A3E", "escudo": ""}, {"nome": "Magma Vôlei", "cor": "#C8102E", "cor2": "#0E7A3E", "escudo": ""}, {"nome": "PSK C/1077", "cor": "#F2760A", "cor2": "#111318", "escudo": "assets/escudos/psk-c-1077.jpg"}, {"nome": "PSK Master", "cor": "#F2760A", "cor2": "#111318", "escudo": "assets/escudos/psk-master.jpg"}, {"nome": "PSK River", "cor": "#F2760A", "cor2": "#111318", "escudo": "assets/escudos/psk-river.jpg"}, {"nome": "WA Vôlei", "cor": "#111318", "cor2": "#1E6FE8", "escudo": "assets/escudos/wa-volei.jpg"}, {"nome": "WA/Wave Vôlei B", "cor": "#111318", "cor2": "#1E6FE8", "escudo": "assets/escudos/wa-wave-volei-b.jpg"}, {"nome": "Volleybal Caxias", "cor": "#0B4DA2", "cor2": "#FFD21F", "escudo": ""}, {"nome": "Águias Vôlei", "cor": "#111318", "cor2": "#FFFFFF", "escudo": ""}, {"nome": "Lendários Stonewall", "cor": "#111318", "cor2": "#F2760A", "escudo": "assets/escudos/lendarios-stonewall.jpg"}, {"nome": "Lendários E", "cor": "#111318", "cor2": "#F2760A", "escudo": "assets/escudos/lendarios-e.jpg"}, {"nome": "Lendários F", "cor": "#111318", "cor2": "#F2760A", "escudo": "assets/escudos/lendarios-f.jpg"}, {"nome": "Lendárias Ferro's Bar", "cor": "#111318", "cor2": "#F2760A", "escudo": "assets/escudos/lendarias-ferro-s-bar.jpg"}, {"nome": "BSV Red", "cor": "#C8102E", "cor2": "#FFFFFF", "escudo": "assets/escudos/bsv-red.jpg"}, {"nome": "BSV Black", "cor": "#111318", "cor2": "#FFFFFF", "escudo": "assets/escudos/bsv-black.jpg"}, {"nome": "BSV Blue", "cor": "#0B4DA2", "cor2": "#FFFFFF", "escudo": "assets/escudos/bsv-blue.jpg"}, {"nome": "Barrados", "cor": "#0B1E4B", "cor2": "#FFFFFF", "escudo": "assets/escudos/barrados.jpg"}, {"nome": "CTM", "cor": "#FFFFFF", "cor2": "#C8102E", "escudo": ""}, {"nome": "Inst. Magé Vôlei", "cor": "#111318", "cor2": "#FFFFFF", "escudo": "assets/escudos/inst-mage-volei.jpg"}, {"nome": "CM Vôlei", "cor": "#111318", "cor2": "#FFFFFF", "escudo": ""}, {"nome": "CTR", "cor": "#111318", "cor2": "#FFFFFF", "escudo": ""}, {"nome": "V. Paraíba do Sul", "cor": "#111318", "cor2": "#F2760A", "escudo": ""}, {"nome": "Taquara", "cor": "#0B4DA2", "cor2": "#FFD21F", "escudo": "assets/escudos/taquara.jpg"}, {"nome": "Nova Era", "cor": "#C8102E", "cor2": "#FFFFFF", "escudo": "assets/escudos/nova-era.jpg"}, {"nome": "Nova Era Rubi", "cor": "#8F0F2E", "cor2": "#FFFFFF", "escudo": "assets/escudos/nova-era-rubi.jpg"}, {"nome": "Niterói Phanters", "cor": "#111318", "cor2": "#C8102E", "escudo": "assets/escudos/niteroi-phanters.jpg"}, {"nome": "Vôlei Cordeiro", "cor": "#C8102E", "cor2": "#FFFFFF", "escudo": ""}, {"nome": "WSM Vôlei", "cor": "#0B1E4B", "cor2": "#D4A017", "escudo": "assets/escudos/wsm-volei.jpg"}, {"nome": "Seleostras", "cor": "#0E7A3E", "cor2": "#FFFFFF", "escudo": ""}, {"nome": "Caxiense Volley Rio", "cor": "#111318", "cor2": "#D4A017", "escudo": "assets/escudos/caxiense-volley-rio.jpg"}, {"nome": "RG Sports", "cor": "#C8102E", "cor2": "#FFFFFF", "escudo": "assets/escudos/rg-sports.jpg"}, {"nome": "TO BE Voleibol Feminino", "cor": "#4B1E8F", "cor2": "#FFD21F", "escudo": "assets/escudos/to-be-voleibol-feminino.jpg"}, {"nome": "Bárbaras Vôlei", "cor": "#6E0E2E", "cor2": "#D4A017", "escudo": ""}, {"nome": "CTV Lagoa", "cor": "#0B6FE8", "cor2": "#FFFFFF", "escudo": ""}, {"nome": "Invictus Volley", "cor": "#111318", "cor2": "#D4A017", "escudo": ""}, {"nome": "Fênix Vôlei Master", "cor": "#C8102E", "cor2": "#F2760A", "escudo": ""}, {"nome": "Oliver's Pizza", "cor": "#C8102E", "cor2": "#FFFFFF", "escudo": ""}, {"nome": "CQV", "cor": "#4B1E8F", "cor2": "#FFFFFF", "escudo": ""}, {"nome": "Academia Esportiva", "cor": "#0B4DA2", "cor2": "#FFFFFF", "escudo": ""}];
+const BASES=[{id:'atual',nome:'Base Atual do jogo',desc:'Molde Açores original, padrão do ZacVolei Gamer. Mais fiel ao que você já joga.',file:'assets/molde-atual.glb'},
+{id:'v2',nome:'Molde V2 — roupa grudada',desc:'Roupa em malha própria com pesos do corpo.',file:'assets/molde-v2.glb'},
+{id:'v3',nome:'Molde V3 — última (0,5mm)',desc:'Última base feita: roupa a ~0,5mm do corpo. Padrão do site.',file:'assets/molde-v3.glb'}];
+const state={nome:'Gabriel Costa',time:'Casa dos Açores A',customTime:'',posicao:'Ponteiro',numero:10,altura:1.85,cor1:'#111318',cor2:'#0FA84A',
+base:'v3',corpo:'atletico',massa:50,musculo:55,pele:'#c68642',olhos:'#3b2314',cabeloCor:'#1e1b18',cabelo:'curto',barba:'cavanhaque',
+atributos:{ataque:5,defesa:3,levantamento:3,bloqueio:4},autoRotate:true};
+let tab='identidade';
+const $=id=>document.getElementById(id);
+function toast(m){const t=$('toast');t.textContent=m;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),3500)}
+function slug(s){return(s||'atleta').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'atleta'}
+function team(){return TEAMS.find(t=>t.nome===state.time)}
+function teamName(){return state.time==='Personalizado'?(state.customTime.trim()||'Time Personalizado'):state.time}
+function payload(){return{id:slug(state.nome),nome:state.nome.trim()||'Atleta Sem Nome',time:teamName(),cor_primaria:state.cor1,cor_secundaria:state.cor2,posicao:state.posicao,numero:+state.numero||10,altura_m:+state.altura.toFixed(2),base_modelo:state.base,corpo:{tipo:state.corpo,massa:state.massa,musculo:state.musculo},aparencia:{pele:state.pele,olhos:state.olhos,cabelo_cor:state.cabeloCor,cabelo_tipo:state.cabelo,barba_tipo:state.barba},atributos:{...state.atributos},pontos_totais:Object.values(state.atributos).reduce((a,b)=>a+b,0),criado_em:new Date().toISOString(),origem:'zacvolei-criador-web'}}
+// THREE
+const stage=$('stage3d'),scene=new THREE.Scene();scene.fog=new THREE.Fog('#090d16',6,14);
+const camera=new THREE.PerspectiveCamera(40,1,.1,100);camera.position.set(0,1.45,4.7);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;stage.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.target.set(0,.95,0);controls.minDistance=1.2;controls.maxDistance=7;controls.maxPolarAngle=Math.PI/2-.02;controls.autoRotate=true;controls.autoRotateSpeed=1.1;
+scene.add(new THREE.HemisphereLight('#dbeafe','#0f172a',.9));
+const key=new THREE.DirectionalLight('#fff',2.2);key.position.set(3,5,4);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);
+const rim=new THREE.DirectionalLight('#34d399',1.4);rim.position.set(-3,3,-3);scene.add(rim);
+const fill=new THREE.DirectionalLight('#38bdf8',.6);fill.position.set(-3,1.5,3);scene.add(fill);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(6,64),new THREE.MeshStandardMaterial({color:'#0f172a',roughness:.85}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+const grid=new THREE.GridHelper(10,20,'#10b981','#1e293b');grid.position.y=.002;scene.add(grid);
+const pad=new THREE.Mesh(new THREE.CylinderGeometry(.68,.74,.03,48),new THREE.MeshStandardMaterial({color:'#111827',roughness:.4,metalness:.5}));pad.position.y=.015;pad.receiveShadow=true;scene.add(pad);
+const ball=new THREE.Mesh(new THREE.SphereGeometry(.115,24,24),new THREE.MeshStandardMaterial({color:'#f8fafc',roughness:.45}));ball.position.set(.55,.145,.25);ball.castShadow=true;scene.add(ball);
+let model=null,mats={},bones={},overlay=new THREE.Group(),escudoMesh=null,baseHeight=1.85;
+const loader=new GLTFLoader();
+function jerseyTexture(){const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle=state.cor1;x.fillRect(0,0,512,512);
+x.fillStyle=state.cor2;x.beginPath();x.moveTo(0,360);x.lineTo(512,120);x.lineTo(512,210);x.lineTo(0,450);x.closePath();x.fill();
+x.fillStyle='#fff';x.strokeStyle='rgba(0,0,0,.55)';x.lineWidth=10;x.font='900 190px Inter,Arial';x.textAlign='center';x.strokeText(state.numero,256,300);x.fillText(state.numero,256,300);
+const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+function applyLook(){if(!model)return;
+ for(const[n,m]of Object.entries(mats)){m.transparent=false;m.opacity=1;
+  if(n.includes('pele'))m.color.set(state.pele);
+  if(n.includes('cabelo')){m.color.set(state.cabeloCor);if(state.cabelo==='careca'){m.transparent=true;m.opacity=0}}
+  if(n==='molde_camisa'||n==='molde_camisa_base'){m.color.set('#ffffff');m.map=jerseyTexture();m.needsUpdate=true}
+  if(n.includes('short')){m.map=null;m.color.set(state.cor1)}
+  if(n.includes('tenis'))m.color.set(state.cor2);
+  if(n.includes('meia'))m.color.set('#f8fafc');
+  if(n.includes('joelheira'))m.color.set('#111827');}
+ const s=state.altura/baseHeight,w=.82+(state.massa/100)*.45+(state.musculo/100)*.18;
+ model.scale.set(w,s,w);
+ if(bones.chest)bones.chest.scale.setScalar(1+(state.musculo-50)/220);
+ if(bones.hips)bones.hips.scale.setScalar(1+(state.massa-50)/260);
+ buildOverlay();updateHUD()}
+function headPos(){const v=new THREE.Vector3(0,1.68,0);if(bones.head){bones.head.getWorldPosition(v);v.y+=.09}return v}
+function buildOverlay(){overlay.clear();if(!model)return;scene.add(overlay);
+ const hp=headPos(),hairMat=new THREE.MeshStandardMaterial({color:state.cabeloCor,roughness:.85}),skinDark=new THREE.MeshStandardMaterial({color:state.barba==='nenhuma'?state.pele:state.cabeloCor,roughness:.9});
+ const add=(geo,mat,x,y,z,sx=1,sy=1,sz=1)=>{const m=new THREE.Mesh(geo,mat);m.position.set(hp.x+x,hp.y+y,hp.z+z);m.scale.set(sx,sy,sz);m.castShadow=true;overlay.add(m);return m};
+ // olhos
+ const eyeMat=new THREE.MeshStandardMaterial({color:state.olhos,roughness:.25});
+ add(new THREE.SphereGeometry(.016,12,12),eyeMat,-.038,.015,.105);add(new THREE.SphereGeometry(.016,12,12),eyeMat,.038,.015,.105);
+ // cabelo (sobre o molde; careca esconde o do molde)
+ const H=state.cabelo;
+ if(H==='curto'||H==='social')add(new THREE.SphereGeometry(.122,20,14,0,Math.PI*2,0,Math.PI*.55),hairMat,0,.035,-.012,.96,1,1.02);
+ if(H==='ondulado'||H==='cacheado'||H==='black-power'){const n=H==='black-power'?26:18,r=H==='black-power'?.075:.052;
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2;add(new THREE.SphereGeometry(r,10,10),hairMat,Math.cos(a)*.085,.075+Math.sin(i*2.7)*.035,Math.sin(a)*.085-.01)}add(new THREE.SphereGeometry(.11,16,12),hairMat,0,.09,-.01,1,.8,1)}
+ if(H==='longo'){add(new THREE.SphereGeometry(.125,20,14,0,Math.PI*2,0,Math.PI*.6),hairMat,0,.04,-.015);add(new THREE.CapsuleGeometry(.105,.34,6,14),hairMat,0,-.18,-.085,1,1,.55)}
+ if(H==='moicano')add(new THREE.BoxGeometry(.045,.13,.24),hairMat,0,.14,-.01);
+ if(H==='degrade')add(new THREE.SphereGeometry(.12,20,14,0,Math.PI*2,0,Math.PI*.42),hairMat,0,.045,-.01,.95,.9,1);
+ if(H==='coque'){add(new THREE.SphereGeometry(.12,20,14,0,Math.PI*2,0,Math.PI*.5),hairMat,0,.04,-.01);add(new THREE.SphereGeometry(.055,14,14),hairMat,0,.16,-.07)}
+ // barba/bigode/cavanhaque
+ const B=state.barba;
+ if(B==='bigode')add(new THREE.CapsuleGeometry(.014,.07,4,10),skinDark,0,-.052,.108,1,.7,.6).rotation.z=Math.PI/2;
+ if(B==='cavanhaque'){add(new THREE.CapsuleGeometry(.014,.06,4,10),skinDark,0,-.052,.108,1,.7,.6).rotation.z=Math.PI/2;add(new THREE.SphereGeometry(.045,14,12),skinDark,0,-.105,.082,.85,1.15,.6)}
+ if(B==='barba-curta')add(new THREE.SphereGeometry(.105,18,14,0,Math.PI*2,Math.PI*.45,Math.PI*.55),skinDark,0,-.045,.018,.92,.95,.92);
+ if(B==='barba-cheia')add(new THREE.SphereGeometry(.115,18,14,0,Math.PI*2,Math.PI*.4,Math.PI*.6),skinDark,0,-.07,.02,.95,1.25,.95);
+ if(B==='barba-longa'){add(new THREE.SphereGeometry(.11,18,14,0,Math.PI*2,Math.PI*.42,Math.PI*.58),skinDark,0,-.06,.02,.95,1.1,.95);add(new THREE.CapsuleGeometry(.07,.2,6,12),skinDark,0,-.24,.055,1,1,.6)}
+ if(B==='costeleta'){add(new THREE.BoxGeometry(.025,.13,.05),skinDark,-.105,-.03,.02);add(new THREE.BoxGeometry(.025,.13,.05),skinDark,.105,-.03,.02)}
+ // escudo original no peito
+ if(escudoMesh){overlay.remove(escudoMesh);escudoMesh=null}
+ const t=team();if(t&&t.escudo&&state.time!=='Personalizado'){new THREE.TextureLoader().load('data:image/jpeg;base64,'+window.ZAC_ASSETS[t.escudo],tex=>{tex.colorSpace=THREE.SRGBColorSpace;
+  escudoMesh=new THREE.Mesh(new THREE.CircleGeometry(.055,32),new THREE.MeshBasicMaterial({map:tex,transparent:true}));
+  const w=.82+(state.massa/100)*.45;escudoMesh.position.set(-.09*w,1.34*(state.altura/baseHeight),.20*w);overlay.add(escudoMesh)})}
+}
+async function loadBase(){ $('loading').classList.remove('hidden');
+ if(model){scene.remove(model);model=null}
+ const b=BASES.find(x=>x.id===state.base);
+ const bin=Uint8Array.from(atob(window.ZAC_ASSETS[b.file]),c=>c.charCodeAt(0));const gltf=await loader.parseAsync(bin.buffer,'');model=gltf.scene;mats={};bones={};
+ model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>{if(m.name)mats[m.name]=m})}
+  if(o.isBone)bones[o.name]=o});
+ baseHeight=1.83;model.position.y=.03;
+ scene.add(model);$('loading').classList.add('hidden');applyLook()}
+function updateHUD(){$('hud-name').textContent=state.nome||'Atleta Sem Nome';$('hud-meta').textContent=`${teamName()} • ${state.posicao} • #${state.numero} • ${BASES.find(b=>b.id===state.base).nome}`;$('hud-height').textContent=state.altura.toFixed(2)+'m';
+ const t=team(),img=$('hud-escudo');if(t&&t.escudo&&state.time!=='Personalizado'){img.src='data:image/jpeg;base64,'+window.ZAC_ASSETS[t.escudo];img.classList.remove('hidden')}else img.classList.add('hidden');
+ const j=$('json-preview');if(j)j.textContent=JSON.stringify(payload(),null,2)}
+// UI
+const TABS=[['identidade','1. Identidade'],['aparencia','2. Aparência'],['atributos','3. Atributos'],['salvos','4. Salvos']];
+function renderTabs(){$('tabs').innerHTML=TABS.map(([id,n])=>`<button data-tab="${id}" class="py-2.5 px-1 rounded-xl text-[11px] sm:text-sm font-bold ${tab===id?'bg-emerald-500 text-slate-950':'text-slate-300 hover:bg-slate-800'}">${n}</button>`).join('');
+ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()})}
+const chips=(key,opts)=>`<div class="flex flex-wrap gap-2">${opts.map(([v,n])=>`<button class="chip ${state[key]===v?'on':''}" data-set="${key}:${v}">${n}</button>`).join('')}</div>`;
+const swatches=(key,cols)=>`<div class="flex flex-wrap gap-2 items-center">${cols.map(c=>`<button class="sw ${state[key]===c?'on':''}" style="background:${c}" data-set="${key}:${c}" aria-label="${c}"></button>`).join('')}<input type="color" value="${state[key]}" data-color="${key}" class="w-10 h-10 bg-transparent cursor-pointer"></div>`;
+function render(){renderTabs();const p=$('panel');
+ if(tab==='identidade'){p.innerHTML=`
+ <div><label>Base do personagem — compare e escolha (nenhuma excluída)</label><div class="space-y-2">${BASES.map(b=>`<button class="basecard ${state.base===b.id?'on':''}" data-base="${b.id}"><span class="font-black text-sm">${b.nome}</span><span class="block text-xs text-slate-400 mt-1">${b.desc}</span></button>`).join('')}</div></div>
+ <div><label>Nome do atleta</label><input type="text" id="f-nome" value="${state.nome.replace(/"/g,'&quot;')}" placeholder="Ex: Lucas Silva"></div>
+ <div class="grid sm:grid-cols-2 gap-3"><div><label>Time — 90 LIVERJ</label><select id="f-time">${TEAMS.map(t=>`<option ${state.time===t.nome?'selected':''}>${t.nome}</option>`).join('')}<option ${state.time==='Personalizado'?'selected':''}>Personalizado</option></select></div>
+ <div><label>Posição</label><select id="f-pos">${['Ponteiro','Oposto','Central','Levantador','Líbero'].map(x=>`<option ${state.posicao===x?'selected':''}>${x}</option>`).join('')}</select></div></div>
+ ${state.time==='Personalizado'?`<div><label>Nome do time personalizado</label><input type="text" id="f-custom" value="${state.customTime.replace(/"/g,'&quot;')}"></div>`:''}
+ <div class="grid grid-cols-3 gap-3"><div><label>Cor primária</label><input type="color" id="f-cor1" value="${state.cor1}" class="w-full h-11 bg-slate-800 rounded-xl cursor-pointer"></div>
+ <div><label>Cor secundária</label><input type="color" id="f-cor2" value="${state.cor2}" class="w-full h-11 bg-slate-800 rounded-xl cursor-pointer"></div>
+ <div><label>Camisa nº</label><input type="number" id="f-num" min="1" max="99" value="${state.numero}"></div></div>
+ <div class="bg-slate-800/50 border border-slate-700/70 rounded-2xl p-4"><div class="flex justify-between"><label>Altura</label><b class="text-emerald-400">${state.altura.toFixed(2)} m</b></div>
+ <input type="range" id="f-altura" min="1.50" max="2.20" step="0.01" value="${state.altura}"><div class="flex justify-between text-[11px] text-slate-500"><span>1.50m</span><span>1.85m</span><span>2.20m</span></div></div>`;
+  document.querySelectorAll('[data-base]').forEach(b=>b.onclick=async()=>{state.base=b.dataset.base;render();await loadBase();toast('Base: '+BASES.find(x=>x.id===state.base).nome)});
+  $('f-nome').oninput=e=>{state.nome=e.target.value;updateHUD()};
+  $('f-time').onchange=e=>{state.time=e.target.value;const t=team();if(t){state.cor1=t.cor;state.cor2=t.cor2}render();applyLook()};
+  $('f-pos').onchange=e=>{state.posicao=e.target.value;updateHUD()};
+  const cu=$('f-custom');if(cu)cu.oninput=e=>{state.customTime=e.target.value;updateHUD()};
+  $('f-cor1').oninput=e=>{state.cor1=e.target.value;applyLook()};$('f-cor2').oninput=e=>{state.cor2=e.target.value;applyLook()};
+  $('f-num').oninput=e=>{state.numero=Math.max(1,Math.min(99,+e.target.value||1));applyLook()};
+  $('f-altura').oninput=e=>{state.altura=+e.target.value;applyLook();render()};}
+ if(tab==='aparencia'){p.innerHTML=`
+ <div><label>Tipo de corpo</label>${chips('corpo',[['magro','Magro'],['atletico','Atlético'],['musculoso','Musculoso'],['gordo','Gordo']])}</div>
+ <div class="bg-slate-800/50 border border-slate-700/70 rounded-2xl p-4 space-y-4">
+ <div><div class="flex justify-between"><label>Massa / largura</label><b class="text-emerald-400">${state.massa}</b></div><input type="range" id="f-massa" min="0" max="100" value="${state.massa}"></div>
+ <div><div class="flex justify-between"><label>Músculo</label><b class="text-emerald-400">${state.musculo}</b></div><input type="range" id="f-musculo" min="0" max="100" value="${state.musculo}"></div></div>
+ <div><label>Cor de pele</label>${swatches('pele',['#ffe0bd','#f1c27d','#e0ac69','#c68642','#8d5524','#5c3836','#3b2219'])}</div>
+ <div><label>Cor dos olhos</label>${swatches('olhos',['#3b2314','#6b4423','#2e5e4e','#2563eb','#38bdf8','#64748b','#111827'])}</div>
+ <div><label>Tipo de cabelo</label>${chips('cabelo',[['careca','Careca'],['curto','Curto'],['social','Social'],['degrade','Degradê'],['ondulado','Ondulado'],['cacheado','Cacheado'],['black-power','Black power'],['longo','Longo'],['moicano','Moicano'],['coque','Coque']])}</div>
+ <div><label>Cor do cabelo</label>${swatches('cabeloCor',['#111111','#1e1b18','#3b2314','#6b4423','#a16207','#d6c48f','#9ca3af','#7c2d12','#dc2626','#2563eb','#10b981'])}</div>
+ <div><label>Barba / bigode / cavanhaque</label>${chips('barba',[['nenhuma','Sem barba'],['bigode','Bigode'],['cavanhaque','Cavanhaque'],['barba-curta','Barba curta'],['barba-cheia','Barba cheia'],['barba-longa','Barba longa'],['costeleta','Costeleta']])}</div>
+ <button id="btn-random-look" class="w-full bg-slate-700 hover:bg-slate-600 font-bold py-3 rounded-xl">Sortear aparência</button>`;
+  $('f-massa').oninput=e=>{state.massa=+e.target.value;applyLook();render()};
+  $('f-musculo').oninput=e=>{state.musculo=+e.target.value;applyLook();render()};
+  $('btn-random-look').onclick=()=>{const pick=a=>a[Math.floor(Math.random()*a.length)];
+   state.corpo=pick(['magro','atletico','musculoso','gordo']);state.massa=20+Math.floor(Math.random()*70);state.musculo=20+Math.floor(Math.random()*75);
+   state.pele=pick(['#ffe0bd','#f1c27d','#e0ac69','#c68642','#8d5524','#5c3836']);state.cabelo=pick(['curto','ondulado','cacheado','longo','degrade','coque','careca']);
+   state.barba=pick(['nenhuma','bigode','cavanhaque','barba-curta','barba-cheia']);render();applyLook()};}
+ if(tab==='atributos'){const used=Object.values(state.atributos).reduce((a,b)=>a+b,0),rem=15-used;
+  const meta=[['ataque','Ataque','#f43f5e'],['defesa','Defesa','#38bdf8'],['levantamento','Levantamento','#fbbf24'],['bloqueio','Bloqueio','#34d399']];
+  p.innerHTML=`<div class="flex items-center justify-between bg-slate-800/70 border border-slate-700 rounded-2xl px-4 py-3"><div><span class="block text-[11px] uppercase text-slate-400 font-bold">Saldo para distribuir</span><span class="text-2xl font-black ${rem?'text-amber-400':'text-emerald-400'}">${rem} / 15</span></div>
+  <div class="flex gap-2"><button id="btn-rand-attr" class="chip">Aleatório</button><button id="btn-zero-attr" class="chip">Zerar</button></div></div>
+  ${meta.map(([k,n,c])=>`<div class="bg-slate-800/60 border border-slate-700/70 rounded-2xl p-3.5"><div class="flex justify-between items-center"><b>${n}</b><div class="flex items-center gap-2">
+  <button class="chip" data-attr="${k}:-1">−</button><b class="w-12 text-center">${state.atributos[k]} / 5</b><button class="chip" data-attr="${k}:1">+</button></div></div>
+  <div class="h-2.5 bg-slate-950 rounded-full mt-2 overflow-hidden"><div class="h-full" style="width:${state.atributos[k]*20}%;background:${c}"></div></div></div>`).join('')}
+  <p class="text-xs text-slate-400">15 pontos no total, máximo 5 por atributo — igual à base que você mandou.</p>`;
+  document.querySelectorAll('[data-attr]').forEach(b=>b.onclick=()=>{const[k,d]=b.dataset.attr.split(':');const nv=state.atributos[k]+ +d;
+   if(nv<0||nv>5)return;if(+d>0&&used>=15)return;state.atributos[k]=nv;render();updateHUD()});
+  $('btn-zero-attr').onclick=()=>{Object.keys(state.atributos).forEach(k=>state.atributos[k]=0);render()};
+  $('btn-rand-attr').onclick=()=>{Object.keys(state.atributos).forEach(k=>state.atributos[k]=0);let left=15;const ks=Object.keys(state.atributos);
+   while(left){const k=ks[Math.floor(Math.random()*4)];if(state.atributos[k]<5){state.atributos[k]++;left--}}render()};}
+ if(tab==='salvos'){const saved=JSON.parse(localStorage.getItem('zacvolei_personagens')||'[]');
+  p.innerHTML=`<div class="bg-slate-800/50 border border-slate-700/70 rounded-2xl p-3.5"><label>JSON para importar no jogo</label>
+  <pre id="json-preview" class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-[11px] text-emerald-300 overflow-x-auto max-h-52"></pre></div>
+  <div class="grid grid-cols-2 gap-2"><button id="btn-copy" class="chip py-3">Copiar JSON</button><button id="btn-import" class="chip py-3">Importar JSON</button></div>
+  <div><label>Personagens salvos neste aparelho (${saved.length})</label><div class="space-y-2">
+  ${saved.length?saved.map((s,i)=>`<div class="flex items-center gap-3 bg-slate-800/60 border border-slate-700 rounded-2xl p-3"><div class="flex-1 min-w-0"><b class="block truncate">${s.nome}</b><span class="text-xs text-slate-400">${s.time} • ${s.posicao} • #${s.numero} • ${s.altura_m}m</span></div>
+  <button class="chip" data-load="${i}">Carregar</button><button class="chip" data-del="${i}">Excluir</button></div>`).join(''):'<p class="text-sm text-slate-400">Nenhum ainda. Monte o atleta e toque em Salvar personagem.</p>'}
+  </div></div>`;
+  $('btn-copy').onclick=async()=>{await navigator.clipboard.writeText(JSON.stringify(payload(),null,2));toast('JSON copiado')};
+  $('btn-import').onclick=()=>$('file-import').click();
+  document.querySelectorAll('[data-load]').forEach(b=>b.onclick=async()=>{const s=saved[+b.dataset.load];applySaved(s);tab='identidade';render();await loadBase();toast('Carregado: '+s.nome)});
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{saved.splice(+b.dataset.del,1);localStorage.setItem('zacvolei_personagens',JSON.stringify(saved));render();toast('Excluído')});}
+ document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{const[k,v]=b.dataset.set.split(':');state[k]=v;
+  if(k==='corpo'){const preset={magro:[22,35],atletico:[48,58],musculoso:[62,92],gordo:[92,38]}[v];state.massa=preset[0];state.musculo=preset[1]}
+  render();applyLook()});
+ document.querySelectorAll('[data-color]').forEach(i=>i.oninput=e=>{state[e.target.dataset.color]=e.target.value;applyLook()});
+ updateHUD()}
+function applySaved(s){state.nome=s.nome;state.time=TEAMS.some(t=>t.nome===s.time)?s.time:'Personalizado';state.customTime=state.time==='Personalizado'?s.time:'';
+ state.posicao=s.posicao;state.numero=s.numero;state.altura=s.altura_m;state.cor1=s.cor_primaria;state.cor2=s.cor_secundaria;state.base=s.base_modelo||'v3';
+ if(s.corpo){state.corpo=s.corpo.tipo;state.massa=s.corpo.massa;state.musculo=s.corpo.musculo}
+ if(s.aparencia){state.pele=s.aparencia.pele;state.olhos=s.aparencia.olhos;state.cabeloCor=s.aparencia.cabelo_cor;state.cabelo=s.aparencia.cabelo_tipo;state.barba=s.aparencia.barba_tipo}
+ state.atributos={...s.atributos}}
+$('btn-save').onclick=()=>{const saved=JSON.parse(localStorage.getItem('zacvolei_personagens')||'[]');const p=payload();
+ const i=saved.findIndex(s=>s.id===p.id);if(i>=0)saved[i]=p;else saved.push(p);
+ localStorage.setItem('zacvolei_personagens',JSON.stringify(saved));toast('Salvo: '+p.nome);if(tab==='salvos')render()};
+$('btn-download').onclick=()=>{const p=payload();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:'application/json'}));a.download=p.id+'.json';a.click();toast('JSON baixado: '+p.id+'.json')};
+$('file-import').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{applySaved(JSON.parse(await f.text()));tab='identidade';render();await loadBase();toast('Importado')}catch{toast('JSON inválido')}};
+$('btn-cam').onclick=()=>{camera.position.set(0,1.45,4.7);controls.target.set(0,.95,0)};
+$('btn-face').onclick=()=>{camera.position.set(0,1.72,1.15);controls.target.set(0,1.62,0)};
+$('btn-rot').onclick=e=>{state.autoRotate=!state.autoRotate;controls.autoRotate=state.autoRotate;e.target.textContent='Auto-girar: '+(state.autoRotate?'ON':'OFF')};
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;camera.aspect=w/h;if(camera.aspect<1&&camera.position.length()<5.5)camera.position.setLength(6.4);camera.updateProjectionMatrix();renderer.setSize(w,h)}
+addEventListener('resize',resize);
+const clock=new THREE.Clock();
+(function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();ball.rotation.y+=.006;ball.position.y=.145+Math.abs(Math.sin(t*2))*.03;
+ if(model)model.rotation.y=Math.sin(t*.5)*.04;controls.update();renderer.render(scene,camera)})();
+render();resize();addEventListener('load',resize);setTimeout(resize,300);loadBase().then(()=>resize()).catch(e=>{$('loading').textContent='Erro ao carregar molde: '+e.message});
+</script></body></html>
