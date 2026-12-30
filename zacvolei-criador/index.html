@@ -128,13 +128,13 @@ function buildOverlay(){overlay.clear();if(!model)return;scene.add(overlay);
  const w=(.82+(state.massa/100)*.45+(state.musculo/100)*.18)*(0.92+(((state.medidas||{}).cintura??50)/100)*.16),sc=state.altura/baseHeight;
  overlay.scale.set(w,sc,w);overlay.position.y=.03;overlay.rotation.y=model.rotation.y;
  const hp=headPos();
- const hairMat=new THREE.MeshStandardMaterial({color:state.cabeloCor,roughness:.82});
- const hairLight=new THREE.MeshStandardMaterial({color:new THREE.Color(state.cabeloCor).lerp(new THREE.Color('#ffffff'),.07),roughness:.95});
- const hairDark=new THREE.MeshStandardMaterial({color:new THREE.Color(state.cabeloCor).multiplyScalar(.68),roughness:.9});
- const beardMat=new THREE.MeshStandardMaterial({color:state.barbaCor||state.cabeloCor,roughness:.92,transparent:(state.barbaDensidade??80)<100,opacity:.35+((state.barbaDensidade??80)/100)*.65});
+ const hairMat=new THREE.MeshStandardMaterial({color:state.cabeloCor,roughness:.58});
+ const hairLight=new THREE.MeshStandardMaterial({color:new THREE.Color(state.cabeloCor).lerp(new THREE.Color('#ffffff'),.06),roughness:.68});
+ const hairDark=new THREE.MeshStandardMaterial({color:new THREE.Color(state.cabeloCor).multiplyScalar(.72),roughness:.62});
+ const beardMat=new THREE.MeshStandardMaterial({color:state.barbaCor||state.cabeloCor,roughness:.6,transparent:(state.barbaDensidade??80)<100,opacity:.72+((state.barbaDensidade??80)/100)*.28});
  const skinMat=new THREE.MeshStandardMaterial({color:state.pele,roughness:.62});
  const skinShade=new THREE.MeshStandardMaterial({color:new THREE.Color(state.pele).multiplyScalar(.8),roughness:.68});
- const add=(geo,mat,x,y,z,sx=1,sy=1,sz=1,rx=0,ry=0,rz=0)=>{const m=new THREE.Mesh(geo,mat);m.position.set(hp.x+x,hp.y+y,hp.z+z);m.scale.set(sx,sy,sz);m.rotation.set(rx,ry,rz);m.castShadow=true;overlay.add(m);return m};
+ const add=(geo,mat,x,y,z,sx=1,sy=1,sz=1,rx=0,ry=0,rz=0)=>{const m=new THREE.Mesh(geo,mat);if(y>-.28&&y<.3){x*=1.18;z*=1.06} m.position.set(hp.x+x,hp.y+y,hp.z+z);m.scale.set(sx,sy,sz);m.rotation.set(rx,ry,rz);m.castShadow=true;overlay.add(m);return m};
  const lock=(x,y,z,len,r,rx=0,ry=0,rz=0,mat=hairMat)=>add(new THREE.CapsuleGeometry(r,len,5,12),mat,x,y,z,1,1,.72,rx,ry,rz);
  const E=state.expressao||'sorrindo';
  // rosto realista MPFB CC0 (cabeca-mpfb.glb): olhos/sobrancelhas/cilios da malha; aqui so iris na cor escolhida + expressao sutil
@@ -151,52 +151,93 @@ function buildOverlay(){overlay.clear();if(!model)return;scene.add(overlay);
     for(let i=-2;i<=2;i++)add(new THREE.BoxGeometry(.006,.006,.002),new THREE.MeshStandardMaterial({color:'#94a3b8',metalness:.9,roughness:.25}),i*.013,-.053,.151)}}}
  else if(E!=='neutro'||sm>.15){const lift=E==='triste'?-.007:sm*.012,ang=E==='triste'?-.45:.12+sm*.5;
   for(const d of[-1,1])lock(d*(.018+sm*.014),-.06+lift/2,.132,.012+sm*.012,.0026,0,0,Math.PI/2-d*ang,lipLine)}
- // cabelo volumoso em mechas (referencia ZacMesh ciclo 174), substituindo a faixa do molde
+ // cabelo em mechas 360: casca so do topo (linha da testa acima das sobrancelhas, nunca sobre os olhos)
+ // + fios direcionais seguindo a curvatura da cabeca. Sem esfera-calota cobrindo o rosto.
  const H=state.cabelo;
- const cap=(y=.125,z=-.04,r=.098,sx=1.0,sy=.58,sz=1.02,mat=hairMat)=>add(new THREE.SphereGeometry(r*1.15,24,18),mat,0,y-.012,z+.028,sx*1.04,sy*1.12,sz*1.06);
- const fringe=(n=7,y=.082,z=.096,len=.035,r=.016)=>{for(let i=0;i<n;i++){const t=n===1?0:i/(n-1)*2-1;
-   lock(t*.07,y-Math.abs(t)*.01+((i%2)?.004:0),z-Math.abs(t)*.02,len,r*.82,.35,t*.2,t*.28,i%2?hairMat:hairDark)}};
- const sides=(len=.075,y=.035,r=.02)=>{for(const d of[-1,1])for(let i=0;i<3;i++)
-   lock(d*(.1-i*.008),y-i*.018,.028-i*.04,len,r,.12,d*.18,d*.16,i%2?hairDark:hairMat)};
- const topLocks=(n=9,y=.145,len=.075,r=.018)=>{for(let i=0;i<n;i++){const t=i/(n-1)*2-1;
-   lock(t*.07,y-Math.abs(t)*.018,.035-Math.abs(t)*.025,len,r,1.05,t*.35,t*.55,i%3?hairMat:hairLight)}};
- if(H==='curto'){cap(0.082,0.015,.098,1.0,.68,1.02);topLocks(9,.122,.065,.015);fringe(7,.062,.13,.026,.013);sides(.035,.045,.01)}
- if(H==='social'){cap(0.070,0.035,.108,1.06,.82,1.12);topLocks(8,.127,.09,.017);fringe(6,.064,.138,.045,.015);sides(.075,.03,.018)}
- if(H==='degrade'){cap(0.074,0.033,.104,1.03,.72,1.08);topLocks(7,.125,.055,.015);fringe(7,.07,.132,.025,.013)}
- if(H==='ondulado'){cap(0.074,0.037,.112,1.12,.86,1.14);topLocks(11,.132,.085,.02);fringe(8,.052,.14,.055,.018);sides(.13,.005,.023)}
- if(H==='cacheado'||H==='black-power'){const R=H==='black-power'?.145:.122;
-  add(new THREE.SphereGeometry(R,24,18),hairDark,0,.115,-.018,1.08,.92,1.08);
-  for(let i=0;i<(H==='black-power'?64:48);i++){const a=i*2.399,y=.045+((i*37)%70)/70*.15,rr=R*(.72+((i*29)%30)/100);
-   add(new THREE.TorusGeometry(.021,.011,8,16),i%3?hairMat:hairLight,Math.cos(a)*rr,y,Math.sin(a)*rr*.92-.012,1,1,1,i,i*1.7,a)}}
- if(H==='longo'){cap(0.074,0.035,.112,1.12,.88,1.14);topLocks(9,.132,.09,.019);fringe(7,.06,.138,.04,.016);
-  for(const d of[-1,1])for(let i=0;i<5;i++){const sway=Math.sin(i*1.35)*.018;
-   lock(d*(.126-i*.004)+sway,-.035-i*.082,.08-i*.018,.105,.021,.08,d*.12,d*(.1+sway),i%2?hairMat:hairLight)}
-  for(let i=-3;i<=3;i++)lock(i*.03,-.16-Math.abs(i)*.012,-.105,.3,.026,.04,0,i*.05,i%2?hairMat:hairDark)}
- if(H==='moicano'){sides(.035,.045,.013);for(let i=0;i<8;i++){const z=.085-i*.026;lock(0,.16-Math.abs(i-3.5)*.008,z,.075,.024,-.18,0,(i%2?.14:-.14),i%2?hairLight:hairMat)}}
- if(H==='coque'){cap(0.070,0.031,.106,1.04,.78,1.1);fringe(7,.068,.134,.028,.014);sides(.055,.03,.015);
-  add(new THREE.SphereGeometry(.052,20,16),hairMat,0,.185,-.075,1,.92,1);
-  for(let i=0;i<6;i++)lock(Math.cos(i)*.025,.185+Math.sin(i*2)*.018,-.075+Math.sin(i)*.02,.035,.012,i,i,0,hairLight)}
- if(H==='buzz'){cap(0.064,0.012,.096,1.0,.52,1.0,hairDark)}
- if(H==='militar'){cap(0.070,0.025,.1,1.0,.66,1.02);topLocks(7,.118,.045,.013);fringe(7,.07,.128,.018,.011)}
- if(H==='franja'){cap(0.078,0.03,.108,1.08,.8,1.1);for(let i=-3;i<=3;i++)lock(i*.024,.045,.14,.055,.015,.25,0,i*.08,i%2?hairMat:hairDark);sides(.06,.025,.016)}
- if(H==='topete'){cap(0.07,0.03,.104,1.02,.72,1.06);for(let i=0;i<7;i++)lock((i-3)*.02,.155-Math.abs(i-3)*.006,.075,.07,.019,-.55,0,(i-3)*.12,i%2?hairLight:hairMat);sides(.04,.04,.012)}
- if(H==='repartido'){cap(0.074,0.035,.108,1.08,.82,1.12);for(let i=0;i<8;i++){const d=i<4?-1:1;lock(d*(.018+(i%4)*.02),.13,.07-(i%4)*.018,.075,.016,.8,d*.5,d*.65,i%2?hairMat:hairLight)}sides(.07,.03,.016)}
- if(H==='mullet'){cap(0.072,0.03,.104,1.04,.76,1.08);topLocks(8,.125,.06,.016);fringe(7,.066,.132,.03,.014);
-  for(let i=-3;i<=3;i++)lock(i*.028,-.13-Math.abs(i)*.01,-.1,.24,.022,.05,0,i*.06,i%2?hairMat:hairDark);sides(.1,.0,.018)}
- if(H==='dreads'){add(new THREE.SphereGeometry(.104,24,18),hairDark,0,.128,-.028,1.02,.62,1.02);for(let i=0;i<16;i++){const a=i/16*Math.PI*2,x=Math.cos(a)*.105,z=Math.sin(a)*.1-.01;
-   if(z>.075&&Math.abs(x)<.07)continue;lock(x,-.06,z,.24,.014,.06,0,Math.cos(a)*.18,i%3?hairMat:hairDark)}}
- if(H==='tranca'){cap(0.072,0.03,.106,1.05,.8,1.1);fringe(7,.068,.132,.026,.013);
-  for(let i=0;i<7;i++)lock(Math.sin(i*2.2)*.018,.08-i*.055,-.125-i*.006,.055,.02,.5,0,Math.sin(i*2.2)*.5,i%2?hairLight:hairMat)}
- // barba/bigode/cavanhaque ancorados no rosto real
+ const beardLight=new THREE.MeshStandardMaterial({color:new THREE.Color(state.barbaCor||state.cabeloCor).lerp(new THREE.Color('#ffffff'),.12),roughness:.5});
+ const scalp=(theta=1.15,ry=1.28,mat=hairMat)=>add(new THREE.SphereGeometry(.11,36,22,0,Math.PI*2,0,theta),mat,0,.008,.045,.95,ry,1.15);
+ // fio: capsula achatada orientada por vetor direcao (dx,dy,dz)
+ const strand=(x,y,z,len,r,dx,dy,dz,mat=hairMat)=>{const m=add(new THREE.CapsuleGeometry(r,len,4,10),mat,x,y,z,1,1,.62);
+   m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(dx,dy,dz).normalize());return m};
+ // anel de mechas ao redor da cabeca: frente mais alta (testa livre), laterais/costas descem mais
+ const ring=(opt={})=>{const {n=44,len=.07,r=.013,front=.8,side=.95,back=1.1,drop=1,sweep=0,wave=0,skipFront=0}=opt;
+  for(let row=0;row<2;row++)for(let i=0;i<n;i++){const a=(i+row*.5)/n*Math.PI*2;
+   const frontness=Math.cos(a);
+   let theta=frontness>0?front+(side-front)*(1-frontness):side+(back-side)*(-frontness);
+   theta+=Math.abs(Math.sin(a))*.1; if(row)theta*=.68;
+   const x=Math.sin(a)*.104*Math.sin(theta),y=.01+.138*Math.cos(theta),z=.05+.115*Math.sin(theta)*frontness;
+   if(skipFront&&frontness>.55&&Math.abs(Math.sin(a))<skipFront)continue;
+   const L=len*(frontness>0?.55:frontness<-.4?1.18:1)*drop*(1+((i*29+row*13)%17)/17*.25)*(row?.85:1);
+   const wv=wave?Math.sin(i*2.7+row)*wave:0;
+   strand(x,y-L*.3,z,L,r*(row?.85:1),Math.sin(a)*Math.cos(theta)+sweep+wv,-Math.sin(theta),frontness*Math.cos(theta),i%7?hairMat:hairLight)}};
+ // topo penteado: fios do vertice p/ frente/lados/costas
+ const crown=(opt={})=>{const {n=26,len=.085,r=.013,dirZ=.55,dirX=0,lift=.12}=opt;
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2,x=Math.sin(a)*.028,z=.04+Math.cos(a)*.032,y=.147-Math.abs(Math.sin(a))*.008;
+   strand(x,y,z,len,r,Math.sin(a)*.8+dirX,lift,Math.cos(a)*dirZ,i%7?hairMat:hairLight)}};
+ const sideburns=(len=.05,r=.011)=>{for(const d of[-1,1])for(let i=0;i<4;i++)
+   strand(d*(.092-i*.003),.05-i*.016,.07-i*.03,len,r,d*.12,-1,-.08,i%2?hairMat:hairDark)};
+ if(H==='buzz'){scalp(1.18,1.22);ring({n:40,len:.018,r:.009,front:.66,side:.98,back:1.14})}
+ if(H==='militar'){scalp(1.1,1.26);crown({n:22,len:.055,r:.012,dirZ:.25,lift:.3});ring({n:42,len:.035,r:.011,front:.64,side:.95,back:1.1})}
+ if(H==='curto'){scalp();ring({n:56,len:.075,r:.016});sideburns(.045,.012)}
+ if(H==='social'){scalp(1.08,1.3);crown({n:30,len:.07,r:.014,dirZ:-.15,dirX:.45,lift:.05});ring({len:.075,r:.013,sweep:.18});sideburns(.06,.012)}
+ if(H==='degrade'){scalp(1.06,1.3);crown({n:28,len:.085,r:.014,dirZ:.45,lift:.3});
+   ring({n:44,len:.02,r:.008,front:.6,side:.9,back:1.05});sideburns(.025,.008)} // laterais raspadas = degrade
+ if(H==='franja'){scalp(1.1,1.28);crown({len:.08,dirZ:.8});
+   for(let i=-5;i<=5;i++)strand(i*.016,.092-Math.abs(i)*.003,.14,.045,.012,i*.06,-1,.22,i%2?hairMat:hairDark); // pontas ~y.06, acima sobrancelha
+   ring({len:.07,r:.013,skipFront:.75});sideburns(.05,.011)}
+ if(H==='topete'){scalp(1.08,1.3);for(let i=0;i<16;i++){const t=i/15*2-1;
+   strand(t*.06,.145-Math.abs(t)*.014,.06-Math.abs(t)*.02,.095,.015,t*.25,.95,.5,i%3?hairLight:hairMat)}
+   ring({len:.05,r:.012});sideburns(.045,.01)}
+ if(H==='repartido'){scalp(1.08,1.3);crown({n:30,len:.11,r:.014,dirZ:.1,dirX:.75,lift:.16});
+   for(let i=0;i<7;i++)strand(-.012-i*.004,.138,.1-i*.02,.07,.012,-.25,.1,.75,i%2?hairDark:hairMat); // risca lateral
+   ring({len:.07,r:.013,sweep:.22});sideburns(.055,.011)}
+ if(H==='ondulado'){scalp(1.1,1.32);crown({n:32,len:.1,r:.016,dirZ:.55,wave:0});ring({n:48,len:.13,r:.016,wave:.35});sideburns(.09,.014)}
+ if(H==='cacheado'||H==='black-power'){const R=H==='black-power'?.15:.126,cy=H==='black-power'?.105:.095;
+   add(new THREE.SphereGeometry(R,28,20,0,Math.PI*2,0,1.32),hairDark,0,cy-.045,.01,1.05,.95,1.05);
+   for(let i=0;i<(H==='black-power'?110:84);i++){const a=i*2.399,th=.25+((i*37)%100)/100*1.25;
+     const x=Math.sin(a)*R*Math.sin(th)*1.02,y=cy-.045+R*.95*Math.cos(th),z=.01+Math.cos(a)*R*1.05*Math.sin(th);
+     if(z>.08&&y<.085)continue; // nunca sobre olhos/testa baixa
+     add(new THREE.TorusGeometry(.02,.0105,8,16),i%3?hairMat:hairLight,x,y,z,1,1,1,i,i*1.7,a)}}
+ if(H==='longo'){scalp(1.1,1.32);crown({n:30,len:.1,r:.015,dirZ:.5});ring({n:48,len:.16,r:.016,back:1.25});
+   for(const d of[-1,1])for(let i=0;i<6;i++)strand(d*(.105-i*.004),-.06-i*.07,.06-i*.028,.13,.017,d*.1,-1,-.12,i%2?hairMat:hairLight);
+   for(let i=-4;i<=4;i++)strand(i*.026,-.12-Math.abs(i)*.01,-.085,.3,.019,i*.05,-1,-.15,i%2?hairMat:hairDark)}
+ if(H==='moicano'){ring({n:40,len:.022,r:.009,front:.66,side:.95,back:1.1});
+   for(let i=0;i<14;i++){const z=.11-i*.016;strand((i%2?.012:-.012),.15-Math.abs(i-6.5)*.006,z,.11,.02,(i%2?.3:-.3),1,-.12,i%3?hairLight:hairMat)}}
+ if(H==='coque'){scalp(1.08,1.28);crown({n:28,len:.1,r:.013,dirZ:-.85,lift:.18});ring({len:.05,r:.012});
+   add(new THREE.SphereGeometry(.05,22,16),hairMat,0,.165,-.075,1,.92,1);
+   for(let i=0;i<10;i++)strand(Math.cos(i*2.4)*.032,.165+Math.sin(i*1.7)*.026,-.075+Math.sin(i*2.4)*.03,.04,.011,Math.cos(i),.4,Math.sin(i),hairLight)}
+ if(H==='mullet'){scalp(1.08,1.3);crown({len:.075,dirZ:.6});ring({len:.06,r:.013,back:1.2});
+   for(let i=-4;i<=4;i++)strand(i*.026,-.1-Math.abs(i)*.012,-.082,.26,.018,i*.05,-1,-.18,i%2?hairMat:hairDark);sideburns(.07,.012)}
+ if(H==='dreads'){scalp(1.1,1.26);
+   for(let i=0;i<26;i++){const a=i/26*Math.PI*2,x=Math.sin(a)*.1,z=.03+Math.cos(a)*.102;
+     if(Math.cos(a)>.45&&Math.abs(Math.sin(a))<.8)continue; // frente livre, sem cobrir olhos
+     strand(x,-.05,z,.27,.0145,Math.sin(a)*.18,-1,Math.cos(a)*.12,i%3?hairMat:hairDark);
+     strand(x*.92,.085,z*.92,.07,.013,Math.sin(a)*.5,-.55,Math.cos(a)*.4,hairLight)}}
+ if(H==='tranca'){scalp(1.08,1.28);crown({n:28,len:.1,r:.013,dirZ:-.85,lift:.18});ring({len:.05,r:.012});
+   for(let i=0;i<9;i++)strand(Math.sin(i*2.2)*.02,.075-i*.052,-.09-i*.006,.06,.02,Math.sin(i*2.2)*.55,-.8,-.25,i%2?hairLight:hairMat)}
+ // barba/bigode/cavanhaque: fios com volume, visiveis em pele escura e clara (brilho + espessura)
  const B=state.barba;
- if(B==='bigode'||B==='cavanhaque'){const mf=state.bigodeFormato||'natural',mr=mf==='grosso'?.0075:mf==='fino'?.0032:.0048,ml=mf==='guidao'?.038:.024;for(const d of[-1,1])lock(d*.016,-.047+(mf==='guidao'?.006:0),.132,ml,mr,0,0,Math.PI/2+d*(mf==='guidao'?.75:.18),beardMat)}
- if(B==='cavanhaque'){add(new THREE.SphereGeometry(.024,18,14),beardMat,0,-.088,.108,.72,1.05,.5);lock(0,-.074,.124,.018,.0045,0,0,0,beardMat)}
- if(B==='barba-curta'||B==='barba-cheia'||B==='barba-longa'){
-  const big=B!=='barba-curta',bf=state.barbaFormato||'natural',bsx=bf==='quadrada'?1.06:bf==='pontiaguda'?.78:bf==='arredondada'?1.0:.94,bsy=(big?1.08:.9)*(bf==='pontiaguda'?1.22:bf==='quadrada'?.92:1);add(new THREE.SphereGeometry(big?.104:.096,22,16),beardMat,0,big?-.105:-.09,.035,bsx,bsy,.88);
-  add(new THREE.SphereGeometry(.052,18,12),skinMat,0,-.082,.095,1.05,.82,.55);
-  for(const d of[-1,1])lock(d*.022,-.068,.132,.036,.011,0,0,Math.PI/2+d*.28,beardMat);
-  if(B==='barba-longa')for(let i=-3;i<=3;i++)lock(i*.02,-.24-Math.abs(i)*.008,.075,.17,.014,.06,0,i*.08,i%2?beardMat:hairDark)}
- if(B==='costeleta'){for(const d of[-1,1])for(let i=0;i<3;i++)lock(d*.1,-.035-i*.035,.045-i*.012,.055,.013,.05,0,d*.08,beardMat)}
+ const mustache=()=>{const mf=state.bigodeFormato||'natural';
+   const thick=mf==='grosso'?1.35:mf==='fino'?.62:1,reach=mf==='guidao'?1.45:1,lift=mf==='guidao'?.028:.004;
+   for(const d of[-1,1])for(let i=0;i<7;i++){const t=i/6;
+     strand(d*(.005+t*.036*reach),-.04-t*.009+lift*t*t,.152-t*.015,.04*reach,.0095*thick,
+       d*(.92),-.28+lift*14,-.18,beardMat)}
+   for(const d of[-1,1])strand(d*.008,-.036,.154,.022,.008*thick,d*.55,-.75,0,beardMat)}; // centro, sem tampar a boca
+ const beardStrands=(len=.07,r=.011,rows=3)=>{for(let row=0;row<rows;row++)
+   for(let i=0;i<22;i++){const a=(i/21-.5)*2.5; // arco mandibula frente->laterais
+     const x=Math.sin(a)*(.09-row*.006),y=-.09-row*.016-Math.cos(a)*.028,z=.03+Math.cos(a)*(.1-row*.008);
+     if(Math.abs(a)<.32&&row===0)continue; // boca livre
+     strand(x,y,z,len*(0.75+Math.cos(a)*.45),r,Math.sin(a)*.35,-1,Math.cos(a)*.22,beardMat)}};
+ if(B==='bigode')mustache();
+ if(B==='cavanhaque'){mustache();
+   for(let i=-5;i<=5;i++)strand(i*.007,-.098-Math.abs(i)*.002,.132-Math.abs(i)*.004,.034,.008,i*.08,-1,.1,beardMat);
+   for(const d of[-1,1])strand(d*.026,-.072,.134,.035,.008,d*.3,-1,.05,beardMat)}
+ if(B==='barba-curta'){mustache();beardStrands(.045,.0095,2);sideburns(.07,.012)}
+ if(B==='barba-cheia'){mustache();beardStrands(.055,.011,3);sideburns(.09,.014)}
+ if(B==='barba-longa'){mustache();beardStrands(.1,.012,4);sideburns(.1,.014);
+   for(let i=-4;i<=4;i++)strand(i*.018,-.19-Math.abs(i)*.01,.11-Math.abs(i)*.012,.13,.012,i*.08,-1,.08,beardMat)}
+ if(B==='costeleta'){for(const d of[-1,1])for(let i=0;i<6;i++)
+   strand(d*(.094-i*.003),.035-i*.026,.068-i*.014,.06,.013,d*.1,-1,-.05,i%2?beardMat:beardLight)}
 
  // acessorios: faixa, oculos, brinco, tatuagem, manguito
  const accMat=new THREE.MeshStandardMaterial({color:effColors()[1],roughness:.55});
@@ -628,7 +669,7 @@ const clock=new THREE.Clock();
     if(c==='flexao'){armL.rotation.z=1.25;armR.rotation.z=-1.25;armL.rotation.x=-.8;armR.rotation.x=-.8;model.position.y=.03+Math.abs(Math.sin(t*5))*.05*inten}
     if(c==='danca'){model.rotation.y=Math.sin(t*5)*.45*inten;overlay.rotation.y=model.rotation.y;if(headGroup)headGroup.rotation.y=model.rotation.y;armL.rotation.z=1.4+Math.sin(t*7);armR.rotation.z=-1.4-Math.sin(t*7)}}}
   if(A==='parado')ball.position.set(.55,.145+Math.abs(Math.sin(t*2))*.03,.25)}controls.update();renderer.render(scene,camera)})();
-const q=new URLSearchParams(location.search);if(q.get('cabelo'))state.cabelo=q.get('cabelo');if(q.get('expressao'))state.expressao=q.get('expressao');if(q.get('barba'))state.barba=q.get('barba');if(q.get('tab'))tab=q.get('tab');if(q.get('animacao'))state.animacao=q.get('animacao');if(q.get('oculos'))state.oculos=q.get('oculos');if(q.get('faixa'))state.faixa=q.get('faixa');if(q.get('cabelo'))state.cabelo=q.get('cabelo');if(q.get('piercing'))state.piercing=q.get('piercing');if(q.get('tatuagem')){state.tatuagem='desenho';state.tatuagemDesenho=q.get('tatuagem')}if(q.get('comemoracao')){state.comemoracao=q.get('comemoracao');state.animacao='comemoracao'}if(q.get('rosto')){try{Object.assign(state.rosto,JSON.parse(q.get('rosto')))}catch{}}render();resize();addEventListener('load',resize);setTimeout(resize,300);loadBase().then(()=>loadHead()).then(()=>{resize();if(q.get('zoom')==='rosto')$('btn-face').click();if(q.get('view')==='lado'){controls.autoRotate=false;camera.position.set(3.4,1.5,.4);controls.target.set(0,1.1,0)}if(q.get('importar')){const key=q.get('importar');cloudList(true).then(async list=>{const found=list.find(x=>x._key===key||x.id===key);
+const q=new URLSearchParams(location.search);if(q.get('pele'))state.pele=q.get('pele');if(q.get('bigode'))state.bigodeFormato=q.get('bigode');if(q.get('cabelo'))state.cabelo=q.get('cabelo');if(q.get('expressao'))state.expressao=q.get('expressao');if(q.get('barba'))state.barba=q.get('barba');if(q.get('tab'))tab=q.get('tab');if(q.get('animacao'))state.animacao=q.get('animacao');if(q.get('oculos'))state.oculos=q.get('oculos');if(q.get('faixa'))state.faixa=q.get('faixa');if(q.get('cabelo'))state.cabelo=q.get('cabelo');if(q.get('piercing'))state.piercing=q.get('piercing');if(q.get('tatuagem')){state.tatuagem='desenho';state.tatuagemDesenho=q.get('tatuagem')}if(q.get('comemoracao')){state.comemoracao=q.get('comemoracao');state.animacao='comemoracao'}if(q.get('rosto')){try{Object.assign(state.rosto,JSON.parse(q.get('rosto')))}catch{}}render();resize();addEventListener('load',resize);setTimeout(resize,300);loadBase().then(()=>loadHead()).then(()=>{resize();if(q.get('zoom')==='rosto')$('btn-face').click();if(q.get('view')==='lado'){controls.autoRotate=false;camera.position.set(3.4,1.5,.4);controls.target.set(0,1.1,0)}if(q.get('importar')){const key=q.get('importar');cloudList(true).then(async list=>{const found=list.find(x=>x._key===key||x.id===key);
    if(found){applySaved(found);tab='salvos';render();await loadBase();toast('Personagem do QR carregado: '+found.nome+' — baixe/copie p/ importar no jogo')}
    else toast('QR: personagem ainda não salvo no site')})}
   if(q.get('view')==='costas'){controls.autoRotate=false;camera.position.set(0,1.5,-4.2);controls.target.set(0,1.05,0)}}).catch(e=>{$('loading').textContent='Erro ao carregar molde: '+e.message});
