@@ -44,15 +44,15 @@ const BASES=[{id:'atual',nome:'Base Atual do jogo',desc:'Molde Açores original,
 {id:'v2',nome:'Molde V2 — roupa grudada',desc:'Roupa em malha própria com pesos do corpo.',file:'assets/molde-v2.glb'},
 {id:'v3',nome:'Molde V3 — última (0,5mm)',desc:'Última base feita: roupa a ~0,5mm do corpo + cabeça masculina MPFB CC0. Padrão do site.',file:'assets/molde-v3.glb'}];
 const state={nome:'Gabriel Costa',time:'Casa dos Açores A',customTime:'',posicao:'Ponteiro',numero:10,altura:1.85,cor1:'#111318',cor2:'#0FA84A',
-base:'v3',corpo:'atletico',massa:50,musculo:55,pele:'#c68642',olhos:'#3b2314',cabeloCor:'#1e1b18',cabelo:'curto',barba:'cavanhaque',expressao:'sorrindo',
-atributos:{ataque:5,defesa:3,levantamento:3,bloqueio:4},autoRotate:true,uniforme:'casa',tenisCor:'#0FA84A',joelheiraCor:'#111827',manguito:'nenhum',faixa:'nenhuma',tatuagem:'nenhuma',oculos:'nenhum',brinco:'nenhum',comemoracao:'punho',animacao:'parado',apelido:'',frase:'',clubeAnterior:'',historico:'',mao:'direita',alcance:2.35,salto:3.05};
+base:'v3',corpo:'atletico',massa:50,musculo:55,pele:'#c68642',olhos:'#3b2314',cabeloCor:'#1e1b18',cabelo:'curto',barba:'cavanhaque',expressao:'sorrindo',rosto:{largura:50,comprimento:50,mandibula:50,queixo:50,macas:50,testa:50,narizLargura:50,narizProjecao:50,olhosDistancia:50,olhosTamanho:50,sobrancelha:50,bocaLargura:50,labio:50,orelha:50,pescoco:50},
+atributos:{ataque:5,defesa:3,levantamento:3,bloqueio:4},autoRotate:true,uniforme:'casa',tenisCor:'#0FA84A',joelheiraCor:'#111827',manguito:'nenhum',faixa:'nenhuma',tatuagem:'nenhuma',oculos:'nenhum',brinco:'nenhum',comemoracao:'punho',comemoracaoIntensidade:70,animacao:'parado',cabeloRef:'curto',barbaCor:'#1e1b18',barbaFormato:'natural',barbaDensidade:80,bigodeFormato:'natural',tatuagemPosicao:'braco-direito',tatuagemTamanho:50,tatuagemGiro:0,tatuagemDesenho:'tribal',piercing:'nenhum',brincoLado:'esquerdo',oculosCor:'#111827',sorriso:60,dentes:'natural',medidas:{ombros:50,peito:50,cintura:50,quadril:50,braco:50,perna:50},vozTom:'normal',vozRitmo:50,apelido:'',frase:'',clubeAnterior:'',historico:'',mao:'direita',alcance:2.35,salto:3.05};
 let tab='identidade';
 const $=id=>document.getElementById(id);
 function toast(m){const t=$('toast');t.textContent=m;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),3500)}
 function slug(s){return(s||'atleta').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'atleta'}
 function team(){return TEAMS.find(t=>t.nome===state.time)}
 function teamName(){return state.time==='Personalizado'?(state.customTime.trim()||'Time Personalizado'):state.time}
-function payload(){return{id:slug(state.nome),nome:state.nome.trim()||'Atleta Sem Nome',time:teamName(),cor_primaria:state.cor1,cor_secundaria:state.cor2,posicao:state.posicao,numero:+state.numero||10,altura_m:+state.altura.toFixed(2),base_modelo:state.base,corpo:{tipo:state.corpo,massa:state.massa,musculo:state.musculo},aparencia:{pele:state.pele,olhos:state.olhos,cabelo_cor:state.cabeloCor,cabelo_tipo:state.cabelo,barba_tipo:state.barba,expressao:state.expressao},uniforme:state.uniforme,acessorios:{tenis_cor:state.tenisCor,joelheira_cor:state.joelheiraCor,manguito:state.manguito,faixa:state.faixa,tatuagem:state.tatuagem,oculos:state.oculos,brinco:state.brinco},comemoracao:state.comemoracao,apelido:state.apelido,frase_narrador:state.frase,clube_anterior:state.clubeAnterior,historico:state.historico,mao_dominante:state.mao,alcance_m:+state.alcance,salto_m:+state.salto,overall:overall(),atributos:{...state.atributos},pontos_totais:Object.values(state.atributos).reduce((a,b)=>a+b,0),criado_em:new Date().toISOString(),origem:'zacvolei-criador-web'}}
+function payload(){return{id:slug(state.nome),nome:state.nome.trim()||'Atleta Sem Nome',time:teamName(),cor_primaria:state.cor1,cor_secundaria:state.cor2,posicao:state.posicao,numero:+state.numero||10,altura_m:+state.altura.toFixed(2),base_modelo:state.base,corpo:{tipo:state.corpo,massa:state.massa,musculo:state.musculo,medidas:{...state.medidas}},aparencia:{pele:state.pele,olhos:state.olhos,cabelo_cor:state.cabeloCor,cabelo_tipo:state.cabelo,cabelo_referencia:state.cabeloRef,barba_tipo:state.barba,barba_cor:state.barbaCor,barba_formato:state.barbaFormato,barba_densidade:state.barbaDensidade,bigode_formato:state.bigodeFormato,expressao:state.expressao,sorriso:state.sorriso,dentes:state.dentes,rosto:{...state.rosto}},uniforme:state.uniforme,acessorios:{tenis_cor:state.tenisCor,joelheira_cor:state.joelheiraCor,manguito:state.manguito,faixa:state.faixa,tatuagem:state.tatuagem,tatuagem_posicao:state.tatuagemPosicao,tatuagem_tamanho:state.tatuagemTamanho,tatuagem_giro:state.tatuagemGiro,tatuagem_desenho:state.tatuagemDesenho,oculos:state.oculos,oculos_cor:state.oculosCor,brinco:state.brinco,brinco_lado:state.brincoLado,piercing:state.piercing},comemoracao:state.comemoracao,comemoracao_intensidade:state.comemoracaoIntensidade,apelido:state.apelido,frase_narrador:state.frase,voz_narrador:{tom:state.vozTom,ritmo:state.vozRitmo,frase:state.frase},clube_anterior:state.clubeAnterior,historico:state.historico,mao_dominante:state.mao,alcance_m:+state.alcance,salto_m:+state.salto,overall:overall(),atributos:{...state.atributos},pontos_totais:Object.values(state.atributos).reduce((a,b)=>a+b,0),criado_em:new Date().toISOString(),origem:'zacvolei-criador-web'}}
 function overall(){const a=Object.values(state.atributos);return Math.round(40+(a.reduce((x,y)=>x+y,0)/a.length/5)*59)}
 const API='https://zacvolei-default-rtdb.firebaseio.com/personagens_publicos';
 let cloudCache=null,cloudError='';
@@ -63,7 +63,7 @@ async function cloudSave(p){p.dono_hash=await sha(ownerToken());const key=p.id+'
 // THREE
 const stage=$('stage3d'),scene=new THREE.Scene();scene.fog=new THREE.Fog('#090d16',6,14);
 const camera=new THREE.PerspectiveCamera(40,1,.1,100);camera.position.set(0,1.45,4.7);
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;stage.appendChild(renderer.domElement);
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;stage.appendChild(renderer.domElement);
 const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.target.set(0,.95,0);controls.minDistance=1.2;controls.maxDistance=7;controls.maxPolarAngle=Math.PI/2-.02;controls.autoRotate=true;controls.autoRotateSpeed=1.1;
 scene.add(new THREE.HemisphereLight('#dbeafe','#0f172a',.9));
 const key=new THREE.DirectionalLight('#fff',2.2);key.position.set(3,5,4);key.castShadow=true;key.shadow.mapSize.set(1024,1024);scene.add(key);
@@ -74,7 +74,7 @@ const grid=new THREE.GridHelper(10,20,'#10b981','#1e293b');grid.position.y=.002;
 const pad=new THREE.Mesh(new THREE.CylinderGeometry(.68,.74,.03,48),new THREE.MeshStandardMaterial({color:'#111827',roughness:.4,metalness:.5}));pad.position.y=.015;pad.receiveShadow=true;scene.add(pad);
 const ball=new THREE.Mesh(new THREE.SphereGeometry(.115,24,24),new THREE.MeshStandardMaterial({color:'#f8fafc',roughness:.45}));ball.position.set(.55,.145,.25);ball.castShadow=true;scene.add(ball);
 let model=null,mats={},bones={},overlay=new THREE.Group(),escudoMesh=null,baseHeight=1.85,headGroup=null,headMats={};
-async function loadHead(){if(headGroup||!window.ZAC_ASSETS['assets/cabeca-mpfb.glb'])return;const bin=Uint8Array.from(atob(window.ZAC_ASSETS['assets/cabeca-mpfb.glb']),c=>c.charCodeAt(0));const g=await loader.parseAsync(bin.buffer,'');headGroup=g.scene;headGroup.traverse(o=>{if(o.isMesh){o.castShadow=true;headMats[o.material.name]=o.material}});scene.add(headGroup);applyLook()}
+async function loadHead(){if(headGroup||!window.ZAC_ASSETS['assets/cabeca-mpfb.glb'])return;const bin=Uint8Array.from(atob(window.ZAC_ASSETS['assets/cabeca-mpfb.glb']),c=>c.charCodeAt(0));const g=await loader.parseAsync(bin.buffer,'');headGroup=g.scene;headGroup.traverse(o=>{if(o.isMesh){o.castShadow=true;headMats[o.material.name]=o.material;o.userData.orig=o.geometry.attributes.position.array.slice()}});scene.add(headGroup);applyLook()}
 const loader=new GLTFLoader();
 function effColors(){return state.uniforme==='casa'?[state.cor1,state.cor2]:[state.cor2,state.cor1]}
 function jerseyTexture(){const[ec1,ec2]=effColors();const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle=ec1;x.fillRect(0,0,512,512);
@@ -90,37 +90,67 @@ function applyLook(){if(!model)return;
   if(n.includes('tenis'))m.color.set(state.tenisCor);
   if(n.includes('meia'))m.color.set('#f8fafc');
   if(n.includes('joelheira'))m.color.set(state.joelheiraCor);}
- const s=state.altura/baseHeight,w=.82+(state.massa/100)*.45+(state.musculo/100)*.18;
+ const s=state.altura/baseHeight,md=state.medidas||{},w=(.82+(state.massa/100)*.45+(state.musculo/100)*.18)*(0.92+((md.cintura??50)/100)*.16);
  model.scale.set(w,s,w);
- if(bones.chest)bones.chest.scale.setScalar(1+(state.musculo-50)/220);
- if(bones.hips)bones.hips.scale.setScalar(1+(state.massa-50)/260);
+ if(bones.chest)bones.chest.scale.set(1+(state.musculo-50)/220+((md.ombros??50)-50)/300,1+(state.musculo-50)/260,1+((md.peito??50)-50)/260);
+ if(bones.hips)bones.hips.scale.set(1+(state.massa-50)/260+((md.quadril??50)-50)/300,1,1+((md.quadril??50)-50)/340);
  if(headGroup){headGroup.scale.set(w*1.18,s,w*1.06);headGroup.position.y=.03;headGroup.rotation.y=model.rotation.y;
   if(headMats.cabeca_pele)headMats.cabeca_pele.color.set(state.pele);
-  if(headMats.cabeca_pelo)headMats.cabeca_pelo.color.set(state.cabeloCor)}
+  if(headMats.cabeca_pelo)headMats.cabeca_pelo.color.set(state.cabeloCor);deformHead()}
  buildOverlay();updateHUD()}
+function deformHead(){if(!headGroup)return;const R=state.rosto,v=k=>(R[k]-50)/50,g=(x,c,w)=>Math.exp(-((x-c)*(x-c))/(2*w*w));
+ headGroup.traverse(o=>{if(!o.isMesh||!o.userData.orig)return;const pos=o.geometry.attributes.position,orig=o.userData.orig;
+  for(let i=0;i<pos.count;i++){let x=orig[i*3],y=orig[i*3+1],z=orig[i*3+2];const ax=Math.abs(x),front=Math.max(0,Math.min(1,(z-.02)/.12));
+   // largura geral + macas + mandibula (zonas por altura)
+   x*=1+v('largura')*.14*g(y,1.65,.13)+v('macas')*.16*g(y,1.645,.035)*(ax>.035?1:.3)+v('mandibula')*.20*g(y,1.575,.045)*(ax>.02?1:.2);
+   // comprimento rosto/testa: estica acima dos olhos e abaixo
+   y+=v('comprimento')*.018*g(y,1.60,.09)*(y<1.67?-1:1)+v('testa')*.02*g(y,1.75,.05);
+   // queixo projecao/comprimento
+   const chin=g(y,1.555,.03)*g(x,0,.045);z+=v('queixo')*.022*chin*front;y-=Math.max(0,v('queixo'))*.012*chin;
+   // nariz largura/projecao (centro, frente, y~1.63)
+   const nose=g(x,0,.028)*g(y,1.635,.045)*front;x*=1+v('narizLargura')*.35*nose;z+=v('narizProjecao')*.028*nose;
+   // olhos distancia/tamanho (so malha olhos/cilios/sobrancelha e pele ao redor)
+   const eye=g(y,1.688,.028)*front*(ax>.012&&ax<.07?1:0);
+   if(eye){const cx=Math.sign(x)*.032;x=cx+(x-cx)*(1+v('olhosTamanho')*.28)+Math.sign(x)*v('olhosDistancia')*.012*eye;
+    y=1.688+(y-1.688)*(1+v('olhosTamanho')*.22)}
+   // sobrancelha altura
+   if(o.name.includes('sobrancelha'))y+=v('sobrancelha')*.014;
+   // boca largura/labio
+   const mouth=g(y,1.60,.022)*front;x*=1+v('bocaLargura')*.30*mouth*g(x,0,.05);z+=v('labio')*.014*mouth*g(x,0,.04);
+   // orelha tamanho (lateral baixa)
+   const ear=g(ax,.082,.018)*g(y,1.66,.045);x+=Math.sign(x)*v('orelha')*.012*ear;
+   // pescoco largura
+   if(y<1.575)x*=1+v('pescoco')*.18*g(y,1.55,.03);
+   pos.setXYZ(i,x,y,z)}
+  pos.needsUpdate=true;o.geometry.computeVertexNormals()})}
 function headPos(){return new THREE.Vector3(0,1.665,.045)}
 function buildOverlay(){overlay.clear();if(!model)return;scene.add(overlay);
- const w=.82+(state.massa/100)*.45+(state.musculo/100)*.18,sc=state.altura/baseHeight;
+ const w=(.82+(state.massa/100)*.45+(state.musculo/100)*.18)*(0.92+(((state.medidas||{}).cintura??50)/100)*.16),sc=state.altura/baseHeight;
  overlay.scale.set(w,sc,w);overlay.position.y=.03;overlay.rotation.y=model.rotation.y;
  const hp=headPos();
  const hairMat=new THREE.MeshStandardMaterial({color:state.cabeloCor,roughness:.82});
  const hairLight=new THREE.MeshStandardMaterial({color:new THREE.Color(state.cabeloCor).lerp(new THREE.Color('#ffffff'),.07),roughness:.95});
  const hairDark=new THREE.MeshStandardMaterial({color:new THREE.Color(state.cabeloCor).multiplyScalar(.68),roughness:.9});
- const beardMat=new THREE.MeshStandardMaterial({color:state.cabeloCor,roughness:.92});
+ const beardMat=new THREE.MeshStandardMaterial({color:state.barbaCor||state.cabeloCor,roughness:.92,transparent:(state.barbaDensidade??80)<100,opacity:.35+((state.barbaDensidade??80)/100)*.65});
  const skinMat=new THREE.MeshStandardMaterial({color:state.pele,roughness:.62});
  const skinShade=new THREE.MeshStandardMaterial({color:new THREE.Color(state.pele).multiplyScalar(.8),roughness:.68});
  const add=(geo,mat,x,y,z,sx=1,sy=1,sz=1,rx=0,ry=0,rz=0)=>{const m=new THREE.Mesh(geo,mat);m.position.set(hp.x+x,hp.y+y,hp.z+z);m.scale.set(sx,sy,sz);m.rotation.set(rx,ry,rz);m.castShadow=true;overlay.add(m);return m};
  const lock=(x,y,z,len,r,rx=0,ry=0,rz=0,mat=hairMat)=>add(new THREE.CapsuleGeometry(r,len,5,12),mat,x,y,z,1,1,.72,rx,ry,rz);
  const E=state.expressao||'sorrindo';
  // rosto realista MPFB CC0 (cabeca-mpfb.glb): olhos/sobrancelhas/cilios da malha; aqui so iris na cor escolhida + expressao sutil
-  for(const d of[-1,1]){add(new THREE.SphereGeometry(.0105,16,12),new THREE.MeshStandardMaterial({color:state.olhos,roughness:.18}),d*.032,.023,.139,1,1,.45);
-  add(new THREE.SphereGeometry(.0038,12,10),new THREE.MeshStandardMaterial({color:'#090909',roughness:.15}),d*.032,.023,.146,1,1,.4)}
+  for(const d of[-1,1]){add(new THREE.SphereGeometry(.0105*(1+(state.rosto.olhosTamanho-50)/180),16,12),new THREE.MeshStandardMaterial({color:state.olhos,roughness:.18}),d*(.032+(state.rosto.olhosDistancia-50)*.00024),.023,.139,1,1,.45);
+  add(new THREE.SphereGeometry(.0038,12,10),new THREE.MeshStandardMaterial({color:'#090909',roughness:.15}),d*(.032+(state.rosto.olhosDistancia-50)*.00024),.023,.146,1,1,.4)}
  add(new THREE.CylinderGeometry(.052,.062,.16,20),skinMat,0,-.13,.015,1,1,.88);
  const lipLine=new THREE.MeshStandardMaterial({color:'#7c4038',roughness:.65});
- if(E==='rindo'){add(new THREE.SphereGeometry(.02,18,14),new THREE.MeshStandardMaterial({color:'#4a1f1c',roughness:.75}),0,-.062,.128,1.1,.72,.3);
-  add(new THREE.SphereGeometry(.018,16,10),new THREE.MeshStandardMaterial({color:'#fff8ea',roughness:.35}),0,-.053,.138,1.05,.34,.26)}
- else if(E!=='neutro'){const lift=E==='sorrindo'?.007:E==='triste'?-.007:0,ang=E==='sorrindo'?.45:E==='triste'?-.45:.15;
-  for(const d of[-1,1])lock(d*.026,-.058+lift/2,.132,.014,.0026,0,0,Math.PI/2-d*ang,lipLine)}
+ const sm=(state.sorriso??60)/100;
+ if(E==='rindo'||(E==='sorrindo'&&sm>.72&&state.dentes!=='nenhum')){add(new THREE.SphereGeometry(.02,18,14),new THREE.MeshStandardMaterial({color:'#4a1f1c',roughness:.75}),0,-.062,.128,1.1,.72,.3);
+  if(state.dentes!=='nenhum'){const tc=state.dentes==='branco'?'#ffffff':state.dentes==='falha'?'#f3e5c3':'#fff8ea';
+   add(new THREE.SphereGeometry(.018,16,10),new THREE.MeshStandardMaterial({color:tc,roughness:.35}),0,-.053,.138,state.dentes==='falha'?.72:1.05,.34,.26);
+   for(let i=-2;i<=2;i++)lock(i*.009,-.053,.147,.007,.0009,0,0,0,new THREE.MeshStandardMaterial({color:'#d8cbb8'}));
+   if(state.dentes==='aparelho'){lock(0,-.053,.15,.032,.0016,0,0,Math.PI/2,new THREE.MeshStandardMaterial({color:'#cbd5e1',metalness:.9,roughness:.2}));
+    for(let i=-2;i<=2;i++)add(new THREE.BoxGeometry(.006,.006,.002),new THREE.MeshStandardMaterial({color:'#94a3b8',metalness:.9,roughness:.25}),i*.013,-.053,.151)}}}
+ else if(E!=='neutro'||sm>.15){const lift=E==='triste'?-.007:sm*.012,ang=E==='triste'?-.45:.12+sm*.5;
+  for(const d of[-1,1])lock(d*(.018+sm*.014),-.06+lift/2,.132,.012+sm*.012,.0026,0,0,Math.PI/2-d*ang,lipLine)}
  // cabelo volumoso em mechas (referencia ZacMesh ciclo 174), substituindo a faixa do molde
  const H=state.cabelo;
  const cap=(y=.125,z=-.04,r=.098,sx=1.0,sy=.58,sz=1.02,mat=hairMat)=>add(new THREE.SphereGeometry(r*1.15,24,18),mat,0,y-.012,z+.028,sx*1.04,sy*1.12,sz*1.06);
@@ -146,12 +176,23 @@ function buildOverlay(){overlay.clear();if(!model)return;scene.add(overlay);
  if(H==='coque'){cap(0.070,0.031,.106,1.04,.78,1.1);fringe(7,.068,.134,.028,.014);sides(.055,.03,.015);
   add(new THREE.SphereGeometry(.052,20,16),hairMat,0,.185,-.075,1,.92,1);
   for(let i=0;i<6;i++)lock(Math.cos(i)*.025,.185+Math.sin(i*2)*.018,-.075+Math.sin(i)*.02,.035,.012,i,i,0,hairLight)}
+ if(H==='buzz'){cap(0.064,0.012,.096,1.0,.52,1.0,hairDark)}
+ if(H==='militar'){cap(0.070,0.025,.1,1.0,.66,1.02);topLocks(7,.118,.045,.013);fringe(7,.07,.128,.018,.011)}
+ if(H==='franja'){cap(0.078,0.03,.108,1.08,.8,1.1);for(let i=-3;i<=3;i++)lock(i*.024,.045,.14,.055,.015,.25,0,i*.08,i%2?hairMat:hairDark);sides(.06,.025,.016)}
+ if(H==='topete'){cap(0.07,0.03,.104,1.02,.72,1.06);for(let i=0;i<7;i++)lock((i-3)*.02,.155-Math.abs(i-3)*.006,.075,.07,.019,-.55,0,(i-3)*.12,i%2?hairLight:hairMat);sides(.04,.04,.012)}
+ if(H==='repartido'){cap(0.074,0.035,.108,1.08,.82,1.12);for(let i=0;i<8;i++){const d=i<4?-1:1;lock(d*(.018+(i%4)*.02),.13,.07-(i%4)*.018,.075,.016,.8,d*.5,d*.65,i%2?hairMat:hairLight)}sides(.07,.03,.016)}
+ if(H==='mullet'){cap(0.072,0.03,.104,1.04,.76,1.08);topLocks(8,.125,.06,.016);fringe(7,.066,.132,.03,.014);
+  for(let i=-3;i<=3;i++)lock(i*.028,-.13-Math.abs(i)*.01,-.1,.24,.022,.05,0,i*.06,i%2?hairMat:hairDark);sides(.1,.0,.018)}
+ if(H==='dreads'){add(new THREE.SphereGeometry(.104,24,18),hairDark,0,.128,-.028,1.02,.62,1.02);for(let i=0;i<16;i++){const a=i/16*Math.PI*2,x=Math.cos(a)*.105,z=Math.sin(a)*.1-.01;
+   if(z>.075&&Math.abs(x)<.07)continue;lock(x,-.06,z,.24,.014,.06,0,Math.cos(a)*.18,i%3?hairMat:hairDark)}}
+ if(H==='tranca'){cap(0.072,0.03,.106,1.05,.8,1.1);fringe(7,.068,.132,.026,.013);
+  for(let i=0;i<7;i++)lock(Math.sin(i*2.2)*.018,.08-i*.055,-.125-i*.006,.055,.02,.5,0,Math.sin(i*2.2)*.5,i%2?hairLight:hairMat)}
  // barba/bigode/cavanhaque ancorados no rosto real
  const B=state.barba;
- if(B==='bigode'||B==='cavanhaque'){for(const d of[-1,1])lock(d*.016,-.047,.132,.024,.0048,0,0,Math.PI/2+d*.18,beardMat)}
+ if(B==='bigode'||B==='cavanhaque'){const mf=state.bigodeFormato||'natural',mr=mf==='grosso'?.0075:mf==='fino'?.0032:.0048,ml=mf==='guidao'?.038:.024;for(const d of[-1,1])lock(d*.016,-.047+(mf==='guidao'?.006:0),.132,ml,mr,0,0,Math.PI/2+d*(mf==='guidao'?.75:.18),beardMat)}
  if(B==='cavanhaque'){add(new THREE.SphereGeometry(.024,18,14),beardMat,0,-.088,.108,.72,1.05,.5);lock(0,-.074,.124,.018,.0045,0,0,0,beardMat)}
  if(B==='barba-curta'||B==='barba-cheia'||B==='barba-longa'){
-  const big=B!=='barba-curta';add(new THREE.SphereGeometry(big?.104:.096,22,16),beardMat,0,big?-.105:-.09,.035,.94,big?1.08:.9,.88);
+  const big=B!=='barba-curta',bf=state.barbaFormato||'natural',bsx=bf==='quadrada'?1.06:bf==='pontiaguda'?.78:bf==='arredondada'?1.0:.94,bsy=(big?1.08:.9)*(bf==='pontiaguda'?1.22:bf==='quadrada'?.92:1);add(new THREE.SphereGeometry(big?.104:.096,22,16),beardMat,0,big?-.105:-.09,.035,bsx,bsy,.88);
   add(new THREE.SphereGeometry(.052,18,12),skinMat,0,-.082,.095,1.05,.82,.55);
   for(const d of[-1,1])lock(d*.022,-.068,.132,.036,.011,0,0,Math.PI/2+d*.28,beardMat);
   if(B==='barba-longa')for(let i=-3;i<=3;i++)lock(i*.02,-.24-Math.abs(i)*.008,.075,.17,.014,.06,0,i*.08,i%2?beardMat:hairDark)}
@@ -160,17 +201,34 @@ function buildOverlay(){overlay.clear();if(!model)return;scene.add(overlay);
  // acessorios: faixa, oculos, brinco, tatuagem, manguito
  const accMat=new THREE.MeshStandardMaterial({color:effColors()[1],roughness:.55});
  if(state.faixa!=='nenhuma')add(new THREE.TorusGeometry(.104,.018,10,32),state.faixa==='branca'?new THREE.MeshStandardMaterial({color:'#f8fafc'}):accMat,0,.078,-.005,1,1,1.08,Math.PI/2.25,0,0);
- if(state.oculos!=='nenhum'){const gm=new THREE.MeshStandardMaterial({color:'#111827',roughness:.35,metalness:.4});
+ if(state.oculos!=='nenhum'){const gm=new THREE.MeshStandardMaterial({color:state.oculosCor||'#111827',roughness:.35,metalness:.4});
   for(const d of[-1,1]){add(new THREE.TorusGeometry(.027,.004,8,24),gm,d*.04,.023,.142,1.15,.82,1);
    if(state.oculos==='escuro')add(new THREE.SphereGeometry(.026,16,12),new THREE.MeshStandardMaterial({color:'#111827',roughness:.15,transparent:true,opacity:.88}),d*.04,.023,.14,1.12,.78,.25);
    lock(d*.075,.018,.07,.07,.003,Math.PI/2,0,d*.2,gm)}
   lock(0,.03,.144,.025,.003,0,0,Math.PI/2,gm)}
- if(state.brinco!=='nenhum')add(new THREE.TorusGeometry(state.brinco==='argola'?.014:.007,.003,8,20),new THREE.MeshStandardMaterial({color:'#f5c542',metalness:.85,roughness:.25}),-.102,-.045,.025);
- if(state.tatuagem!=='nenhuma'){const tm=new THREE.MeshStandardMaterial({color:'#1f2937',roughness:.8});
-  if(state.tatuagem==='braco'){add(new THREE.TorusGeometry(.052,.012,8,24),tm,-.5,-.285,.02,1,1,1,0,0,Math.PI/2);
-   add(new THREE.SphereGeometry(.028,12,10),tm,-.56,-.285,.065,1,1,.3)}
-  if(state.tatuagem==='pescoco')add(new THREE.SphereGeometry(.02,12,10),tm,.055,-.19,.075,1,1.3,.3);
-  if(state.tatuagem==='perna')add(new THREE.TorusGeometry(.062,.013,8,24),tm,-.1,-1.02,.02,1,1,1,Math.PI/2,0,0)}
+ if(state.brinco!=='nenhum'){const bs=state.brincoLado==='direito'?1:-1;add(new THREE.TorusGeometry(state.brinco==='argola'?.014:.007,.003,8,20),new THREE.MeshStandardMaterial({color:'#f5c542',metalness:.85,roughness:.25}),bs*.102,-.045,.025)}
+ if(state.piercing&&state.piercing!=='nenhum'){const pm=new THREE.MeshStandardMaterial({color:'#e2e8f0',metalness:.9,roughness:.2});
+  if(state.piercing==='nariz')add(new THREE.TorusGeometry(.007,.0022,8,18),pm,-.018,-.018,.148);
+  if(state.piercing==='sobrancelha')add(new THREE.TorusGeometry(.008,.0022,8,18),pm,.045,.052,.14,1,1,1,0,0,.4);
+  if(state.piercing==='labio')add(new THREE.SphereGeometry(.0045,12,10),pm,-.026,-.082,.13);
+  if(state.piercing==='orelha'){add(new THREE.TorusGeometry(.009,.0025,8,18),pm,-.104,.018,.025);add(new THREE.SphereGeometry(.004,10,8),pm,-.104,-.012,.03)}}
+ if(state.tatuagem!=='nenhuma'||window.__tattooImg){const tp=state.tatuagemPosicao||'braco-direito',ts=.55+((state.tatuagemTamanho??50)/100)*1.1;
+  const POS={'braco-direito':[.52,-.285,.075,0],'braco-esquerdo':[-.52,-.285,.075,0],'antebraco-direito':[.68,-.42,.06,0],'antebraco-esquerdo':[-.68,-.42,.06,0],
+   'pescoco':[.055,-.19,.085,-.25],'peito':[-.09,-.43,.19,-.15],'costas':[0,-.43,-.13,Math.PI],'perna-direita':[.11,-1.02,.085,0],'perna-esquerda':[-.11,-1.02,.085,0]};
+  const pp=POS[tp]||POS['braco-direito'];let tex;
+  if(window.__tattooImg){tex=new THREE.TextureLoader().load(window.__tattooImg)}
+  else{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.clearRect(0,0,256,256);
+   x.strokeStyle=x.fillStyle='#172033';x.lineWidth=13;x.lineCap='round';const d=state.tatuagemDesenho||'tribal';
+   if(d==='raio'){x.beginPath();x.moveTo(150,18);x.lineTo(72,150);x.lineTo(128,150);x.lineTo(96,238);x.lineTo(196,104);x.lineTo(136,104);x.closePath();x.fill()}
+   else if(d==='estrela'){x.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?48:108,px=128+Math.cos(a)*r,py=128+Math.sin(a)*r;i?x.lineTo(px,py):x.moveTo(px,py)}x.closePath();x.fill()}
+   else if(d==='coracao'){x.beginPath();x.moveTo(128,225);x.bezierCurveTo(20,150,35,35,92,35);x.bezierCurveTo(118,35,128,58,128,72);x.bezierCurveTo(128,58,140,35,166,35);x.bezierCurveTo(223,35,236,150,128,225);x.fill()}
+   else if(d==='bola'){x.lineWidth=9;x.beginPath();x.arc(128,128,96,0,7);x.stroke();x.beginPath();for(let i=0;i<5;i++){const a=-Math.PI/2+i*1.256,px=128+Math.cos(a)*48,py=128+Math.sin(a)*48;i?x.lineTo(px,py):x.moveTo(px,py)}x.closePath();x.fill();
+    for(let i=0;i<5;i++){const a=-Math.PI/2+i*1.256;x.beginPath();x.moveTo(128+Math.cos(a)*48,128+Math.sin(a)*48);x.lineTo(128+Math.cos(a)*96,128+Math.sin(a)*96);x.stroke()}}
+   else{for(let i=0;i<5;i++){x.beginPath();x.arc(128,128,28+i*20,Math.PI*(.15+i*.12),Math.PI*(1.25+i*.1));x.stroke()}}
+   tex=new THREE.CanvasTexture(c)}
+  tex.colorSpace=THREE.SRGBColorSpace;
+  const tm2=new THREE.Mesh(new THREE.PlaneGeometry(.14*ts,.14*ts),new THREE.MeshBasicMaterial({map:tex,transparent:true,polygonOffset:true,polygonOffsetFactor:-2}));
+  tm2.position.set(hp.x+pp[0],hp.y+pp[1],hp.z+pp[2]-.045);tm2.rotation.set(0,pp[3],(state.tatuagemGiro||0)*Math.PI/180);overlay.add(tm2)}
  if(state.manguito!=='nenhum'){const mm=new THREE.MeshStandardMaterial({color:state.manguito==='branco'?'#f8fafc':effColors()[1],roughness:.75});
   for(const d of[-1,1]){const m=add(new THREE.CapsuleGeometry(.056,.2,6,16),mm,d*.5,-.285,.01,1,1,.82);m.rotation.z=Math.PI/2}}
  // numero legivel em placa no peito e costas (UV do molde cortava)
@@ -204,6 +262,51 @@ async function loadBase(){ $('loading').classList.remove('hidden');
 function updateHUD(){$('hud-name').textContent=state.nome||'Atleta Sem Nome';$('hud-meta').textContent=`${teamName()} • ${state.posicao} • #${state.numero} • ${BASES.find(b=>b.id===state.base).nome}`;$('hud-height').textContent=state.altura.toFixed(2)+'m';$('hud-ovr').textContent=overall();
  const t=team(),img=$('hud-escudo');if(t&&t.escudo&&state.time!=='Personalizado'){img.src='data:image/jpeg;base64,'+window.ZAC_ASSETS[t.escudo];img.classList.remove('hidden')}else img.classList.add('hidden');
  const j=$('json-preview');if(j)j.textContent=JSON.stringify(payload(),null,2)}
+// IDENTIDADE 1-12: analise local da selfie (consentimento, nada sobe)
+function _avgColor(data,idx){let R=0,G=0,B=0,n=0;for(const i of idx){R+=data[i];G+=data[i+1];B+=data[i+2];n++}
+ return n?'#'+[R,G,B].map(v=>Math.round(v/n).toString(16).padStart(2,'0')).join(''):null}
+async function analyzeSelfie(){
+ if(!window.__selfie){toast('Envie a selfie primeiro');return}
+ const img=new Image();await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src=window.__selfie});
+ const W=240,H=300,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ const sc=Math.max(W/img.width,H/img.height);x.drawImage(img,(W-img.width*sc)/2,(H-img.height*sc)/2,img.width*sc,img.height*sc);
+ const d=x.getImageData(0,0,W,H).data,skin=[];
+ const isSkin=(r,g,b)=>r>60&&g>35&&b>18&&r>g&&g>=b&&r-b>18&&r-b<130&&Math.max(r,g,b)-Math.min(r,g,b)>18;
+ let minX=W,maxX=0,minY=H,maxY=0;const rowMin=new Array(H).fill(W),rowMax=new Array(H).fill(-1);
+ for(let yy=0;yy<H;yy++)for(let xx=0;xx<W;xx++){const i=(yy*W+xx)*4;if(isSkin(d[i],d[i+1],d[i+2])){skin.push(i);
+   if(xx<minX)minX=xx;if(xx>maxX)maxX=xx;if(yy<minY)minY=yy;if(yy>maxY)maxY=yy;
+   if(xx<rowMin[yy])rowMin[yy]=xx;if(xx>rowMax[yy])rowMax[yy]=xx}}
+ if(skin.length<400||maxX<=minX){toast('Não achei o rosto na foto — use selfie de frente, boa luz, rosto no centro');return}
+ const fw=maxX-minX,fh=maxY-minY,cx=(minX+maxX)/2;
+ const widthAt=f=>{const yy=Math.min(H-1,Math.max(0,Math.round(minY+fh*f)));let best=0;
+  for(let k=-4;k<=4;k++){const y2=yy+k;if(y2>=0&&y2<H&&rowMax[y2]>=0)best=Math.max(best,rowMax[y2]-rowMin[y2])}return best/fw};
+ const clamp=v=>Math.max(5,Math.min(95,Math.round(v)));
+ state.rosto.largura=clamp(50+(fw/fh-.72)*95);
+ state.rosto.comprimento=clamp(50+(fh/fw-1.32)*70);
+ state.rosto.mandibula=clamp(50+(widthAt(.82)-.72)*130);
+ state.rosto.macas=clamp(50+(widthAt(.52)-.9)*150);
+ state.rosto.testa=clamp(50+(widthAt(.16)-.8)*120);
+ state.rosto.queixo=clamp(50+(widthAt(.96)-.42)*110);
+ // olhos/boca: regioes escuras dentro do rosto (heuristica local)
+ const dark=(y0,y1,x0,x1)=>{let n=0,t=0;for(let yy=y0;yy<y1;yy++)for(let xx=x0;xx<x1;xx++){const i=(yy*W+xx)*4;
+   t++;if(d[i]+d[i+1]+d[i+2]<240)n++}return t?n/t:0};
+ const eyeY=Math.round(minY+fh*.38),mouthY=Math.round(minY+fh*.78);
+ state.rosto.olhosTamanho=clamp(42+dark(eyeY-8,eyeY+8,minX+fw*.18,maxX-fw*.18)*260);
+ state.rosto.bocaLargura=clamp(40+dark(mouthY-6,mouthY+8,minX+fw*.3,maxX-fw*.3)*240);
+ if('FaceDetector' in window){try{const faces=await new FaceDetector({fastMode:true}).detect(c);
+  if(faces.length&&faces[0].landmarks){const lm=faces[0].landmarks,eyes=lm.filter(l=>l.type==='eye'),mouth=lm.find(l=>l.type==='mouth');
+   if(eyes.length===2)state.rosto.olhosDistancia=clamp(50+(Math.abs(eyes[0].locations[0].x-eyes[1].locations[0].x)/fw-.42)*180);
+   if(mouth)state.sorriso=clamp(55)}}catch(e){}}
+ // tons: pele (centro do rosto) e cabelo (acima do rosto)
+ const skinIdx=skin.filter(i=>{const px=(i/4)%W,py=Math.floor(i/4/W);return Math.abs(px-cx)<fw*.22&&py>minY+fh*.35&&py<minY+fh*.72});
+ const pele=_avgColor(d,skinIdx);if(pele)state.pele=pele;
+ const hairIdx=[];for(let yy=Math.max(0,minY-46);yy<minY+8;yy++)for(let xx=Math.round(cx-fw*.32);xx<cx+fw*.32;xx++){
+  if(xx<0||xx>=W||yy<0)continue;const i=(yy*W+xx)*4;if(d[i]+d[i+1]+d[i+2]<430)hairIdx.push(i)}
+ const hc=_avgColor(d,hairIdx);if(hc){state.cabeloCor=hc;state.barbaCor=hc}
+ window.__selfieMsg='Sugestão aplicada da selfie (análise só neste aparelho). Ajuste os sliders comparando foto x personagem.';
+ render();applyLook();toast(window.__selfieMsg)}
+function captureCompare(){try{renderer.render(scene,camera);window.__snapshot=renderer.domElement.toDataURL('image/png')}catch(e){window.__snapshot=''}
+ if(tab==='aparencia')render()}
 // UI
 const TABS=[['identidade','1. Identidade'],['aparencia','2. Aparência'],['atributos','3. Atributos'],['salvos','4. Salvos']];
 function renderTabs(){$('tabs').innerHTML=TABS.map(([id,n])=>`<button data-tab="${id}" class="py-2.5 px-1 rounded-xl text-[11px] sm:text-sm font-bold ${tab===id?'bg-emerald-500 text-slate-950':'text-slate-300 hover:bg-slate-800'}">${n}</button>`).join('');
@@ -239,6 +342,12 @@ function render(){renderTabs();const p=$('panel');
  <div class="grid sm:grid-cols-2 gap-3"><div><label>Apelido</label><input type="text" id="f-apelido" value="${state.apelido.replace(/"/g,'&quot;')}" placeholder="Ex: Zazack"></div>
  <div><label>Clube anterior</label><input type="text" id="f-clube" value="${state.clubeAnterior.replace(/"/g,'&quot;')}"></div></div>
  <div><label>Frase do narrador</label><input type="text" id="f-frase" value="${state.frase.replace(/"/g,'&quot;')}" placeholder="Ex: Pega lá!"></div>
+ <div class="bg-slate-800/50 border border-slate-700/70 rounded-2xl p-4 space-y-3"><label>Voz do narrador (nome/frase)</label>
+ ${chips('vozTom',[['grave','Grave'],['normal','Normal'],['aguda','Aguda'],['animada','Animada']])}
+ <div><div class="flex justify-between"><label>Ritmo da voz</label><b class="text-emerald-400 text-xs">${state.vozRitmo}</b></div>
+ <input type="range" min="0" max="100" value="${state.vozRitmo}" data-range-state="vozRitmo"></div>
+ <button id="btn-voz" class="chip w-full py-2.5">Ouvir prévia da voz</button>
+ <p class="text-xs text-slate-400">Prévia no aparelho; tom/ritmo/frase salvam no personagem p/ o jogo usar.</p></div>
  <div><label>Histórico</label><input type="text" id="f-hist" value="${state.historico.replace(/"/g,'&quot;')}" placeholder="Títulos, temporadas..."></div>
  <div><label>Mão dominante</label>${chips('mao',[['direita','Direita'],['esquerda','Esquerda']])}</div>
  <div class="grid grid-cols-2 gap-3"><div><label>Alcance (m)</label><input type="number" step="0.01" id="f-alcance" value="${state.alcance}"></div>
@@ -254,6 +363,9 @@ function render(){renderTabs();const p=$('panel');
   $('f-altura').oninput=e=>{state.altura=+e.target.value;applyLook();render()};
   for(const[id,k]of[['f-apelido','apelido'],['f-clube','clubeAnterior'],['f-frase','frase'],['f-hist','historico']])$(id).oninput=e=>state[k]=e.target.value;
   $('f-alcance').oninput=e=>state.alcance=+e.target.value;$('f-salto').oninput=e=>state.salto=+e.target.value;
+  $('btn-voz').onclick=()=>{const txt=state.frase||('É ponto de '+(state.apelido||state.nome)+'!');try{const u=new SpeechSynthesisUtterance(txt);
+   u.lang='pt-BR';u.pitch={grave:.55,normal:1,aguda:1.45,animada:1.25}[state.vozTom]||1;u.rate=.75+(state.vozRitmo/100)*.7;
+   speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast('Voz não disponível neste aparelho')}};
   $('btn-random-sims').onclick=()=>{const pick=a=>a[Math.floor(Math.random()*a.length)],t=pick(TEAMS);
    state.nome=pick(['Lucas','Gabriel','Rafael','Thiago','Pedro','João','Matheus','Felipe','Bruno','Caio'])+' '+pick(['Silva','Costa','Santos','Oliveira','Souza','Lima','Rocha','Almeida']);
    state.time=t.nome;state.cor1=t.cor;state.cor2=t.cor2;state.posicao=pick(['Ponteiro','Oposto','Central','Levantador','Líbero']);state.numero=1+Math.floor(Math.random()*99);
@@ -267,27 +379,129 @@ function render(){renderTabs();const p=$('panel');
    Object.keys(state.atributos).forEach(k=>state.atributos[k]=0);let left=15;const ks=Object.keys(state.atributos);
    while(left){const k=ks[Math.floor(Math.random()*4)];if(state.atributos[k]<5){state.atributos[k]++;left--}}
    render();applyLook();toast('Personagem randomizado estilo Sims')};}
- if(tab==='aparencia'){p.innerHTML=`
+ if(tab==='aparencia'){const RS=[['largura','Largura do rosto'],['comprimento','Comprimento do rosto'],['mandibula','Mandíbula / maxilar'],['queixo','Queixo'],['macas','Maçãs do rosto'],['testa','Testa'],['narizLargura','Nariz — largura'],['narizProjecao','Nariz — projeção'],['olhosDistancia','Olhos — distância'],['olhosTamanho','Olhos — tamanho'],['sobrancelha','Sobrancelha — altura'],['bocaLargura','Boca — largura'],['labio','Lábios — volume'],['orelha','Orelhas'],['pescoco','Pescoço']];
+ p.innerHTML=`
+ <div class="bg-emerald-950/50 border border-emerald-500/40 rounded-2xl p-4 space-y-3">
+ <div><b class="text-emerald-300">Identidade — parecer com você</b>
+ <p class="text-xs text-slate-300 mt-1">Envie uma selfie de frente como referência e ajuste os sliders olhando pra foto. A foto fica <b>só no seu aparelho</b>, não sobe pro site nem vai pro jogo — o que salva é só os números do rosto.</p></div>
+ <div class="flex gap-3 items-start"><img id="selfie-preview" alt="Sua selfie de referência" class="w-24 h-28 object-cover rounded-2xl border border-emerald-500/50 ${window.__selfie?'':'hidden'}" ${window.__selfie?`src="${window.__selfie}"`:''}>
+ <div class="flex-1 space-y-2"><button id="btn-selfie" class="chip w-full py-2.5">Enviar selfie de referência</button>
+ <button id="btn-selfie-tons" class="chip w-full py-2.5" ${window.__selfie?'':'disabled style="opacity:.45"'}>Pegar tom de pele e cabelo da foto</button>
+ <button id="btn-face-zoom2" class="chip w-full py-2.5">Zoom no rosto p/ ajustar</button>
+ <div class="flex gap-2 items-start text-xs text-slate-300"><input type="checkbox" id="consent-selfie" class="mt-0.5 shrink-0"><span>Autorizo analisar minha selfie <b>só neste aparelho</b> p/ sugerir rosto, pele e cabelo. A foto não sobe nem salva no servidor/jogo.</span></div>
+ <button id="btn-selfie-auto" class="chip w-full py-2.5">Selfie automática: sugerir meu rosto</button>
+ <button id="btn-compare" class="chip w-full py-2.5">Comparar foto x personagem</button></div></div>
+ ${window.__selfieMsg?`<p class="text-xs text-emerald-300">${window.__selfieMsg}</p>`:''}
+ ${window.__compare?`<div class="bg-slate-950/70 border border-slate-700 rounded-2xl p-3 space-y-2">
+  <b class="text-sm">Foto x personagem</b>
+  <div class="relative w-full max-w-[320px] mx-auto aspect-[4/5] overflow-hidden rounded-2xl bg-slate-900">
+  ${window.__snapshot?`<img src="${window.__snapshot}" class="absolute inset-0 w-full h-full object-cover" alt="Personagem 3D">`:'<p class="absolute inset-0 grid place-items-center text-xs text-slate-400 p-4 text-center">Toque em atualizar captura com o rosto no preview</p>'}
+  ${window.__selfie?`<img id="compare-photo" src="${window.__selfie}" class="absolute inset-0 w-full h-full object-cover" style="opacity:.45" alt="Sua foto">`:''}</div>
+  <div><div class="flex justify-between"><label>Misturar foto sobre personagem</label><b class="text-emerald-400 text-xs" id="compare-val">45%</b></div>
+  <input type="range" id="compare-blend" min="0" max="100" value="45"></div>
+  <button id="btn-capture" class="chip w-full py-2.5">Atualizar captura do personagem</button></div>`:''}
+ <input type="file" id="file-selfie" accept="image/*" class="hidden">
+ <div><label>Formato do rosto (ponto de partida)</label><div class="flex flex-wrap gap-2">${[['oval','Oval'],['quadrado','Quadrado'],['redondo','Redondo'],['alongado','Alongado'],['coracao','Coração'],['neutro','Neutro']].map(([v,n])=>`<button class="chip" data-rosto-preset="${v}">${n}</button>`).join('')}</div></div>
+ <div class="space-y-2.5">${RS.map(([k,n])=>`<div><div class="flex justify-between"><label>${n}</label><b class="text-emerald-400 text-xs">${state.rosto[k]}</b></div><input type="range" min="0" max="100" value="${state.rosto[k]}" data-rosto="${k}"></div>`).join('')}</div>
+ <button id="btn-rosto-reset" class="chip w-full py-2.5">Resetar rosto</button></div>
  <div><label>Tipo de corpo</label>${chips('corpo',[['magro','Magro'],['atletico','Atlético'],['musculoso','Musculoso'],['gordo','Gordo']])}</div>
  <div class="bg-slate-800/50 border border-slate-700/70 rounded-2xl p-4 space-y-4">
  <div><div class="flex justify-between"><label>Massa / largura</label><b class="text-emerald-400">${state.massa}</b></div><input type="range" id="f-massa" min="0" max="100" value="${state.massa}"></div>
- <div><div class="flex justify-between"><label>Músculo</label><b class="text-emerald-400">${state.musculo}</b></div><input type="range" id="f-musculo" min="0" max="100" value="${state.musculo}"></div></div>
+ <div><div class="flex justify-between"><label>Músculo</label><b class="text-emerald-400">${state.musculo}</b></div><input type="range" id="f-musculo" min="0" max="100" value="${state.musculo}"></div>
+ <div><label>Medidas do corpo (parecer com você)</label><div class="space-y-2.5">
+ ${[['ombros','Ombros'],['peito','Peito'],['cintura','Cintura'],['quadril','Quadril'],['braco','Braço'],['perna','Perna']].map(([k,n])=>`<div><div class="flex justify-between"><label>${n}</label><b class="text-emerald-400 text-xs">${state.medidas[k]}</b></div><input type="range" min="0" max="100" value="${state.medidas[k]}" data-medida="${k}"></div>`).join('')}
+ </div></div></div>
  <div><label>Cor de pele</label>${swatches('pele',['#ffe0bd','#f1c27d','#e0ac69','#c68642','#8d5524','#5c3836','#3b2219'])}</div>
  <div><label>Cor dos olhos</label>${swatches('olhos',['#3b2314','#6b4423','#2e5e4e','#2563eb','#38bdf8','#64748b','#111827'])}</div>
- <div><label>Tipo de cabelo</label>${chips('cabelo',[['careca','Careca'],['curto','Curto'],['social','Social'],['degrade','Degradê'],['ondulado','Ondulado'],['cacheado','Cacheado'],['black-power','Black power'],['longo','Longo'],['moicano','Moicano'],['coque','Coque']])}</div>
+ <div><label>Tipo de cabelo</label>${chips('cabelo',[['careca','Careca'],['buzz','Buzz raspado'],['militar','Militar'],['curto','Curto'],['social','Social'],['degrade','Degradê'],['franja','Franja'],['topete','Topete'],['repartido','Repartido'],['ondulado','Ondulado'],['cacheado','Cacheado'],['black-power','Black power'],['mullet','Mullet'],['dreads','Dreads'],['tranca','Trança'],['longo','Longo'],['moicano','Moicano'],['coque','Coque']])}</div>
+ <div class="bg-slate-800/50 border border-slate-700/70 rounded-2xl p-3.5 space-y-2"><label>Cabelo por foto de referência</label>
+ <div class="flex gap-3 items-center">${window.__hairRef?`<img src="${window.__hairRef}" class="w-16 h-16 object-cover rounded-xl border border-slate-600" alt="Referência de cabelo">`:''}
+ <div class="flex-1 space-y-2"><button id="btn-hair-ref" class="chip w-full py-2.5">Enviar foto do cabelo</button>
+ <button id="btn-hair-suggest" class="chip w-full py-2.5" ${window.__hairRef?'':'disabled style="opacity:.45"'}>Sugerir tipo e cor da foto</button></div></div>
+ <input type="file" id="file-hair-ref" accept="image/*" class="hidden">
+ <p class="text-xs text-slate-400">Foto só neste aparelho; salva só tipo/cor escolhidos.</p></div>
  <div><label>Cor do cabelo</label>${swatches('cabeloCor',['#111111','#1e1b18','#3b2314','#6b4423','#a16207','#d6c48f','#9ca3af','#7c2d12','#dc2626','#2563eb','#10b981'])}</div>
  <div><label>Expressão do rosto</label>${chips('expressao',[['neutro','Neutro'],['sorrindo','Sorrindo'],['rindo','Rindo'],['triste','Triste'],['bravo','Bravo']])}</div>
- <div><label>Barba / bigode / cavanhaque</label>${chips('barba',[['nenhuma','Sem barba'],['bigode','Bigode'],['cavanhaque','Cavanhaque'],['barba-curta','Barba curta'],['barba-cheia','Barba cheia'],['barba-longa','Barba longa'],['costeleta','Costeleta']])}</div>
+ <div class="bg-slate-800/50 border border-slate-700/70 rounded-2xl p-3.5 space-y-3"><label>Sorriso e dentes</label>
+ <div><div class="flex justify-between"><label>Intensidade do sorriso</label><b class="text-emerald-400 text-xs">${state.sorriso}</b></div>
+ <input type="range" min="0" max="100" value="${state.sorriso}" data-range-state="sorriso"></div>
+ ${chips('dentes',[['nenhum','Sem mostrar'],['natural','Natural'],['branco','Branco'],['aparelho','Aparelho'],['falha','Falha charmosa']])}</div>
+ <div><label>Barba / bigode / cavanhaque</label>${chips('barba',[['nenhuma','Sem barba'],['bigode','Bigode'],['cavanhaque','Cavanhaque'],['barba-curta','Barba curta'],['barba-cheia','Barba cheia'],['barba-longa','Barba longa'],['costeleta','Costeleta']])}
+ <div class="mt-3 space-y-3"><div><label>Formato da barba</label>${chips('barbaFormato',[['natural','Natural'],['quadrada','Quadrada'],['arredondada','Arredondada'],['pontiaguda','Pontiaguda']])}</div>
+ <div><label>Formato do bigode</label>${chips('bigodeFormato',[['natural','Natural'],['fino','Fino'],['grosso','Grosso'],['guidao','Guidão']])}</div>
+ <div><div class="flex justify-between"><label>Densidade da barba</label><b class="text-emerald-400 text-xs">${state.barbaDensidade}</b></div>
+ <input type="range" min="0" max="100" value="${state.barbaDensidade}" data-range-state="barbaDensidade"></div>
+ <div><label>Cor da barba</label>${swatches('barbaCor',['#111111','#1e1b18','#3b2314','#6b4423','#a16207','#d6c48f','#9ca3af','#7c2d12'])}</div></div></div>
  <div class="grid grid-cols-2 gap-3"><div><label>Cor do tênis</label><input type="color" value="${state.tenisCor}" data-color="tenisCor" class="w-full h-11 bg-slate-800 rounded-xl cursor-pointer"></div>
  <div><label>Cor da joelheira</label><input type="color" value="${state.joelheiraCor}" data-color="joelheiraCor" class="w-full h-11 bg-slate-800 rounded-xl cursor-pointer"></div></div>
  <div><label>Manguito</label>${chips('manguito',[['nenhum','Sem'],['time','Cor do time'],['branco','Branco']])}</div>
  <div><label>Faixa na cabeça</label>${chips('faixa',[['nenhuma','Sem'],['time','Cor do time'],['branca','Branca']])}</div>
- <div><label>Tatuagem</label>${chips('tatuagem',[['nenhuma','Sem'],['braco','Braço'],['pescoco','Pescoço'],['perna','Perna']])}</div>
- <div><label>Óculos</label>${chips('oculos',[['nenhum','Sem'],['grau','Grau'],['escuro','Escuro']])}</div>
- <div><label>Brinco</label>${chips('brinco',[['nenhum','Sem'],['ponto','Ponto'],['argola','Argola']])}</div>
+ <div class="bg-slate-800/50 border border-slate-700/70 rounded-2xl p-3.5 space-y-3"><label>Tatuagem — desenho/foto e posição</label>
+ ${chips('tatuagem',[['nenhuma','Sem'],['desenho','Desenho'],['foto','Minha foto']])}
+ <div><label>Desenho</label>${chips('tatuagemDesenho',[['tribal','Tribal'],['raio','Raio'],['estrela','Estrela'],['coracao','Coração'],['bola','Bola']])}</div>
+ <div><label>Posição</label>${chips('tatuagemPosicao',[['braco-direito','Braço D'],['braco-esquerdo','Braço E'],['antebraco-direito','Antebraço D'],['antebraco-esquerdo','Antebraço E'],['peito','Peito'],['costas','Costas'],['pescoco','Pescoço'],['perna-direita','Perna D'],['perna-esquerda','Perna E']])}</div>
+ <div><div class="flex justify-between"><label>Tamanho</label><b class="text-emerald-400 text-xs">${state.tatuagemTamanho}</b></div>
+ <input type="range" min="0" max="100" value="${state.tatuagemTamanho}" data-range-state="tatuagemTamanho"></div>
+ <div><div class="flex justify-between"><label>Giro</label><b class="text-emerald-400 text-xs">${state.tatuagemGiro}°</b></div>
+ <input type="range" min="-90" max="90" value="${state.tatuagemGiro}" data-range-state="tatuagemGiro"></div>
+ <div class="flex gap-3 items-center">${window.__tattooImg?`<img src="${window.__tattooImg}" class="w-16 h-16 object-cover rounded-xl border border-slate-600" alt="Foto da tatuagem">`:''}
+ <button id="btn-tattoo-photo" class="chip flex-1 py-2.5">Enviar foto da tatuagem</button></div>
+ <input type="file" id="file-tattoo" accept="image/*" class="hidden">
+ <p class="text-xs text-slate-400">Foto só neste aparelho; no servidor/jogo salvam desenho, posição, tamanho e giro.</p></div>
+ <div><label>Óculos</label>${chips('oculos',[['nenhum','Sem'],['grau','Grau'],['escuro','Escuro']])}
+ <div class="mt-2"><label>Cor da armação</label>${swatches('oculosCor',['#111827','#7c2d12','#dc2626','#2563eb','#10b981','#f5c542','#f8fafc'])}</div></div>
+ <div><label>Brinco</label>${chips('brinco',[['nenhum','Sem'],['ponto','Ponto'],['argola','Argola']])}
+ <div class="mt-2"><label>Lado do brinco</label>${chips('brincoLado',[['esquerdo','Esquerdo'],['direito','Direito']])}</div></div>
+ <div><label>Piercing</label>${chips('piercing',[['nenhum','Sem'],['nariz','Nariz'],['sobrancelha','Sobrancelha'],['labio','Lábio'],['orelha','Orelha']])}</div>
  <div><label>Animação no preview</label>${chips('animacao',[['parado','Parado'],['saque','Saque'],['ataque','Ataque'],['bloqueio','Bloqueio'],['comemoracao','Comemoração']])}</div>
- <div><label>Comemoração</label>${chips('comemoracao',[['punho','Punho'],['bracos','Braços p/ cima'],['danca','Dancinha']])}</div>
+ <div class="bg-slate-800/50 border border-slate-700/70 rounded-2xl p-3.5 space-y-3"><label>Comemoração própria</label>
+ ${chips('comemoracao',[['punho','Punho'],['bracos','Braços p/ cima'],['danca','Dancinha'],['joelhos','De joelhos'],['coracao','Coração'],['aponta','Aponta p/ câmera'],['flexao','Flexão de bíceps']])}
+ <div><div class="flex justify-between"><label>Intensidade</label><b class="text-emerald-400 text-xs">${state.comemoracaoIntensidade}</b></div>
+ <input type="range" min="0" max="100" value="${state.comemoracaoIntensidade}" data-range-state="comemoracaoIntensidade"></div>
+ <button id="btn-celebrate" class="chip w-full py-2.5">Testar comemoração no preview</button></div>
  <button id="btn-random-look" class="w-full bg-slate-700 hover:bg-slate-600 font-bold py-3 rounded-xl">Sortear aparência</button>`;
+  document.querySelectorAll('[data-rosto]').forEach(i=>i.oninput=e=>{state.rosto[e.target.dataset.rosto]=+e.target.value;applyLook();
+   const b=e.target.parentElement.querySelector('b');if(b)b.textContent=e.target.value});
+  document.querySelectorAll('[data-rosto-preset]').forEach(b=>b.onclick=()=>{const P={neutro:{},oval:{largura:46,comprimento:56,mandibula:42,macas:56,queixo:48},
+   quadrado:{largura:62,comprimento:42,mandibula:82,macas:58,queixo:66,testa:56},redondo:{largura:70,comprimento:34,mandibula:36,macas:74,queixo:34},
+   alongado:{largura:34,comprimento:80,mandibula:48,macas:42,queixo:62,testa:64},coracao:{largura:58,comprimento:52,mandibula:26,macas:72,queixo:30,testa:68}}[b.dataset.rostoPreset];
+   Object.keys(state.rosto).forEach(k=>state.rosto[k]=P[k]??50);render();applyLook();toast('Formato aplicado — ajuste os sliders pra ficar igual a você')});
+  $('btn-rosto-reset').onclick=()=>{Object.keys(state.rosto).forEach(k=>state.rosto[k]=50);render();applyLook()};
+  $('btn-face-zoom2').onclick=()=>$('btn-face').click();
+  $('btn-selfie').onclick=()=>$('file-selfie').click();
+  $('file-selfie').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+   r.onload=()=>{window.__selfie=r.result;render();toast('Selfie carregada só neste aparelho — ajuste o rosto olhando pra ela')};r.readAsDataURL(f)};
+  const bt=$('btn-selfie-tons');if(bt)bt.onclick=()=>{if(!window.__selfie)return;const img=new Image();
+   img.onload=()=>{const c=document.createElement('canvas');c.width=100;c.height=125;const x=c.getContext('2d');
+    x.drawImage(img,0,0,100,125);const avg=(x0,y0,w,h)=>{const d=x.getImageData(x0,y0,w,h).data;let R=0,G=0,B=0,n=0;
+     for(let i=0;i<d.length;i+=16){R+=d[i];G+=d[i+1];B+=d[i+2];n++}return '#'+[R,G,B].map(v=>Math.round(v/n).toString(16).padStart(2,'0')).join('')};
+    state.pele=avg(38,52,24,20);state.cabeloCor=avg(30,4,40,14);render();applyLook();
+    toast('Tons aproximados da foto aplicados — confira e ajuste nas cores')};img.src=window.__selfie};
+  $('btn-selfie-auto').onclick=()=>{if(!$('consent-selfie').checked){toast('Marque a autorização primeiro — análise só neste aparelho');return}analyzeSelfie()};
+  $('btn-compare').onclick=()=>{window.__compare=!window.__compare;if(window.__compare)captureCompare();else render()};
+  const cb=$('compare-blend');if(cb)cb.oninput=e=>{const im=$('compare-photo');if(im)im.style.opacity=e.target.value/100;
+   const v=$('compare-val');if(v)v.textContent=e.target.value+'%'};
+  const bc=$('btn-capture');if(bc)bc.onclick=captureCompare;
+  $('btn-hair-ref').onclick=()=>$('file-hair-ref').click();
+  $('file-hair-ref').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+   r.onload=()=>{window.__hairRef=r.result;render();toast('Referência de cabelo carregada só neste aparelho')};r.readAsDataURL(f)};
+  const bh=$('btn-hair-suggest');if(bh)bh.onclick=()=>{if(!window.__hairRef)return;const img=new Image();
+   img.onload=()=>{const c=document.createElement('canvas');c.width=120;c.height=150;const x=c.getContext('2d');
+    x.drawImage(img,0,0,120,150);const d=x.getImageData(0,0,120,150).data;
+    const darkFrac=(x0,y0,w,h)=>{let n=0,t=0;for(let yy=y0;yy<y0+h;yy++)for(let xx=x0;xx<x0+w;xx++){const i=(yy*120+xx)*4;t++;
+      if(d[i]+d[i+1]+d[i+2]<360)n++}return n/t};
+    const top=darkFrac(25,0,70,35),sides=(darkFrac(0,45,28,80)+darkFrac(92,45,28,80))/2,low=darkFrac(15,105,90,40);
+    state.cabelo=top<.08?'careca':sides>.42&&low>.25?'longo':sides>.3?'cacheado':top>.55?'social':'curto';state.cabeloRef=state.cabelo;
+    const idx=[];for(let yy=0;yy<35;yy++)for(let xx=25;xx<95;xx++){const i=(yy*120+xx)*4;if(d[i]+d[i+1]+d[i+2]<430)idx.push(i)}
+    const col=_avgColor(d,idx);if(col)state.cabeloCor=col;
+    render();applyLook();toast('Cabelo sugerido da foto: '+state.cabelo+' — confira e ajuste')};img.src=window.__hairRef};
+  $('btn-tattoo-photo').onclick=()=>$('file-tattoo').click();
+  $('file-tattoo').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+   r.onload=()=>{window.__tattooImg=r.result;state.tatuagem='foto';render();applyLook();
+    toast('Foto da tatuagem aplicada só neste aparelho — posição/tamanho salvam')};r.readAsDataURL(f)};
+  $('btn-celebrate').onclick=()=>{state.animacao='comemoracao';render();applyLook();toast('Comemoração: '+state.comemoracao)};
+  document.querySelectorAll('[data-medida]').forEach(i=>i.oninput=e=>{state.medidas[e.target.dataset.medida]=+e.target.value;applyLook();
+   const b=e.target.parentElement.querySelector('b');if(b)b.textContent=e.target.value});
   $('f-massa').oninput=e=>{state.massa=+e.target.value;applyLook();render()};
   $('f-musculo').oninput=e=>{state.musculo=+e.target.value;applyLook();render()};
   $('btn-random-look').onclick=()=>{const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -319,6 +533,14 @@ function render(){renderTabs();const p=$('panel');
   <div class="mt-3"><b class="text-sm">Código p/ importar no jogo</b><p class="text-xs text-slate-400 my-1">Copie o código completo e importe no ZacVolei Gamer, ou cole um código/JSON abaixo para carregar aqui.</p>
   <textarea id="code-out" readonly rows="3" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2 text-[10px] text-slate-300 break-all">${code}</textarea>
   <div class="flex gap-2 mt-2"><button id="btn-code" class="chip">Copiar código</button></div>
+  <div class="mt-4 bg-slate-950/70 border border-emerald-500/40 rounded-2xl p-3.5 text-center space-y-2">
+  <b class="text-sm text-emerald-300">Entrar no jogo por QR / código curto</b>
+  <img id="qr-img" alt="QR para abrir este personagem" class="w-40 h-40 mx-auto bg-white rounded-xl p-1"
+   src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data=${encodeURIComponent(location.origin+location.pathname+'?importar='+slug(state.nome))}">
+  <p class="text-xs text-slate-300">Código curto: <b class="text-emerald-300">ZV-${slug(state.nome).toUpperCase()}</b></p>
+  <p class="text-xs text-slate-400">Salve no site primeiro; o QR abre este personagem salvo p/ importar no jogo (link curto, sem truncar dados).</p>
+  <div class="flex gap-2"><button id="btn-qr-save" class="chip flex-1 py-2.5">Salvar e gerar QR</button>
+  <button id="btn-qr-copy" class="chip flex-1 py-2.5">Copiar link do QR</button></div></div>
   <textarea id="import-text" rows="3" placeholder="Cole aqui o código ou o JSON do personagem" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2 text-[11px] text-slate-200 mt-3"></textarea>
   <button id="btn-import-text" class="chip mt-2">Importar código colado</button></div></div>
   <div class="grid grid-cols-2 gap-2"><button id="btn-copy" class="chip py-3">Copiar JSON</button><button id="btn-import" class="chip py-3">Importar JSON</button></div>
@@ -344,6 +566,8 @@ function render(){renderTabs();const p=$('panel');
   $('btn-copy').onclick=async()=>{await navigator.clipboard.writeText(JSON.stringify(payload(),null,2));toast('JSON copiado')};
   $('btn-code').onclick=async()=>{await navigator.clipboard.writeText(code);toast('Código de importação copiado')};
   $('btn-import').onclick=()=>$('file-import').click();
+  $('btn-qr-copy').onclick=async()=>{await navigator.clipboard.writeText(location.origin+location.pathname+'?importar='+slug(state.nome));toast('Link do QR copiado')};
+  $('btn-qr-save').onclick=async()=>{try{await cloudSave(payload());toast('Salvo — QR pronto p/ entrar no jogo');render()}catch(e){toast('Erro ao salvar: '+e.message)}};
   $('btn-import-text').onclick=async()=>{const t=$('import-text').value.trim();if(!t){toast('Cole um código ou JSON primeiro');return}
    try{let obj;try{obj=JSON.parse(t)}catch{obj=JSON.parse(decodeURIComponent(escape(atob(t.replace(/\s/g,'')))))}
     if(!obj||!obj.nome)throw new Error('sem nome');applySaved(obj);tab='identidade';render();await loadBase();toast('Importado: '+obj.nome)}
@@ -363,18 +587,20 @@ function render(){renderTabs();const p=$('panel');
  document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{const[k,v]=b.dataset.set.split(':');state[k]=v;
   if(k==='corpo'){const preset={magro:[22,35],atletico:[48,58],musculoso:[62,92],gordo:[92,38]}[v];state.massa=preset[0];state.musculo=preset[1]}
   render();applyLook()});
+ document.querySelectorAll('[data-range-state]').forEach(i=>i.oninput=e=>{state[e.target.dataset.rangeState]=+e.target.value;applyLook();
+  const b=e.target.parentElement.querySelector('b');if(b)b.textContent=e.target.value+(e.target.dataset.rangeState==='tatuagemGiro'?'°':'')});
  document.querySelectorAll('[data-color]').forEach(i=>i.oninput=e=>{state[e.target.dataset.color]=e.target.value;applyLook()});
  updateHUD()}
 function applySaved(s){state.nome=s.nome;state.time=TEAMS.some(t=>t.nome===s.time)?s.time:'Personalizado';state.customTime=state.time==='Personalizado'?s.time:'';
  state.posicao=s.posicao;state.numero=s.numero;state.altura=s.altura_m;state.cor1=s.cor_primaria;state.cor2=s.cor_secundaria;state.base=s.base_modelo||'v3';
- if(s.corpo){state.corpo=s.corpo.tipo;state.massa=s.corpo.massa;state.musculo=s.corpo.musculo}
- if(s.aparencia){state.pele=s.aparencia.pele;state.olhos=s.aparencia.olhos;state.cabeloCor=s.aparencia.cabelo_cor;state.cabelo=s.aparencia.cabelo_tipo;state.barba=s.aparencia.barba_tipo;state.expressao=s.aparencia.expressao||'sorrindo'}
+ if(s.corpo){state.corpo=s.corpo.tipo;state.massa=s.corpo.massa;state.musculo=s.corpo.musculo;if(s.corpo.medidas)Object.assign(state.medidas,s.corpo.medidas)}
+ if(s.aparencia){state.pele=s.aparencia.pele;state.olhos=s.aparencia.olhos;state.cabeloCor=s.aparencia.cabelo_cor;state.cabelo=s.aparencia.cabelo_tipo;state.barba=s.aparencia.barba_tipo;state.expressao=s.aparencia.expressao||'sorrindo';state.cabeloRef=s.aparencia.cabelo_referencia||state.cabelo;state.barbaCor=s.aparencia.barba_cor||state.cabeloCor;state.barbaFormato=s.aparencia.barba_formato||'natural';state.barbaDensidade=s.aparencia.barba_densidade??80;state.bigodeFormato=s.aparencia.bigode_formato||'natural';state.sorriso=s.aparencia.sorriso??60;state.dentes=s.aparencia.dentes||'natural';if(s.aparencia.rosto)Object.assign(state.rosto,s.aparencia.rosto)}
  state.atributos={...s.atributos};state.uniforme=s.uniforme||'casa';state.apelido=s.apelido||'';state.frase=s.frase_narrador||'';
  state.clubeAnterior=s.clube_anterior||'';state.historico=s.historico||'';state.mao=s.mao_dominante||'direita';
- state.alcance=s.alcance_m||2.35;state.salto=s.salto_m||3.05;state.comemoracao=s.comemoracao||'punho';
+ state.alcance=s.alcance_m||2.35;state.salto=s.salto_m||3.05;state.comemoracao=s.comemoracao||'punho';state.comemoracaoIntensidade=s.comemoracao_intensidade??70;if(s.voz_narrador){state.vozTom=s.voz_narrador.tom||'normal';state.vozRitmo=s.voz_narrador.ritmo??50}
  if(s.acessorios){state.tenisCor=s.acessorios.tenis_cor||state.tenisCor;state.joelheiraCor=s.acessorios.joelheira_cor||state.joelheiraCor;
  state.manguito=s.acessorios.manguito||'nenhum';state.faixa=s.acessorios.faixa||'nenhuma';state.tatuagem=s.acessorios.tatuagem||'nenhuma';
- state.oculos=s.acessorios.oculos||'nenhum';state.brinco=s.acessorios.brinco||'nenhum'}}
+ state.oculos=s.acessorios.oculos||'nenhum';state.oculosCor=s.acessorios.oculos_cor||'#111827';state.brinco=s.acessorios.brinco||'nenhum';state.brincoLado=s.acessorios.brinco_lado||'esquerdo';state.piercing=s.acessorios.piercing||'nenhum';state.tatuagemPosicao=s.acessorios.tatuagem_posicao||'braco-direito';state.tatuagemTamanho=s.acessorios.tatuagem_tamanho??50;state.tatuagemGiro=s.acessorios.tatuagem_giro||0;state.tatuagemDesenho=s.acessorios.tatuagem_desenho||'tribal'}}
 $('btn-save').onclick=async()=>{const p=payload();toast('Salvando no site…');try{await cloudSave(p);const saved=JSON.parse(localStorage.getItem('zacvolei_personagens')||'[]');const i=saved.findIndex(s=>s.id===p.id);if(i>=0)saved[i]=p;else saved.push(p);localStorage.setItem('zacvolei_personagens',JSON.stringify(saved));toast('Salvo no site: '+p.nome);tab='salvos';render()}catch(e){toast('Erro ao salvar no site: '+e.message)}};
 $('btn-download').onclick=()=>{const p=payload();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:'application/json'}));a.download=p.id+'.json';a.click();toast('JSON baixado: '+p.id+'.json')};
 $('file-import').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{applySaved(JSON.parse(await f.text()));tab='identidade';render();await loadBase();toast('Importado')}catch{toast('JSON inválido')}};
@@ -395,7 +621,15 @@ const clock=new THREE.Clock();
    else if(A==='bloqueio'){armL.rotation.z=2.75;armR.rotation.z=-2.75;ball.position.set(0,2.35,.55)}
    else if(A==='comemoracao'||state.comemoracao){const c=state.comemoracao;if(c==='punho')dom.rotation.z=(state.mao==='esquerda'?1:-1)*(2.4+Math.sin(t*8)*.25);
     if(c==='bracos'){armL.rotation.z=2.7+Math.sin(t*6)*.2;armR.rotation.z=-2.7-Math.sin(t*6)*.2}
-    if(c==='danca'){model.rotation.y=Math.sin(t*5)*.45;overlay.rotation.y=model.rotation.y;if(headGroup)headGroup.rotation.y=model.rotation.y;armL.rotation.z=1.4+Math.sin(t*7);armR.rotation.z=-1.4-Math.sin(t*7)}}}
+    const inten=.45+((state.comemoracaoIntensidade??70)/100)*.9;
+    if(c==='joelhos'){model.position.y=.03-Math.abs(Math.sin(t*3))*.16*inten;armL.rotation.z=2.5*inten;armR.rotation.z=-2.5*inten}
+    if(c==='coracao'){armL.rotation.z=2.85;armR.rotation.z=-2.85;armL.rotation.x=-.5;armR.rotation.x=-.5;model.position.y=.03+Math.abs(Math.sin(t*4))*.08*inten}
+    if(c==='aponta'){dom.rotation.x=-1.45;dom.rotation.z=0;model.rotation.y=Math.sin(t*2)*.12}
+    if(c==='flexao'){armL.rotation.z=1.25;armR.rotation.z=-1.25;armL.rotation.x=-.8;armR.rotation.x=-.8;model.position.y=.03+Math.abs(Math.sin(t*5))*.05*inten}
+    if(c==='danca'){model.rotation.y=Math.sin(t*5)*.45*inten;overlay.rotation.y=model.rotation.y;if(headGroup)headGroup.rotation.y=model.rotation.y;armL.rotation.z=1.4+Math.sin(t*7);armR.rotation.z=-1.4-Math.sin(t*7)}}}
   if(A==='parado')ball.position.set(.55,.145+Math.abs(Math.sin(t*2))*.03,.25)}controls.update();renderer.render(scene,camera)})();
-const q=new URLSearchParams(location.search);if(q.get('cabelo'))state.cabelo=q.get('cabelo');if(q.get('expressao'))state.expressao=q.get('expressao');if(q.get('barba'))state.barba=q.get('barba');if(q.get('tab'))tab=q.get('tab');if(q.get('animacao'))state.animacao=q.get('animacao');if(q.get('oculos'))state.oculos=q.get('oculos');if(q.get('faixa'))state.faixa=q.get('faixa');render();resize();addEventListener('load',resize);setTimeout(resize,300);loadBase().then(()=>loadHead()).then(()=>{resize();if(q.get('zoom')==='rosto')$('btn-face').click();if(q.get('view')==='lado'){controls.autoRotate=false;camera.position.set(3.4,1.5,.4);controls.target.set(0,1.1,0)}if(q.get('view')==='costas'){controls.autoRotate=false;camera.position.set(0,1.5,-4.2);controls.target.set(0,1.05,0)}}).catch(e=>{$('loading').textContent='Erro ao carregar molde: '+e.message});
+const q=new URLSearchParams(location.search);if(q.get('cabelo'))state.cabelo=q.get('cabelo');if(q.get('expressao'))state.expressao=q.get('expressao');if(q.get('barba'))state.barba=q.get('barba');if(q.get('tab'))tab=q.get('tab');if(q.get('animacao'))state.animacao=q.get('animacao');if(q.get('oculos'))state.oculos=q.get('oculos');if(q.get('faixa'))state.faixa=q.get('faixa');if(q.get('cabelo'))state.cabelo=q.get('cabelo');if(q.get('piercing'))state.piercing=q.get('piercing');if(q.get('tatuagem')){state.tatuagem='desenho';state.tatuagemDesenho=q.get('tatuagem')}if(q.get('comemoracao')){state.comemoracao=q.get('comemoracao');state.animacao='comemoracao'}if(q.get('rosto')){try{Object.assign(state.rosto,JSON.parse(q.get('rosto')))}catch{}}render();resize();addEventListener('load',resize);setTimeout(resize,300);loadBase().then(()=>loadHead()).then(()=>{resize();if(q.get('zoom')==='rosto')$('btn-face').click();if(q.get('view')==='lado'){controls.autoRotate=false;camera.position.set(3.4,1.5,.4);controls.target.set(0,1.1,0)}if(q.get('importar')){const key=q.get('importar');cloudList(true).then(async list=>{const found=list.find(x=>x._key===key||x.id===key);
+   if(found){applySaved(found);tab='salvos';render();await loadBase();toast('Personagem do QR carregado: '+found.nome+' — baixe/copie p/ importar no jogo')}
+   else toast('QR: personagem ainda não salvo no site')})}
+  if(q.get('view')==='costas'){controls.autoRotate=false;camera.position.set(0,1.5,-4.2);controls.target.set(0,1.05,0)}}).catch(e=>{$('loading').textContent='Erro ao carregar molde: '+e.message});
 </script></body></html>
