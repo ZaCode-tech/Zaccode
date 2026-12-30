@@ -31,7 +31,7 @@ label{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:upper
 <div class="grid grid-cols-4 gap-1 p-2.5 bg-slate-950/70 border-b border-slate-800 shrink-0" id="tabs"></div>
 <div class="flex-1 overflow-y-auto scroll p-4 sm:p-5 space-y-5" id="panel"></div>
 <div class="p-3 border-t border-slate-800 grid grid-cols-2 gap-2 shrink-0">
-<button id="btn-save" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-3 rounded-xl">Salvar personagem</button>
+<button id="btn-save" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black py-3 rounded-xl">Salvar no site</button>
 <button id="btn-download" class="bg-slate-700 hover:bg-slate-600 font-bold py-3 rounded-xl">Baixar JSON p/ jogo</button></div>
 </aside></div>
 <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl px-4 py-3 text-sm font-semibold bg-emerald-950 border border-emerald-500/60 text-emerald-100"></div>
@@ -53,6 +53,12 @@ function slug(s){return(s||'atleta').normalize('NFD').replace(/[\u0300-\u036f]/g
 function team(){return TEAMS.find(t=>t.nome===state.time)}
 function teamName(){return state.time==='Personalizado'?(state.customTime.trim()||'Time Personalizado'):state.time}
 function payload(){return{id:slug(state.nome),nome:state.nome.trim()||'Atleta Sem Nome',time:teamName(),cor_primaria:state.cor1,cor_secundaria:state.cor2,posicao:state.posicao,numero:+state.numero||10,altura_m:+state.altura.toFixed(2),base_modelo:state.base,corpo:{tipo:state.corpo,massa:state.massa,musculo:state.musculo},aparencia:{pele:state.pele,olhos:state.olhos,cabelo_cor:state.cabeloCor,cabelo_tipo:state.cabelo,barba_tipo:state.barba},atributos:{...state.atributos},pontos_totais:Object.values(state.atributos).reduce((a,b)=>a+b,0),criado_em:new Date().toISOString(),origem:'zacvolei-criador-web'}}
+const API='https://zacvolei-default-rtdb.firebaseio.com/personagens_publicos';
+let cloudCache=null,cloudError='';
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function ownerToken(){let t=localStorage.getItem('zacvolei_dono');if(!t){t=crypto.randomUUID()+crypto.randomUUID();localStorage.setItem('zacvolei_dono',t)}return t}
+async function cloudList(force){if(cloudCache&&!force)return cloudCache;try{const r=await fetch(API+'.json');if(!r.ok)throw new Error('HTTP '+r.status);const d=await r.json()||{};cloudCache=Object.entries(d).map(([k,v])=>({...v,_key:k})).filter(v=>v&&v.nome).sort((a,b)=>(b.criado_em||'').localeCompare(a.criado_em||''));cloudError=''}catch(e){cloudError=e.message;cloudCache=[]}return cloudCache}
+async function cloudSave(p){p.dono_hash=await sha(ownerToken());const key=p.id+'-'+p.dono_hash.slice(0,8);const r=await fetch(API+'/'+encodeURIComponent(key)+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)});if(!r.ok)throw new Error('HTTP '+r.status);cloudCache=null;return key}
 // THREE
 const stage=$('stage3d'),scene=new THREE.Scene();scene.fog=new THREE.Fog('#090d16',6,14);
 const camera=new THREE.PerspectiveCamera(40,1,.1,100);camera.position.set(0,1.45,4.7);
@@ -183,18 +189,18 @@ function render(){renderTabs();const p=$('panel');
   $('btn-zero-attr').onclick=()=>{Object.keys(state.atributos).forEach(k=>state.atributos[k]=0);render()};
   $('btn-rand-attr').onclick=()=>{Object.keys(state.atributos).forEach(k=>state.atributos[k]=0);let left=15;const ks=Object.keys(state.atributos);
    while(left){const k=ks[Math.floor(Math.random()*4)];if(state.atributos[k]<5){state.atributos[k]++;left--}}render()};}
- if(tab==='salvos'){const saved=JSON.parse(localStorage.getItem('zacvolei_personagens')||'[]');
+ if(tab==='salvos'){const saved=cloudCache||[];if(!cloudCache){cloudList().then(()=>{if(tab==='salvos')render()})}
   p.innerHTML=`<div class="bg-slate-800/50 border border-slate-700/70 rounded-2xl p-3.5"><label>JSON para importar no jogo</label>
   <pre id="json-preview" class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-[11px] text-emerald-300 overflow-x-auto max-h-52"></pre></div>
   <div class="grid grid-cols-2 gap-2"><button id="btn-copy" class="chip py-3">Copiar JSON</button><button id="btn-import" class="chip py-3">Importar JSON</button></div>
-  <div><label>Personagens salvos neste aparelho (${saved.length})</label><div class="space-y-2">
+  <div><label>Galeria pública salva no site (${saved.length}) ${cloudCache?'':'— carregando…'} ${cloudError?'— erro: '+cloudError:''}</label><div class="space-y-2">
   ${saved.length?saved.map((s,i)=>`<div class="flex items-center gap-3 bg-slate-800/60 border border-slate-700 rounded-2xl p-3"><div class="flex-1 min-w-0"><b class="block truncate">${s.nome}</b><span class="text-xs text-slate-400">${s.time} • ${s.posicao} • #${s.numero} • ${s.altura_m}m</span></div>
-  <button class="chip" data-load="${i}">Carregar</button><button class="chip" data-del="${i}">Excluir</button></div>`).join(''):'<p class="text-sm text-slate-400">Nenhum ainda. Monte o atleta e toque em Salvar personagem.</p>'}
+  <button class="chip" data-load="${i}">Carregar</button><button class="chip" data-del="${i}">Excluir</button></div>`).join(''):'<p class="text-sm text-slate-400">Nenhum ainda. Monte o atleta e toque em Salvar no site.</p>'}
   </div></div>`;
   $('btn-copy').onclick=async()=>{await navigator.clipboard.writeText(JSON.stringify(payload(),null,2));toast('JSON copiado')};
   $('btn-import').onclick=()=>$('file-import').click();
   document.querySelectorAll('[data-load]').forEach(b=>b.onclick=async()=>{const s=saved[+b.dataset.load];applySaved(s);tab='identidade';render();await loadBase();toast('Carregado: '+s.nome)});
-  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{saved.splice(+b.dataset.del,1);localStorage.setItem('zacvolei_personagens',JSON.stringify(saved));render();toast('Excluído')});}
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{const s=saved[+b.dataset.del];if(s.dono_hash!==await sha(ownerToken())){toast('Só quem salvou neste aparelho pode excluir');return}await fetch(API+'/'+encodeURIComponent(s._key)+'.json',{method:'DELETE'});cloudCache=null;render();toast('Excluído do site')});}
  document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{const[k,v]=b.dataset.set.split(':');state[k]=v;
   if(k==='corpo'){const preset={magro:[22,35],atletico:[48,58],musculoso:[62,92],gordo:[92,38]}[v];state.massa=preset[0];state.musculo=preset[1]}
   render();applyLook()});
@@ -205,9 +211,7 @@ function applySaved(s){state.nome=s.nome;state.time=TEAMS.some(t=>t.nome===s.tim
  if(s.corpo){state.corpo=s.corpo.tipo;state.massa=s.corpo.massa;state.musculo=s.corpo.musculo}
  if(s.aparencia){state.pele=s.aparencia.pele;state.olhos=s.aparencia.olhos;state.cabeloCor=s.aparencia.cabelo_cor;state.cabelo=s.aparencia.cabelo_tipo;state.barba=s.aparencia.barba_tipo}
  state.atributos={...s.atributos}}
-$('btn-save').onclick=()=>{const saved=JSON.parse(localStorage.getItem('zacvolei_personagens')||'[]');const p=payload();
- const i=saved.findIndex(s=>s.id===p.id);if(i>=0)saved[i]=p;else saved.push(p);
- localStorage.setItem('zacvolei_personagens',JSON.stringify(saved));toast('Salvo: '+p.nome);if(tab==='salvos')render()};
+$('btn-save').onclick=async()=>{const p=payload();toast('Salvando no site…');try{await cloudSave(p);const saved=JSON.parse(localStorage.getItem('zacvolei_personagens')||'[]');const i=saved.findIndex(s=>s.id===p.id);if(i>=0)saved[i]=p;else saved.push(p);localStorage.setItem('zacvolei_personagens',JSON.stringify(saved));toast('Salvo no site: '+p.nome);tab='salvos';render()}catch(e){toast('Erro ao salvar no site: '+e.message)}};
 $('btn-download').onclick=()=>{const p=payload();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:'application/json'}));a.download=p.id+'.json';a.click();toast('JSON baixado: '+p.id+'.json')};
 $('file-import').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{applySaved(JSON.parse(await f.text()));tab='identidade';render();await loadBase();toast('Importado')}catch{toast('JSON inválido')}};
 $('btn-cam').onclick=()=>{camera.position.set(0,1.45,4.7);controls.target.set(0,.95,0)};
